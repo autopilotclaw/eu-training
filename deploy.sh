@@ -11,4 +11,4 @@ git add -A
 git commit -qm "Deploy $(date '+%Y-%m-%d %H:%M')"
 git push -qf "$(git -C .. remote get-url origin)" gh-pages
 rm -rf .git
-echo "Online: https://developerdansch.github.io/eu-training/"
+echo "Online: https://autopilotclaw.github.io/eu-training/"
