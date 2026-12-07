@@ -1,4 +1,4 @@
-// "Alles zurücksetzen" auf der Hauptseite: löscht alles außer den eigenen Fotos
+// "Alles löschen" unten auf jeder Seite: löscht wirklich alles von dieser Seite, auch die Fotos
 import { webkit } from "playwright";
 const URL = process.env.URL || "http://localhost:5173/";
 const b = await webkit.launch(); const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, deviceScaleFactor: 2 });
@@ -17,12 +17,18 @@ await p.reload();
 const before = await p.locator(".ptop .muted .num").textContent();
 await p.screenshot({ path: "shots/reset-390.png" });
 p.once("dialog", (d) => d.accept());
-await p.getByRole("button", { name: "Alles zurücksetzen" }).click();
+// auch aus einer Tabelle heraus, unten auf der Seite
+await p.getByRole("radio", { name: "EU-Organe", exact: true }).click();
+await p.getByRole("radio", { name: "Tabellen", exact: true }).click();
+const btn = p.getByRole("button", { name: "Alles löschen", exact: true });
+await btn.scrollIntoViewIfNeeded();
+await p.screenshot({ path: "shots/reset-table-390.png" });
+await btn.click();
 await p.waitForLoadState("load");
 await p.waitForTimeout(500);
 // leere Standardwerte, die die App beim Start selbst schreibt, zählen nicht
 const keys = await p.evaluate(() => Object.keys(localStorage).filter((k) => !["{}", "[]"].includes(localStorage.getItem(k))).sort());
 const after = await p.locator(".ptop .muted .num").textContent();
-const ok = before.startsWith("2 von") && after.startsWith("0 von") && keys.join() === "andere-seite,eu-faces" && !errs.length;
+const ok = before.startsWith("2 von") && after.startsWith("0 von") && keys.join() === "andere-seite" && !errs.length;
 console.log(ok ? "reset: alles grün" : `reset: FEHLER vorher=${before} nachher=${after} keys=${keys} ${errs}`);
 await b.close(); process.exit(ok ? 0 : 1);

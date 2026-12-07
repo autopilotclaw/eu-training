@@ -1,6 +1,6 @@
 import { PATH, STEPS, type FlatStep } from "../data";
 import { Glass } from "../components/Glass";
-import { Check, ChevronRight, External, Reset } from "../components/Icons";
+import { Check, ChevronRight, External } from "../components/Icons";
 import type { Score } from "../App";
 
 // Prüfung am Dienstag, 08.12.2026
@@ -20,13 +20,11 @@ export function Path({
   scores,
   onRun,
   onLink,
-  onReset,
 }: {
   done: Record<string, 1>;
   scores: Record<string, Score>;
   onRun: (s: FlatStep) => void;
   onLink: (id: string) => void;
-  onReset: () => void;
 }) {
   const total = STEPS.length;
   const dn = STEPS.filter((x) => done[x.id]).length;
@@ -57,16 +55,6 @@ export function Path({
             <b>Alles geschafft.</b> Wiederhole einzelne Schritte, wann du willst.
           </p>
         )}
-        <button
-          type="button"
-          className="link treset resetall"
-          onClick={() => {
-            if (confirm("Alles zurücksetzen? Haken, Punkte, Fehlerliste, Tabellen und Texte werden gelöscht. Deine Gesichter-Fotos bleiben.")) onReset();
-          }}
-        >
-          <Reset size={15} />
-          Alles zurücksetzen
-        </button>
       </div>
 
       {PATH.map((b) => {

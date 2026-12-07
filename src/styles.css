@@ -1525,7 +1525,11 @@ textarea {
     scroll-margin-bottom: 240px;
   }
 }
-.resetall {
-  margin-top: 6px;
-  color: var(--mute);
+.foot {
+  display: flex;
+  justify-content: center;
+  margin: 56px 0 calc(24px + env(safe-area-inset-bottom));
+}
+.pill.danger {
+  color: light-dark(#c4161c, #ff6961);
 }

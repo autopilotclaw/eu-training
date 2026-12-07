@@ -114,13 +114,6 @@ export default function App() {
           scores={scores}
           onRun={runStep}
           onLink={mark}
-          onReset={() => {
-            // Alles von dieser Seite löschen, nur die eigenen Fotos bleiben. Neu laden setzt jeden Zustand zurück.
-            Object.keys(localStorage)
-              .filter((k) => k.startsWith("eu-") && k !== "eu-faces")
-              .forEach((k) => localStorage.removeItem(k));
-            location.reload();
-          }}
         />
       );
       break;
@@ -214,6 +207,23 @@ export default function App() {
       </div>
 
       {route.kind === "quiz" && <p className="hint">Tasten 1–4 zum Antworten · Klick oder Enter überspringt die Pause</p>}
+
+      <footer className="foot">
+        <button
+          type="button"
+          className="pill sec danger"
+          onClick={() => {
+            if (!confirm("Alles löschen? Haken, Punkte, Fehler, alle Tabellen, Texte, das Arbeitsblatt und deine Fotos sind dann weg.")) return;
+            // Alles von dieser Seite, auch die Fotos. Neu laden setzt jeden offenen Zustand zurück.
+            Object.keys(localStorage)
+              .filter((k) => k.startsWith("eu-"))
+              .forEach((k) => localStorage.removeItem(k));
+            location.href = location.pathname;
+          }}
+        >
+          Alles löschen
+        </button>
+      </footer>
     </main>
   );
 }
