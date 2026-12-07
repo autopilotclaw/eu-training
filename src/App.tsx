@@ -115,8 +115,11 @@ export default function App() {
           onRun={runStep}
           onLink={mark}
           onReset={() => {
-            setDone({});
-            setScores({});
+            // Alles von dieser Seite löschen, nur die eigenen Fotos bleiben. Neu laden setzt jeden Zustand zurück.
+            Object.keys(localStorage)
+              .filter((k) => k.startsWith("eu-") && k !== "eu-faces")
+              .forEach((k) => localStorage.removeItem(k));
+            location.reload();
           }}
         />
       );

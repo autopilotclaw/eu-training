@@ -1525,3 +1525,7 @@ textarea {
     scroll-margin-bottom: 240px;
   }
 }
+.resetall {
+  margin-top: 6px;
+  color: var(--mute);
+}
