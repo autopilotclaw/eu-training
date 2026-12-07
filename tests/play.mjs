@@ -28,7 +28,7 @@ async function table() {
   const ctxt = (await page.locator(".tctx").textContent()).trim();
   const cut = ctxt.lastIndexOf(" · ");
   const tname = ctxt.slice(0, cut), view = ctxt.slice(cut + 3);
-  const tb = await page.evaluate((n) => window.__EU.TABLES.find((t) => t.name === n), tname);
+  const tb = await page.evaluate((n) => [...window.__EU.TABLES, window.__EU.KTAB].find((t) => t.name === n), tname);
   if (view === "Ansehen") return click("button", "Gelesen, nächster Schritt");
   // "Spalte für Spalte" / "Zeile für Zeile": alle Abschnitte nacheinander
   for (let g = 0; g < 10; g++) {
@@ -112,7 +112,7 @@ for (let n = 0; n < 40; n++) {
 }
 const done = await page.locator(".ptop .muted .num").textContent();
 log("Lernpfad:", done);
-await expect(Promise.resolve(done.startsWith("25 von 26")), "25 von 26 Schritten (Gesichter übersprungen)");
+await expect(Promise.resolve(done.startsWith("26 von 27")), "26 von 27 Schritten (Gesichter übersprungen)");
 const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
 await expect(Promise.resolve(over <= 0), "kein horizontaler Überlauf");
 await browser.close();

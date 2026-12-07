@@ -26,12 +26,20 @@ type Group = (typeof NAV)[number]["n"];
 
 const groupOf = (r: Route): Group => {
   if (r.kind === "quiz") return ["hs", "kq", "ka", "st"].includes(r.id) ? "Länder" : "EU-Organe";
+  if (r.kind === "table" && r.tid === "tk") return "Länder";
   if (r.kind === "table" || r.kind === "faces") return "EU-Organe";
   return "Lernpfad";
 };
-const subOf = (r: Route) => (r.kind === "quiz" ? r.id : r.kind === "table" ? "tb" : r.kind === "faces" ? "fa" : "");
+const subOf = (r: Route) =>
+  r.kind === "quiz" ? r.id : r.kind === "table" ? (r.tid === "tk" ? "kt" : "tb") : r.kind === "faces" ? "fa" : "";
 const routeOfSub = (id: string): Route =>
-  id === "tb" ? { kind: "table", tid: "t1", view: "learn" } : id === "fa" ? { kind: "faces" } : { kind: "quiz", id };
+  id === "tb"
+    ? { kind: "table", tid: "t1", view: "learn" }
+    : id === "kt"
+      ? { kind: "table", tid: "tk", view: "look" }
+      : id === "fa"
+        ? { kind: "faces" }
+        : { kind: "quiz", id };
 
 const SUBS: Record<string, { v: string; label: string }[]> = {
   Länder: [
@@ -39,6 +47,7 @@ const SUBS: Record<string, { v: string; label: string }[]> = {
     { v: "kq", label: "Kandidat?" },
     { v: "ka", label: "Kand.-Städte" },
     { v: "st", label: "Mitglied?" },
+    { v: "kt", label: "Kand.-Tabelle" },
   ],
   "EU-Organe": [
     { v: "pe", label: "Personen" },
@@ -99,7 +108,7 @@ export default function App() {
   const group = groupOf(route);
   const sub = subOf(route);
   const viewKey = JSON.stringify(route) + (curStep?.id || "");
-  const wide = route.kind === "table" ? "wide" : route.kind === "list" || route.kind === "map" ? "mid" : "";
+  const wide = route.kind === "table" ? (route.tid === "tk" ? "mid" : "wide") : route.kind === "list" || route.kind === "map" ? "mid" : "";
 
   useEffect(() => {
     document.documentElement.dataset.view = route.kind;
@@ -199,7 +208,7 @@ export default function App() {
         </nav>
       )}
       {!curStep && group !== "Lernpfad" && (
-        <Seg label="Modus" className="subseg" options={SUBS[group]} value={sub} onChange={(v) => go(routeOfSub(v))} />
+        <Seg label="Modus" className={`subseg n${SUBS[group].length}`} options={SUBS[group]} value={sub} onChange={(v) => go(routeOfSub(v))} />
       )}
 
       <div className="view" key={viewKey}>

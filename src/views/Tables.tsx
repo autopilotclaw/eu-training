@@ -1,19 +1,24 @@
 import { useEffect, useRef, useState } from "react";
-import { TABLES, type TView } from "../data";
+import { KTAB, TABLES, type KTable, type Table, type TView } from "../data";
 import { hit, shuf, useStored } from "../lib/util";
 import { Glass } from "../components/Glass";
 import { Seg } from "../components/Seg";
 import { Check, Cross, Reset } from "../components/Icons";
+import { KandWrite, type KStage } from "./KandWrite";
 import type { StepCtx } from "../App";
 
 type Chip = { t: string; r: number; c: number };
-// Lern-Auswahl: ganze Tabelle, eine Spalte oder eine Zeile
-type Focus = { k: "all" } | { k: "c" | "r"; i: number };
+// Lern-Auswahl: ganze Tabelle, eine Spalte, eine Zeile, eine Gruppe (Kandidaten) oder "Meine Fehler"
+type Focus = { k: "all" } | { k: "w" } | { k: "c" | "r" | "g"; i: number };
 const parseFocus = (f?: string): Focus => {
-  const m = /^([cr])(\d+)$/.exec(f || "");
-  return m ? { k: m[1] as "c" | "r", i: +m[2] } : { k: "all" };
+  if (f === "w") return { k: "w" };
+  const m = /^([crg])(\d+)$/.exec(f || "");
+  return m ? { k: m[1] as "c" | "r" | "g", i: +m[2] } : { k: "all" };
 };
-const fKey = (f: Focus) => (f.k === "all" ? "" : f.k + f.i);
+const fKey = (f: Focus) => (f.k === "all" ? "" : f.k === "w" ? "w" : f.k + f.i);
+const ALLT: Table[] = [...TABLES, KTAB];
+const isK = (t: Table): t is KTable => t.id === KTAB.id;
+const fList = (tb: Table, k: "c" | "r" | "g") => (k === "c" ? tb.cols : k === "r" ? tb.rows : isK(tb) ? tb.groups.map((g) => g.label) : []);
 
 const VIEWS: { v: TView; label: string }[] = [
   { v: "look", label: "Ansehen" },
@@ -35,31 +40,52 @@ export function Tables({
   onRoute: (tid: string, view: TView, focus?: string) => void;
   step: StepCtx;
 }) {
-  const tb = TABLES.find((t) => t.id === tid) || TABLES[0];
+  const tb = ALLT.find((t) => t.id === tid) || TABLES[0];
+  const kt = isK(tb) ? tb : null;
+  // Kandidaten: Lösung einer Zelle und passende Merkhilfe (Eselsbrücke Westbalkan, Falle Türkei)
+  const kAns = (r: number, c: number) => tb.items.find((x) => x[1] === r && x[2] === c)?.[0] ?? "";
+  const kTip = (r: number, c: number) =>
+    !kt ? "" : kt.rows[r] === "Türkei" && c === 1 ? kt.trap : r >= kt.groups[0].from && r < kt.groups[0].to ? kt.mnemo : "";
+  // Kandidaten: Länder, die in der letzten Runde falsch waren (Namen, beim Öffnen eingefroren)
+  const [kWrong, setKWrong] = useStored<string[]>("eu-kwrong", []);
+  const [wRows] = useState(() => new Set(kWrong.map((x) => tb.rows.indexOf(x)).filter((i) => i >= 0)));
   const f0 = parseFocus(focus);
-  const f: Focus = f0.k !== "all" && f0.i >= (f0.k === "c" ? tb.cols : tb.rows).length ? { k: "all" } : f0;
-  const inF = (r: number, c: number) => f.k === "all" || (f.k === "c" ? c === f.i : r === f.i);
+  const f: Focus =
+    (f0.k === "w" && (!kt || !wRows.size)) || ((f0.k === "c" || f0.k === "r" || f0.k === "g") && f0.i >= fList(tb, f0.k).length) ? { k: "all" } : f0;
+  const inRow = (r: number) =>
+    f.k === "r" ? r === f.i : f.k === "g" ? r >= kt!.groups[f.i].from && r < kt!.groups[f.i].to : f.k === "w" ? wRows.has(r) : true;
+  const inF = (r: number, c: number) => (f.k === "c" ? c === f.i : inRow(r));
+  // Nach einer Runde: Länder dieser Runde neu bewerten, falsche merken
+  const record = (bad: Set<number>, roundRows?: Set<number>) => {
+    if (!kt) return;
+    const round = new Set(tb.rows.filter((_, r) => (roundRows ? roundRows.has(r) : items.some((x) => x[1] === r))));
+    setKWrong((w) => [...w.filter((x) => !round.has(x)), ...tb.rows.filter((_, r) => bad.has(r))]);
+  };
+  // Kandidaten-Schreiben: Stufe a (Länder stehen da) oder b (alles aus dem Kopf)
+  const [kStage, setKStage] = useStored<KStage>("eu-kw-stage", "a");
+  const kWrite = !!kt && view === "write";
+  const errRows = useRef(new Set<number>());
   const items = tb.items.filter((x) => inF(x[1], x[2]));
   const n = items.length;
   const fresh = () => shuf(items.map((x) => ({ t: x[0], r: x[1], c: x[2] })));
-  const fName = f.k === "all" ? "" : f.k === "c" ? tb.cols[f.i] : tb.rows[f.i];
-  const fWord = f.k === "c" ? "Spalte" : f.k === "r" ? "Zeile" : "Tabelle";
+  const fName = f.k === "all" ? "" : f.k === "w" ? "Meine Fehler" : fList(tb, f.k)[f.i];
+  const fWord = f.k === "c" ? "Spalte" : f.k === "r" ? "Zeile" : f.k === "g" ? "Gruppe" : f.k === "w" ? "Auswahl" : "Tabelle";
   // Lernpfad-Schritt "Spalte für Spalte" / "Zeile für Zeile": geht durch alle Spalten bzw. Zeilen
   const walk = step.active && f.k !== "all";
-  const total = f.k === "c" ? tb.cols.length : f.k === "r" ? tb.rows.length : 0;
-  const isLast = f.k !== "all" && f.i === total - 1;
-  const nextF: Focus | null = f.k === "all" ? null : isLast ? { k: "all" } : { k: f.k, i: f.i + 1 };
+  const total = f.k === "c" || f.k === "r" || f.k === "g" ? fList(tb, f.k).length : 0;
+  const isLast = f.k === "w" || ((f.k === "c" || f.k === "r" || f.k === "g") && f.i === total - 1);
+  const nextF: Focus | null = f.k === "all" ? null : f.k === "w" || isLast ? { k: "all" } : { k: f.k, i: f.i + 1 };
   // Fortschritt: Spalte/Zeile einmal in Prüfung oder Schreiben komplett richtig
   const [fDone, setFDone] = useStored<Record<string, true>>("eu-tfocus", {});
   const markF = () => {
-    if (f.k !== "all") setFDone((d) => ({ ...d, [tb.id + ":" + fKey(f)]: true }));
+    if (f.k !== "all" && f.k !== "w") setFDone((d) => ({ ...d, [tb.id + ":" + fKey(f)]: true }));
   };
   // Abschnitt fertig: im Lernpfad-Durchgang zählt erst die letzte Spalte/Zeile
-  const finish = (ok: number, passed: boolean) => {
+  const finish = (ok: number, passed: boolean, of = n) => {
     if (passed) markF();
     if (walk) {
       if (passed && isLast) step.onDone();
-    } else step.onScore(ok, n, passed);
+    } else step.onScore(ok, of, passed);
   };
 
   const [bank, setBank] = useState<Chip[]>(fresh);
@@ -79,6 +105,7 @@ export function Tables({
   // Schreiben: was beim Neustart gelöscht wurde, für "Rückgängig"
   const [undo, setUndo] = useState<Record<string, string> | null>(null);
   const restart = () => {
+    errRows.current = new Set();
     setBank(fresh());
     setPlaced({});
     setTErr(0);
@@ -93,6 +120,7 @@ export function Tables({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => {
+    if (view === "learn" && !bank.length) record(errRows.current);
     if (view === "learn" && !bank.length && (!walk || isLast)) step.onDone();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [bank.length]);
@@ -120,6 +148,7 @@ export function Tables({
       setTimeout(() => setFlash((f) => (f === k ? null : f)), 650);
     } else {
       setTErr((e) => e + 1);
+      errRows.current.add(ch.r);
       setHint(ch);
       setSay(`Falsch. Gehört zu: ${tb.rows[ch.r]} · ${tb.cols[ch.c]}`);
       setBad(k);
@@ -129,7 +158,7 @@ export function Tables({
   };
 
   // ---------- Ziehen mit Finger oder Maus (Pointer Events, geht auch am iPhone) ----------
-  const drag = useRef({ active: false, x0: 0, y0: 0, over: null as HTMLElement | null, iv: 0, justDropped: false });
+  const drag = useRef({ active: false, x0: 0, y0: 0, over: null as HTMLElement | null, iv: 0, justDropped: false, below: false });
   const ghostRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -145,6 +174,7 @@ export function Tables({
     if (!el.hasPointerCapture(e.pointerId)) return;
     if (!d.active && Math.hypot(e.clientX - d.x0, e.clientY - d.y0) > 6) {
       d.active = true;
+      d.below = false;
       el.classList.add("lift");
       const g = ghostRef.current!;
       g.textContent = bank[0]?.t || "";
@@ -169,7 +199,12 @@ export function Tables({
       const tr = document.querySelector<HTMLElement>(".tables .tray");
       const docked = tr && getComputedStyle(tr).position === "fixed";
       const bottom = docked ? tr!.getBoundingClientRect().top : innerHeight;
-      const dy = e.clientY < 70 ? -12 : e.clientY > bottom - 60 && e.clientY < bottom ? 12 : 0;
+      // Oben klebende Ablage (Desktop): hochscrollen, sobald man an ihre Unterkante zieht
+      const top = tr && !docked ? Math.max(0, tr.getBoundingClientRect().bottom) : 0;
+      // erst wenn man schon unter der Ablage war, sonst scrollt schon das Herausziehen
+      if (e.clientY > top + 60) d.below = true;
+      const up = top > 0 && d.below && e.clientY < top + 50 && e.clientY > top - 10;
+      const dy = up || e.clientY < 70 ? -12 : e.clientY > bottom - 60 && e.clientY < bottom ? 12 : 0;
       if (dx || dy)
         d.iv = window.setInterval(() => {
           ts.scrollLeft += dx;
@@ -277,7 +312,17 @@ export function Tables({
               </div>
               {cls === "no" && (
                 <div className="fix">
-                  gehört zu: {tb.rows[x.r]} · {tb.cols[x.c]}
+                  {kt ? (
+                    // Kandidaten: jede Zelle hat genau eine Lösung, also die zeigen statt "gehört zu"
+                    <>
+                      Richtig: <b>{kAns(r, c)}</b>
+                      {kTip(r, c) === kt.trap && <span className="hintnote">{kt.trap}</span>}
+                    </>
+                  ) : (
+                    <>
+                      gehört zu: {tb.rows[x.r]} · {tb.cols[x.c]}
+                    </>
+                  )}
                 </div>
               )}
             </div>
@@ -291,11 +336,11 @@ export function Tables({
   // (Organe untereinander), damit nichts seitlich scrollt.
   const turn = f.k === "r" && narrow && tb.cols.length > 2;
   const idx = (a: string[]) => a.map((label, i) => ({ label, i }));
-  const dRows = turn ? idx(tb.cols) : idx(tb.rows).filter((x) => f.k !== "r" || x.i === f.i);
+  const dRows = turn ? idx(tb.cols) : idx(tb.rows).filter((x) => inRow(x.i));
   const dCols = turn ? [{ label: tb.rows[f.i as number], i: f.i as number }] : idx(tb.cols).filter((x) => f.k !== "c" || x.i === f.i);
   const table = (
     <div className="tscroll gl" ref={scrollRef} tabIndex={0} aria-label={`Tabelle ${tb.name}${fName ? ", " + fName : ""}`}>
-      <table className={`grid g${dCols.length}`}>
+      <table className={`grid g${dCols.length} ${kt ? "kgrid" : ""}`}>
         <thead>
           <tr>
             <th className="rh" scope="col">
@@ -309,14 +354,26 @@ export function Tables({
           </tr>
         </thead>
         <tbody>
-          {dRows.map((rw) => (
-            <tr key={rw.label}>
-              <th className="rh" scope="row">
-                {rw.label}
-              </th>
-              {dCols.map((c) => (turn ? cellContent(c.i, rw.i) : cellContent(rw.i, c.i)))}
-            </tr>
-          ))}
+          {dRows.map((rw, j) => {
+            // Kandidaten: kleine Gruppen-Überschrift über der ersten sichtbaren Zeile jeder Gruppe
+            const g = !turn && kt ? kt.groups.find((x) => rw.i >= x.from && rw.i < x.to) : undefined;
+            const head = g && (j === 0 || dRows[j - 1].i < g.from);
+            return [
+              head && (
+                <tr className="grp" key={"g" + g.label}>
+                  <th colSpan={dCols.length + 1} scope="rowgroup">
+                    {g.label} ({g.to - g.from})
+                  </th>
+                </tr>
+              ),
+              <tr key={rw.label}>
+                <th className="rh" scope="row">
+                  {rw.label}
+                </th>
+                {dCols.map((c) => (turn ? cellContent(c.i, rw.i) : cellContent(rw.i, c.i)))}
+              </tr>,
+            ];
+          })}
         </tbody>
       </table>
     </div>
@@ -353,6 +410,7 @@ export function Tables({
       {hint && hint === bank[0] && !ex && (
         <p className="hintline">
           Gehört zu: <b>{tb.rows[hint.r]}</b> · <b>{tb.cols[hint.c]}</b>
+          {kTip(hint.r, hint.c) && <span className="hintnote">{kTip(hint.r, hint.c)}</span>}
         </p>
       )}
       <p className="mini">
@@ -388,7 +446,9 @@ export function Tables({
             type="button"
             className="pill"
             onClick={() => {
-              const wrong = Object.entries(placed).flatMap(([k, a]) => a.filter((x) => x.r + "_" + x.c !== k)).length;
+              const bad = Object.entries(placed).flatMap(([k, a]) => a.filter((x) => x.r + "_" + x.c !== k));
+              const wrong = bad.length;
+              record(new Set(bad.map((x) => x.r)));
               setGraded(true);
               finish(n - wrong, wrong === 0);
               scrollTo({ top: 0 });
@@ -406,7 +466,7 @@ export function Tables({
             {n - wrong} von {n}
           </div>
           <p className="mini">
-            {wrong ? "Rot durchgestrichen ist falsch, darunter steht, wo es hingehört." : f.k === "all" ? "Alles richtig. Die Aufgabe sitzt." : `Alles richtig. Die ${fWord} sitzt.`}
+            {wrong ? (kt ? "Rot durchgestrichen ist falsch, darunter steht die richtige Antwort." : "Rot durchgestrichen ist falsch, darunter steht, wo es hingehört.") : f.k === "all" ? "Alles richtig. Die Aufgabe sitzt." : `Alles richtig. Die ${fWord} sitzt.`}
           </p>
           <div className="btns">
             {wrong > 0 && (
@@ -424,7 +484,7 @@ export function Tables({
                   setGraded(false);
                 }}
               >
-                Falsche nochmal eintragen
+                Falsche nochmal
               </button>
             )}
             {!wrong && nextFBtn}
@@ -489,12 +549,28 @@ export function Tables({
         </p>
       ) : (
         <div className="tctrl">
-          <Seg label="Tabelle" options={TABLES.map((t) => ({ v: t.id, label: t.name }))} value={tb.id} onChange={(v) => onRoute(v, view)} />
+          {!kt && <Seg label="Tabelle" options={TABLES.map((t) => ({ v: t.id, label: t.name }))} value={tb.id} onChange={(v) => onRoute(v, view)} />}
           <Seg label="Modus" options={VIEWS} value={view} onChange={(v) => onRoute(tb.id, v, focus)} />
         </div>
       )}
-      {(!step.active || walk) && <FocusPick tb={tb} f={f} walk={walk} done={fDone} onPick={goF} />}
-      {tray && (
+      {(!step.active || walk) && !(kWrite && kStage === "b") && <FocusPick tb={tb} f={f} walk={walk} done={fDone} onPick={goF} wrongN={kt ? kWrong.length : 0} />}
+      {kWrite && (
+        <KandWrite
+          kt={kt!}
+          stage={kStage}
+          onStage={setKStage}
+          inF={inF}
+          finish={finish}
+          record={record}
+          after={
+            <>
+              {kStage === "a" && nextFBtn}
+              {nextBtn}
+            </>
+          }
+        />
+      )}
+      {tray && !kWrite && (
         <Glass className="tray">
           <div className="trayrow">
             {bank[0] && view !== "write" ? (
@@ -533,7 +609,22 @@ export function Tables({
           </button>
         </div>
       )}
-      {tableEl}
+      {!kWrite && tableEl}
+      {kt && (
+        <div className="knotes">
+          {look && (
+            <>
+              <p>
+                <b>Eselsbrücke Westbalkan:</b> {kt.mnemo}
+              </p>
+              <p>
+                <b>Falle:</b> {kt.trap}
+              </p>
+            </>
+          )}
+          <p className="muted">{kt.note}</p>
+        </div>
+      )}
       <p className="sr" aria-live="polite">
         {say}
       </p>
@@ -549,23 +640,33 @@ function FocusPick({
   walk,
   done,
   onPick,
+  wrongN,
 }: {
-  tb: (typeof TABLES)[number];
+  tb: Table;
   f: Focus;
   walk: boolean;
   done: Record<string, true>;
   onPick: (f: Focus) => void;
+  wrongN: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const opts: { f: Focus; label: string; row: 0 | 1 }[] = [
     ...(walk ? [] : [{ f: { k: "all" } as Focus, label: "Ganze Tabelle", row: 0 as const }]),
     ...(!walk || f.k === "c" ? tb.cols.map((label, i) => ({ f: { k: "c", i } as Focus, label, row: 0 as const })) : []),
-    ...(!walk || f.k === "r" ? tb.rows.map((label, i) => ({ f: { k: "r", i } as Focus, label, row: 1 as const })) : []),
+    // Kandidaten: statt 9 Länder-Chips die zwei Gruppen und "Meine Fehler"
+    ...(isK(tb)
+      ? [
+          ...tb.groups.map((g, i) => ({ f: { k: "g", i } as Focus, label: g.label, row: 1 as const })),
+          ...(wrongN || f.k === "w" ? [{ f: { k: "w" } as Focus, label: `Meine Fehler (${wrongN})`, row: 1 as const }] : []),
+        ]
+      : !walk || f.k === "r"
+        ? tb.rows.map((label, i) => ({ f: { k: "r", i } as Focus, label, row: 1 as const }))
+        : []),
   ];
   const cur = opts.findIndex((o) => fKey(o.f) === fKey(f));
   const btn = (o: (typeof opts)[number], j: number) => {
     const on = j === cur;
-    const ok = o.f.k !== "all" && done[tb.id + ":" + fKey(o.f)];
+    const ok = o.f.k !== "all" && o.f.k !== "w" && done[tb.id + ":" + fKey(o.f)];
     return (
       <button
         type="button"

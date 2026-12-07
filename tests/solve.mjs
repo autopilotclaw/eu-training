@@ -3,7 +3,11 @@
 export async function solveTable(page, { bn, view, tb, expect, wrongFirst = true }) {
   const fk = await page.locator(".tables").getAttribute("data-focus");
   const m = /^([cr])(\d+)$/.exec(fk || "");
-  const inF = (x) => !m || (m[1] === "c" ? x[2] === +m[2] : x[1] === +m[2]);
+  // Gruppe/"Meine Fehler" (Kandidaten): welche Felder es gibt, steht in der Tabelle selbst
+  const vis = view !== "Schreiben" && /^(g\d+|w)$/.test(fk || "")
+    ? new Set(await page.locator("td.cell[data-r]").evaluateAll((a) => a.map((e) => e.dataset.r + "_" + e.dataset.c)))
+    : null;
+  const inF = (x) => (vis ? vis.has(x[1] + "_" + x[2]) : !m || (m[1] === "c" ? x[2] === +m[2] : x[1] === +m[2]));
   const items = tb.items.filter(inF);
   const n = items.length;
   if (view === "Schreiben") {
@@ -30,7 +34,16 @@ export async function solveTable(page, { bn, view, tb, expect, wrongFirst = true
       await expect(page.locator(".hintline").isVisible(), "Hinweis zeigt richtiges Feld");
     }
     if (first && bn === "chromium") {
-      await cell.scrollIntoViewIfNeeded();
+      // Zielfeld mittig in den freien Bereich (nicht unter der Ablage, nicht in der Auto-Scroll-Zone)
+      await cell.evaluate((e) => {
+        e.scrollIntoView({ block: "center", inline: "center" });
+        const t = document.querySelector(".tables .tray");
+        const fixed = t && getComputedStyle(t).position === "fixed";
+        const top = t && !fixed ? t.getBoundingClientRect().bottom : 0;
+        const bottom = fixed ? t.getBoundingClientRect().top : innerHeight;
+        const r = e.getBoundingClientRect();
+        scrollBy(0, r.top + r.height / 2 - (top + bottom) / 2);
+      });
       const a = await page.locator(".tray .chip.big").boundingBox(), b = await cell.boundingBox();
       await page.mouse.move(a.x + 20, a.y + 20); await page.mouse.down();
       await page.mouse.move(a.x + 60, a.y + 60, { steps: 4 });

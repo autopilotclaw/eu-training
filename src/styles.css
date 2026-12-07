@@ -1501,6 +1501,8 @@ textarea {
     bottom: calc(10px + env(safe-area-inset-bottom));
     z-index: 30;
     margin: 0;
+    /* deckend: sonst scheint die Tabelle durch Zähler und Begriff */
+    background: var(--head);
     max-height: 46dvh;
     overflow: auto;
   }
@@ -1516,7 +1518,10 @@ textarea {
 }
 @media (pointer: coarse) {
   .fchip {
-    min-height: 40px;
+    min-height: 44px;
+  }
+  .kin {
+    min-height: 44px;
   }
 }
 @media (pointer: coarse) and (max-width: 600px) {
@@ -1532,4 +1537,202 @@ textarea {
 }
 .pill.danger {
   color: light-dark(#c4161c, #ff6961);
+}
+
+/* ---------- Kandidaten-Tabelle ---------- */
+.grid .grp th {
+  position: static;
+  background: transparent;
+  box-shadow: none;
+  padding: 14px 10px 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mute);
+  border-left: 0;
+}
+.grid tbody .grp:first-child th {
+  padding-top: 10px;
+}
+.knotes {
+  margin: 14px 4px 0;
+  display: grid;
+  gap: 6px;
+  font-size: 15px;
+}
+.knotes p {
+  margin: 0;
+  text-wrap: pretty;
+}
+.kstage {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 12px;
+}
+.kin {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: var(--fill);
+  border-radius: 9px;
+  padding: 8px 10px;
+  font-size: 16px;
+  min-height: 40px;
+  color: var(--ink);
+  outline: none;
+}
+.kin:focus {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.kin.code {
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.kin.is-ok {
+  background: color-mix(in srgb, var(--ok) 14%, transparent);
+  color: var(--ok-ink);
+}
+.kin.is-no {
+  background: color-mix(in srgb, var(--no) 12%, transparent);
+  color: var(--no);
+}
+.kcell {
+  padding: 8px;
+}
+.kgrid .rh {
+  vertical-align: middle;
+}
+.kf {
+  display: block;
+  font-size: 12.5px;
+  line-height: 1.3;
+  margin: 4px 2px 0;
+}
+.kf.typo {
+  color: var(--ok-ink);
+}
+.kf.no {
+  color: var(--no);
+}
+.kb {
+  padding: 6px 12px 12px;
+  border-radius: 18px;
+}
+.kbrow {
+  display: grid;
+  grid-template-columns: 1.5fr 0.7fr 1fr;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 0.5px solid var(--line);
+}
+.kbrow:last-child {
+  border-bottom: 0;
+}
+.kbhead {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mute);
+  padding: 8px 2px 4px;
+}
+.kbf {
+  min-width: 0;
+}
+@media (max-width: 480px) {
+  /* Land über die volle Breite, Kürzel und Hauptstadt darunter */
+  .kbrow {
+    grid-template-columns: 0.7fr 1fr;
+  }
+  .kbrow .f0 {
+    grid-column: 1 / -1;
+  }
+  .kbhead {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  /* Länder hat 5 Bereiche: 3 oben, 2 unten */
+  .subseg.n5 {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .subseg.n5 button {
+    grid-column: span 2;
+  }
+  .subseg.n5 button:nth-of-type(n + 4) {
+    grid-column: span 3;
+  }
+}
+/* Länder und Städte nie trennen; Land-Spalte breit genug, Kürzel schmal */
+.kgrid th,
+.kgrid td,
+.kgrid .got,
+.kf {
+  hyphens: manual;
+}
+.grid.kgrid .rh {
+  width: 128px;
+  min-width: 128px;
+}
+.grid.kgrid thead th:nth-child(2):not(:last-child) {
+  width: 24%;
+}
+.grid.kgrid .cell {
+  min-width: 0;
+}
+@media (max-width: 380px) {
+  .grid.kgrid .rh {
+    width: 108px;
+    min-width: 108px;
+    padding-inline: 8px;
+  }
+  .grid.kgrid .kcell,
+  .grid.kgrid .cell {
+    padding: 8px 6px;
+  }
+}
+.kstage button {
+  flex: 1 0 auto;
+  padding-inline: 14px;
+}
+.kin.code::placeholder {
+  text-transform: none;
+  letter-spacing: 0;
+}
+/* Im Lernpfad: wenn die Ablage oben klebt, klebt die Schrittleiste nicht auch noch (sonst verdeckt sie den Begriff) */
+.wrap:has(.tables .tray) .stepbar {
+  position: static;
+}
+
+/* Kandidaten: Auswerten am Ende der Felder, dort wo man fertig wird */
+.kbar {
+  display: flex;
+  margin-top: 14px;
+}
+/* Prüfung: richtige Antwort eigene Zeile, passt auch in die schmale Kürzel-Spalte */
+.kgrid .fix b {
+  display: block;
+  color: var(--ink);
+  font-weight: 650;
+}
+.fix .hintnote {
+  font-size: inherit;
+}
+.kcount {
+  margin: 0;
+}
+.kw .tray .score {
+  margin: 0;
+}
+/* Kürzel-Spalte ist schmal: "Fehlt: MNE" nicht umbrechen */
+.kcell.kc0 .kf {
+  white-space: nowrap;
+}
+.kf-note,
+.hintnote {
+  display: block;
+  margin-top: 2px;
+  color: var(--mute);
+  font-weight: 600;
+}
+.hintnote {
+  font-size: 14px;
 }

@@ -206,6 +206,51 @@ export const TABLES: Table[] = [
 ];
 
 // Wie in der Vorlage: "Begriffe" kommen aus Tabelle II
+// Tabelle Beitrittskandidaten (Länder-Tab und Blatt 4), Daten 1:1 wie vorgegeben
+const KT: [string, string, string][] = [
+  ["Serbien", "SRB", "Belgrad"],
+  ["Bosnien und Herzegowina", "BIH", "Sarajevo"],
+  ["Montenegro", "MNE", "Podgorica"],
+  ["Nordmazedonien", "NMK", "Skopje"],
+  ["Albanien", "AL", "Tirana"],
+  ["Ukraine", "UA", "Kiew"],
+  ["Moldau", "MD", "Chișinău"],
+  ["Georgien", "GE", "Tiflis"],
+  ["Türkei", "TR", "Ankara"],
+];
+export type KTable = Table & {
+  groups: { label: string; from: number; to: number }[];
+  mnemo: string;
+  trap: string;
+  note: string;
+  // erlaubte andere Schreibweisen, Schlüssel = richtige Antwort
+  alt: Record<string, string[]>;
+};
+export const KTAB: KTable = {
+  id: "tk",
+  name: "Beitrittskandidaten",
+  corner: "Land",
+  rows: KT.map((x) => x[0]),
+  cols: ["Kürzel", "Hauptstadt"],
+  items: KT.flatMap(([, k, h], r): TItem[] => [
+    [k, r, 0, []],
+    [h, r, 1, []],
+  ]),
+  groups: [
+    { label: "Westbalkan", from: 0, to: 5 },
+    { label: "Osten", from: 5, to: 9 },
+  ],
+  mnemo: "Serbische Bären mögen nur Apfel (S, B, M, N, A)",
+  trap: "Türkei = Ankara, nicht Istanbul",
+  note: "Kosovo (RKS): nur potenzieller Kandidat, kein offizieller",
+  alt: {
+    Kiew: ["Kyjiw", "Kyiv"],
+    Tiflis: ["Tbilisi"],
+    "Bosnien und Herzegowina": ["Bosnien"],
+    Moldau: ["Republik Moldau", "Moldawien"],
+  },
+};
+
 export const INST: Item[] = TABLES[1].items.map((x) => ({ a: x[0], b: TABLES[1].cols[x[2]], t: "" }));
 
 export type QuizDef = {
@@ -299,6 +344,7 @@ export const PATH: Blatt[] = [
       { id: "b4d", n: "Kandidaten-Hauptstädte", d: "9 Fragen", route: Q("ka") },
       { id: "b4e", n: "EU-Hauptstädte schreiben", d: "Ohne Auswahl, selbst tippen", route: Q("hs", { typing: true }) },
       { id: "b4f", n: "Karte puzzeln", d: "bpb-Europapuzzle, öffnet sich extern", link: "https://www.bpb.de/fsd/europapuzzle" },
+      { id: "b4t", n: "Kandidaten-Tabelle", d: "Kürzel und Hauptstädte zuordnen, mit Hilfe", route: T("tk", "learn") },
       { id: "b4g", n: "Komplette Aufgabe", d: "Arbeitsblatt: Status und Hauptstadt für alle Länder", exam: true, route: { kind: "map" } },
     ],
   },
