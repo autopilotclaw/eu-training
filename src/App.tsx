@@ -137,7 +137,16 @@ export default function App() {
       break;
     }
     case "table":
-      view = <Tables key={viewKey} tid={route.tid} view={route.view} onRoute={(tid, v) => setRoute({ kind: "table", tid, view: v })} step={step} />;
+      view = (
+        <Tables
+          key={viewKey}
+          tid={route.tid}
+          view={route.view}
+          focus={route.focus}
+          onRoute={(tid, v, focus) => setRoute({ kind: "table", tid, view: v, ...(focus ? { focus } : {}) })}
+          step={step}
+        />
+      );
       break;
     case "faces":
       view = <Faces key={viewKey} step={step} />;

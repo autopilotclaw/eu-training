@@ -9,7 +9,7 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "deploy": "./deploy.sh",
-    "test": "node tests/play.mjs webkit 390 light && node tests/play.mjs chromium 1280 dark && node tests/extra.mjs"
+    "test": "node tests/play.mjs webkit 390 light && node tests/play.mjs chromium 1280 dark && node tests/extra.mjs && node tests/focus.mjs webkit 390 light && node tests/focus.mjs chromium 1280 dark"
   },
   "dependencies": {
     "liquid-glass-react": "^1.1.1",

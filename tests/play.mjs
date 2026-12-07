@@ -1,5 +1,6 @@
 // Spielt den kompletten Lernpfad (alle 24 Schritte, alle Modi) einmal durch.
 import { chromium, webkit } from "playwright";
+import { solveTable } from "./solve.mjs";
 const URL = process.env.URL || "http://localhost:5173/";
 const [bn = "webkit", w = "390", scheme = "light"] = process.argv.slice(2);
 const browser = await (bn === "webkit" ? webkit : chromium).launch();
@@ -27,49 +28,15 @@ async function table() {
   const ctxt = (await page.locator(".tctx").textContent()).trim();
   const cut = ctxt.lastIndexOf(" · ");
   const tname = ctxt.slice(0, cut), view = ctxt.slice(cut + 3);
-  // Handy + große Tabelle: immer nur eine Spalte sichtbar, per Chip wählen
-  const pick = async (c) => { if (await page.locator(".colpick").count()) await page.locator(".colpick [role=radio]").nth(c).click(); };
   const tb = await page.evaluate((n) => window.__EU.TABLES.find((t) => t.name === n), tname);
   if (view === "Ansehen") return click("button", "Gelesen, nächster Schritt");
-  if (view === "Schreiben") {
-    for (let c = 0; c < tb.cols.length; c++) for (let r = 0; r < tb.rows.length; r++) {
-      if (r === 0) await pick(c);
-      const t = tb.items.filter((x) => x[1] === r && x[2] === c).map((x) => x[0]).join(", ");
-      await page.getByLabel(`${tb.rows[r]} · ${tb.cols[c]}`, { exact: true }).fill(t);
-    }
-    await click("button", "Auswerten");
-    await expect(page.locator(".tray .score").textContent().then((s) => s === `${tb.items.length} von ${tb.items.length}`), `Schreiben ${tname} volle Punktzahl`);
+  // "Spalte für Spalte" / "Zeile für Zeile": alle Abschnitte nacheinander
+  for (let g = 0; g < 10; g++) {
+    await solveTable(page, { bn, view, tb, expect });
+    const nx = page.getByRole("button", { name: /^Nächste (Spalte|Zeile): / });
+    if (await nx.count()) { log("  weiter:", await nx.textContent()); await nx.click(); continue; }
     return click("button", "Nächster Schritt");
   }
-  // Üben / Prüfung: einmal falsch (nur Üben), einmal ziehen, Rest tippen
-  let first = true;
-  for (let i = 0; i < tb.items.length; i++) {
-    const txt = await page.locator(".tray .chip.big").textContent();
-    const it = tb.items.find((x) => x[0] === txt);
-    await pick(it[2]);
-    const cell = page.locator(`td.cell[data-r="${it[1]}"][data-c="${it[2]}"]`);
-    if (first && view === "Üben") {
-      const wrong = page.locator(`td.cell[data-r="${(it[1] + 1) % tb.rows.length}"][data-c="${it[2]}"]`);
-      await wrong.click();
-      await expect(page.locator(".tray .cnt").textContent().then((s) => s.startsWith("0 von")), "falsches Feld zählt nicht");
-      await expect(page.locator(".hintline").isVisible(), "Hinweis zeigt richtiges Feld");
-    }
-    if (first && bn === "chromium") {
-      await cell.scrollIntoViewIfNeeded();
-      const a = await page.locator(".tray .chip.big").boundingBox(), b = await cell.boundingBox();
-      await page.mouse.move(a.x + 20, a.y + 20); await page.mouse.down();
-      await page.mouse.move(a.x + 60, a.y + 60, { steps: 4 });
-      await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 8 });
-      await page.mouse.up();
-      await expect(page.locator(".tray .cnt").textContent().then((s) => s.startsWith("1 von")), "Ziehen mit der Maus legt ab");
-    } else await cell.click();
-    first = false;
-  }
-  if (view === "Prüfung") {
-    await click("button", "Auswerten");
-    await expect(page.locator(".tray .score").textContent().then((s) => s === `${tb.items.length} von ${tb.items.length}`), `Prüfung ${tname} volle Punktzahl`);
-  } else await expect(page.getByText("Tabelle komplett.").isVisible(), "Üben komplett");
-  return click("button", "Nächster Schritt");
 }
 
 async function quiz() {
@@ -145,7 +112,7 @@ for (let n = 0; n < 40; n++) {
 }
 const done = await page.locator(".ptop .muted .num").textContent();
 log("Lernpfad:", done);
-await expect(Promise.resolve(done.startsWith("23 von 24")), "23 von 24 Schritten (Gesichter übersprungen)");
+await expect(Promise.resolve(done.startsWith("25 von 26")), "25 von 26 Schritten (Gesichter übersprungen)");
 const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
 await expect(Promise.resolve(over <= 0), "kein horizontaler Überlauf");
 await browser.close();

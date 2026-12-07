@@ -1381,30 +1381,56 @@ textarea {
   margin: 4px 4px 12px;
   font-size: 15px;
 }
-/* Spalten-Auswahl für große Tabellen auf dem Handy */
-.colpick {
+/* Lern-Auswahl: ganze Tabelle, eine Spalte oder eine Zeile */
+.fpick {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 14px;
+}
+.flab {
+  font-size: 13px;
+  color: var(--mute);
+  margin: 0 2px;
+}
+.frow2 {
   display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding: 2px 2px 10px;
-  margin: 0 -2px;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
+  flex-wrap: wrap;
+  gap: 6px;
 }
-.colpick::-webkit-scrollbar {
-  display: none;
-}
-.colpick .chip {
-  flex: none;
-  white-space: nowrap;
+.fchip {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 40px;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  white-space: nowrap;
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
 }
-.colpick .cc {
-  font-size: 12px;
-  opacity: 0.8;
+.fchip:not(.sel):hover {
+  background: color-mix(in srgb, var(--accent) 8%, var(--card));
+}
+.fok {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--ok);
+  color: light-dark(#fff, #062b12);
+}
+.fchip.sel .fok {
+  background: var(--on-accent);
+  color: var(--accent);
+}
+/* Eine Spalte: Zeilennamen in voller Breite, keine Silbentrennung */
+.grid.g1 .rh {
+  width: 1%;
+  min-width: 0;
+  white-space: nowrap;
+  hyphens: manual;
 }
 .grid.g1 .cell {
   min-width: 0;
@@ -1474,5 +1500,16 @@ textarea {
   }
   .seg.navseg button {
     min-height: 44px;
+  }
+}
+@media (pointer: coarse) {
+  .fchip {
+    min-height: 40px;
+  }
+}
+@media (pointer: coarse) and (max-width: 600px) {
+  /* Hinweis-Feld nicht unter der angedockten Ablage verstecken */
+  .tables:has(.tray .chip.big) .cell {
+    scroll-margin-bottom: 240px;
   }
 }

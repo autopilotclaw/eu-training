@@ -240,7 +240,8 @@ export const CODE: Record<string, string> = {
 export type Route =
   | { kind: "path" }
   | { kind: "quiz"; id: string; flip?: boolean; typing?: boolean }
-  | { kind: "table"; tid: string; view: TView }
+  // focus: "c0" = nur Spalte 0, "r2" = nur Zeile 2, leer = ganze Tabelle
+  | { kind: "table"; tid: string; view: TView; focus?: string }
   | { kind: "faces" }
   | { kind: "write" }
   | { kind: "map" }
@@ -251,7 +252,7 @@ export type TView = "look" | "learn" | "exam" | "write";
 export type Step = { id: string; n: string; d: string; exam?: boolean; link?: string; route?: Route };
 export type Blatt = { id: string; title: string; date: string; goal: string; steps: Step[] };
 
-const T = (tid: string, view: TView): Route => ({ kind: "table", tid, view });
+const T = (tid: string, view: TView, focus?: string): Route => ({ kind: "table", tid, view, ...(focus ? { focus } : {}) });
 const Q = (id: string, o: { flip?: boolean; typing?: boolean } = {}): Route => ({ kind: "quiz", id, ...o });
 
 export const PATH: Blatt[] = [
@@ -272,8 +273,10 @@ export const PATH: Blatt[] = [
       { id: "b2c", n: "Vorsitzende abfragen", d: "Wer leitet was?", route: Q("pe") },
       { id: "b2d", n: "Namen schreiben", d: "Organ steht da, du tippst den Namen", route: Q("pe", { flip: true, typing: true }) },
       { id: "b2e", n: "Gesichter zuordnen", d: "Optional, mit deinen eigenen Fotos", route: { kind: "faces" } },
+      { id: "b2s", n: "Spalte für Spalte", d: "Ein Organ nach dem anderen üben", route: T("t2", "learn", "c0") },
       { id: "b2f", n: "Tabelle üben", d: "Alle 27 Einträge mit Hilfe", route: T("t2", "learn") },
       { id: "b2w", n: "Tabelle schreiben", d: "Stichworte selbst in die Felder tippen", route: T("t2", "write") },
+      { id: "b2z", n: "Zeile für Zeile", d: "Eine Kategorie für alle Organe schreiben", route: T("t2", "write", "r0") },
       { id: "b2g", n: "Komplette Aufgabe", d: "Ganze Tabelle ohne Hilfe ausfüllen", exam: true, route: T("t2", "exam") },
     ],
   },
