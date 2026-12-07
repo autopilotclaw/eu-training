@@ -3,7 +3,7 @@ import { TABLES, type TView } from "../data";
 import { hit, shuf, useStored } from "../lib/util";
 import { Glass } from "../components/Glass";
 import { Seg } from "../components/Seg";
-import { Check, Cross } from "../components/Icons";
+import { Check, Cross, Reset } from "../components/Icons";
 import type { StepCtx } from "../App";
 
 type Chip = { t: string; r: number; c: number };
@@ -76,6 +76,8 @@ export function Tables({
   const [say, setSay] = useState("");
   const narrow = useNarrow();
 
+  // Schreiben: was beim Neustart gelöscht wurde, für "Rückgängig"
+  const [undo, setUndo] = useState<Record<string, string> | null>(null);
   const restart = () => {
     setBank(fresh());
     setPlaced({});
@@ -211,7 +213,10 @@ export function Tables({
             readOnly={wGraded}
             placeholder={wGraded ? "" : its.length > 1 ? its.length + " Stichworte" : "Stichwort"}
             value={v}
-            onChange={(e) => setTWrite((w) => ({ ...w, [k]: e.target.value }))}
+            onChange={(e) => {
+              setUndo(null);
+              setTWrite((w) => ({ ...w, [k]: e.target.value }));
+            }}
           />
           {wGraded &&
             its.map((x) => {
@@ -332,15 +337,6 @@ export function Tables({
 
   const chip = bank[0] && (
     <>
-      <div className="trayrow">
-        <span className="cnt num">
-          {done} von {n}
-          {ex ? " eingetragen" : ""}
-        </span>
-        <button type="button" className="link" onClick={() => setBank((b) => [...b.slice(1), b[0]])}>
-          Später
-        </button>
-      </div>
       <div
         key={shake}
         className={`chip big ${shake && bad ? "shake" : ""}`}
@@ -379,9 +375,6 @@ export function Tables({
         <div className="btns">
           {nextFBtn}
           {nextBtn}
-          <button type="button" className="pill sec" onClick={restart}>
-            Nochmal
-          </button>
         </div>
       </div>
     );
@@ -436,9 +429,6 @@ export function Tables({
             )}
             {!wrong && nextFBtn}
             {!wrong && nextBtn}
-            <button type="button" className="pill sec" onClick={restart}>
-              Neu starten
-            </button>
           </div>
         </>
       );
@@ -446,6 +436,16 @@ export function Tables({
   }
 
   const tableEl = table;
+  // Ein Klick, egal in welchem Zustand: Auswahl neu mischen bzw. Felder der Auswahl leeren
+  const resetNow = () => {
+    restart();
+    if (view === "write") {
+      const keep = Object.fromEntries(Object.entries(tWrite).filter(([k]) => !inF(+k.split("_")[0], +k.split("_")[1])));
+      if (Object.keys(keep).length !== Object.keys(tWrite).length) setUndo(tWrite);
+      setTWrite(keep);
+    }
+    setSay(view === "write" ? "Felder geleert" : "Neu gemischt");
+  };
   if (view === "write") {
     tray = !wGraded ? (
       <>
@@ -474,18 +474,6 @@ export function Tables({
           <button type="button" className="pill" onClick={() => setWGraded(false)}>
             Weiter verbessern
           </button>
-          <button
-            type="button"
-            className="link"
-            onClick={() => {
-              if (confirm(f.k === "all" ? "Alle Felder leeren? Dein Text in dieser Tabelle ist dann weg." : `Die Felder dieser ${fWord} leeren?`)) {
-                setTWrite((w) => Object.fromEntries(Object.entries(w).filter(([k]) => !inF(+k.split("_")[0], +k.split("_")[1]))));
-                setWGraded(false);
-              }
-            }}
-          >
-            {f.k === "all" ? "Alle Felder leeren" : "Felder leeren"}
-          </button>
           {ok === n && nextFBtn}
           {ok === n && nextBtn}
         </div>
@@ -506,7 +494,38 @@ export function Tables({
         </div>
       )}
       {(!step.active || walk) && <FocusPick tb={tb} f={f} walk={walk} done={fDone} onPick={goF} />}
-      {tray && <Glass className="tray">{tray}</Glass>}
+      {tray && (
+        <Glass className="tray">
+          <div className="trayrow">
+            {bank[0] && view !== "write" ? (
+              <span className="cnt num">
+                {done} von {n}
+                {ex ? " eingetragen" : ""}
+              </span>
+            ) : (
+              <span />
+            )}
+            <span className="tacts">
+              {bank.length > 1 && view !== "write" && (
+                <button type="button" className="link" onClick={() => setBank((b) => [...b.slice(1), b[0]])}>
+                  Später
+                </button>
+              )}
+              {undo ? (
+                <button type="button" className="link" onClick={() => (setTWrite(undo), setUndo(null))}>
+                  Rückgängig
+                </button>
+              ) : (
+                <button type="button" className="link treset" onClick={resetNow}>
+                  <Reset size={15} />
+                  Neu starten
+                </button>
+              )}
+            </span>
+          </div>
+          {tray}
+        </Glass>
+      )}
       {look && step.active && (
         <div className="btns">
           <button type="button" className="pill" onClick={step.onNext}>

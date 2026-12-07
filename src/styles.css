@@ -764,6 +764,18 @@ textarea {
   min-height: 32px;
   padding: 0 2px;
 }
+.tacts {
+  display: flex;
+  gap: 16px;
+}
+.treset {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.tray .trayrow + * {
+  margin-top: 8px;
+}
 .tray .mini {
   margin: 8px 0 0;
 }

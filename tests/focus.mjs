@@ -54,6 +54,15 @@ for (const tb of TABLES) {
         const label = i < names.length - 1 ? `Nächste ${word}: ${names[i + 1]}` : "Jetzt ganze Tabelle";
         await expect(page.getByRole("button", { name: label, exact: true }).isVisible(), `Knopf "${label}"`);
         if (view !== "Üben") await expect(pick(names[i]).locator(".fok").isVisible(), `Haken bei ${names[i]}`);
+        // Ein Klick auf "Neu starten" setzt die Auswahl sofort zurück (Schreiben: mit Rückgängig)
+        if (i === 0) {
+          await page.getByRole("button", { name: "Neu starten", exact: true }).click();
+          if (view === "Schreiben") {
+            await expect(page.locator(".win").evaluateAll((a) => a.every((t) => t.value === "")), `Neu starten leert Felder (${names[i]})`);
+            await page.getByRole("button", { name: "Rückgängig", exact: true }).click();
+            await expect(page.locator(".win").evaluateAll((a) => a.every((t) => t.value !== "")), `Rückgängig holt Text zurück (${names[i]})`);
+          } else await expect(page.locator(".tray .cnt").textContent().then((s) => s.startsWith(`0 von ${cnt}`)), `Neu starten: 0 von ${cnt} (${names[i]})`);
+        }
         const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
         await expect(Promise.resolve(over <= 0), `kein Überlauf bei ${names[i]}`);
         runs++;

@@ -25,6 +25,12 @@ export const Check = (p: P) => (
     <path d="M5 12.5l4.5 4.5L19 7.5" />
   </S>
 );
+export const Reset = (p: P) => (
+  <S {...p}>
+    <path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3" />
+    <path d="M4.5 4.5v4h4" />
+  </S>
+);
 export const Cross = (p: P) => (
   <S {...p}>
     <path d="M6.5 6.5l11 11M17.5 6.5l-11 11" />
