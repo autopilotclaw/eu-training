@@ -37,10 +37,10 @@ export function Glass({ children, className = "", style, as: Tag = "div", liquid
       <Tag className={`glass-holder ${className}`} style={{ ...style, height: liquid.height }}>
         <Suspense fallback={<div className="gl">{children}</div>}>
           <LiquidGlass
-            displacementScale={48}
+            displacementScale={28}
             blurAmount={0.08}
             saturation={150}
-            aberrationIntensity={1.5}
+            aberrationIntensity={0.6}
             elasticity={0}
             cornerRadius={liquid.radius}
             padding="0"

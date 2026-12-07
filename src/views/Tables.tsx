@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { TABLES, type TView } from "../data";
-import { hit, shuf } from "../lib/util";
+import { hit, shuf, useStored } from "../lib/util";
 import { Glass } from "../components/Glass";
 import { Seg } from "../components/Seg";
 import { Cross } from "../components/Icons";
@@ -34,19 +34,27 @@ export function Tables({
   const [placed, setPlaced] = useState<Record<string, Chip[]>>({});
   const [tErr, setTErr] = useState(0);
   const [graded, setGraded] = useState(false);
-  const [tWrite, setTWrite] = useState<Record<string, string>>({});
+  const [tWrite, setTWrite] = useStored<Record<string, string>>(`eu-twrite-${tb.id}`, {});
   const [wGraded, setWGraded] = useState(false);
   const [bad, setBad] = useState<string | null>(null);
   const [flash, setFlash] = useState<string | null>(null);
   const [shake, setShake] = useState(0);
+  // Üben: nach einem Fehlversuch zeigen, wo der Begriff hingehört
+  const [hint, setHint] = useState<Chip | null>(null);
+  const [say, setSay] = useState("");
+  // Handy: bei 5 Spalten nur eine Spalte zeigen (-1 = alle)
+  const narrow = useNarrow();
+  const [col, setCol] = useState(-1);
+  const colMode = narrow && tb.cols.length > 2 && view !== "look";
+  const shownCol = colMode ? (col < 0 ? 0 : col) : -1;
 
   const restart = () => {
     setBank(fresh());
     setPlaced({});
     setTErr(0);
     setGraded(false);
-    setTWrite({});
     setWGraded(false);
+    setHint(null);
   };
 
   // Ansehen zählt sofort als erledigt; Üben, wenn alles eingeordnet ist
@@ -73,9 +81,13 @@ export function Tables({
       setPlaced((p) => ({ ...p, [k]: [...(p[k] || []), ch] }));
       setBank((b) => b.slice(1));
       setFlash(k);
+      setHint(null);
+      setSay(`Richtig: ${tb.rows[r]} · ${tb.cols[c]}`);
       setTimeout(() => setFlash((f) => (f === k ? null : f)), 650);
     } else {
       setTErr((e) => e + 1);
+      setHint(ch);
+      setSay(`Falsch. Gehört zu: ${tb.rows[ch.r]} · ${tb.cols[ch.c]}`);
       setBad(k);
       setShake((s) => s + 1);
       setTimeout(() => setBad((b) => (b === k ? null : b)), 450);
@@ -119,7 +131,11 @@ export function Tables({
     if (ts) {
       const rc = ts.getBoundingClientRect();
       const dx = e.clientX < rc.left + 40 ? -12 : e.clientX > rc.right - 40 ? 12 : 0;
-      const dy = e.clientY < 70 ? -12 : e.clientY > innerHeight - 70 ? 12 : 0;
+      // Unten angedockte Ablage (Handy): erst oberhalb von ihr nach unten scrollen
+      const tr = document.querySelector<HTMLElement>(".tables .tray");
+      const docked = tr && getComputedStyle(tr).position === "fixed";
+      const bottom = docked ? tr!.getBoundingClientRect().top : innerHeight;
+      const dy = e.clientY < 70 ? -12 : e.clientY > bottom - 60 && e.clientY < bottom ? 12 : 0;
       if (dx || dy)
         d.iv = window.setInterval(() => {
           ts.scrollLeft += dx;
@@ -147,7 +163,8 @@ export function Tables({
   const ex = view === "exam";
   const done = n - bank.length;
 
-  let ok = 0;
+  // Punkte aus den Daten, nicht aus dem Rendern: im Spaltenmodus ist nur eine Spalte sichtbar
+  const ok = view === "write" && wGraded ? tb.items.filter((x) => hit(tWrite[x[1] + "_" + x[2]] || "", x[3])).length : 0;
   const cellContent = (r: number, c: number) => {
     const k = r + "_" + c;
     if (view === "write") {
@@ -160,14 +177,13 @@ export function Tables({
             aria-label={`${tb.rows[r]} · ${tb.cols[c]}`}
             rows={Math.max(2, its.length + 1)}
             readOnly={wGraded}
-            placeholder={its.length > 1 ? its.length + " Stichworte" : "Stichwort"}
+            placeholder={wGraded ? "" : its.length > 1 ? its.length + " Stichworte" : "Stichwort"}
             value={v}
             onChange={(e) => setTWrite((w) => ({ ...w, [k]: e.target.value }))}
           />
           {wGraded &&
             its.map((x) => {
               const h = hit(v, x[3]);
-              if (h) ok++;
               return (
                 <div key={x[0]} className={`got ${h ? "" : "miss"}`}>
                   {h ? "" : "fehlt: "}
@@ -182,11 +198,22 @@ export function Tables({
     return (
       <td
         key={c}
-        className={`cell ${bad === k ? "bad" : ""} ${flash === k ? "flash" : ""} ${look ? "" : "drop"}`}
+        className={`cell ${bad === k ? "bad" : ""} ${flash === k ? "flash" : ""} ${look ? "" : "drop"} ${
+          hint && hint === bank[0] && hint.r === r && hint.c === c ? "hintcell" : ""
+        }`}
         data-r={look ? undefined : r}
         data-c={look ? undefined : c}
         onClick={() => {
           if (!look && !drag.current.justDropped && bank.length) place(r, c);
+        }}
+        tabIndex={!look && bank.length ? 0 : undefined}
+        role={!look && bank.length ? "button" : undefined}
+        aria-label={!look && bank.length ? `In ${tb.rows[r]} · ${tb.cols[c]} ablegen` : undefined}
+        onKeyDown={(e) => {
+          if (!look && bank.length && (e.key === "Enter" || e.key === " ")) {
+            e.preventDefault();
+            place(r, c);
+          }
         }}
       >
         {list.map((x, i) => {
@@ -225,17 +252,19 @@ export function Tables({
 
   const table = (
     <div className="tscroll gl" ref={scrollRef} tabIndex={0} aria-label={`Tabelle ${tb.name}`}>
-      <table className={`grid g${tb.cols.length}`}>
+      <table className={`grid g${shownCol < 0 ? tb.cols.length : 1}`}>
         <thead>
           <tr>
             <th className="rh" scope="col">
               {tb.corner}
             </th>
-            {tb.cols.map((c) => (
-              <th key={c} scope="col">
-                {c}
-              </th>
-            ))}
+            {tb.cols.map((c, ci) =>
+              shownCol < 0 || shownCol === ci ? (
+                <th key={c} scope="col">
+                  {c}
+                </th>
+              ) : null,
+            )}
           </tr>
         </thead>
         <tbody>
@@ -244,7 +273,7 @@ export function Tables({
               <th className="rh" scope="row">
                 {rw}
               </th>
-              {tb.cols.map((_, ci) => cellContent(ri, ci))}
+              {tb.cols.map((_, ci) => (shownCol < 0 || shownCol === ci ? cellContent(ri, ci) : null))}
             </tr>
           ))}
         </tbody>
@@ -272,16 +301,21 @@ export function Tables({
       <div
         key={shake}
         className={`chip big ${shake && bad ? "shake" : ""}`}
-        role="button"
-        tabIndex={0}
-        aria-label={`Begriff: ${bank[0].t}. Ziehe ihn in ein Feld oder tippe ein Feld an.`}
+        role="note"
+        aria-label={`Begriff: ${bank[0].t}. Ziehe ihn in ein Feld oder wähle ein Feld der Tabelle.`}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
+        onLostPointerCapture={endDrag}
       >
         {bank[0].t}
       </div>
+      {hint && hint === bank[0] && !ex && (
+        <p className="hintline">
+          Gehört zu: <b>{tb.rows[hint.r]}</b> · <b>{tb.cols[hint.c]}</b>
+        </p>
+      )}
       <p className="mini">
         {ex
           ? "Ohne Hilfe: Du siehst erst am Ende, was stimmt. Mit dem Kreuz nimmst du einen Begriff wieder raus."
@@ -317,8 +351,9 @@ export function Tables({
             type="button"
             className="pill"
             onClick={() => {
+              const wrong = Object.entries(placed).flatMap(([k, a]) => a.filter((x) => x.r + "_" + x.c !== k)).length;
               setGraded(true);
-              step.onDone();
+              step.onScore(n - wrong, n, wrong === 0);
               scrollTo({ top: 0 });
             }}
           >
@@ -363,7 +398,6 @@ export function Tables({
     }
   }
 
-  // Schreiben: Tabelle zuerst rendern, damit "ok" gezählt ist
   const tableEl = table;
   if (view === "write") {
     tray = !wGraded ? (
@@ -373,8 +407,10 @@ export function Tables({
           type="button"
           className="pill"
           onClick={() => {
+            let got = 0;
+            for (const x of tb.items) if (hit(tWrite[x[1] + "_" + x[2]] || "", x[3])) got++;
             setWGraded(true);
-            step.onDone();
+            step.onScore(got, n, got === n);
             scrollTo({ top: 0 });
           }}
         >
@@ -393,13 +429,15 @@ export function Tables({
           </button>
           <button
             type="button"
-            className="pill sec"
+            className="link"
             onClick={() => {
-              setTWrite({});
-              setWGraded(false);
+              if (confirm("Alle Felder leeren? Dein Text in dieser Tabelle ist dann weg.")) {
+                setTWrite({});
+                setWGraded(false);
+              }
             }}
           >
-            Leeren
+            Alle Felder leeren
           </button>
           {ok === n && nextBtn}
         </div>
@@ -409,10 +447,16 @@ export function Tables({
 
   return (
     <div className="tables">
-      <div className="tctrl">
-        <Seg label="Tabelle" options={TABLES.map((t) => ({ v: t.id, label: t.name }))} value={tb.id} onChange={(v) => onRoute(v, view)} />
-        <Seg label="Modus" options={VIEWS} value={view} onChange={(v) => onRoute(tb.id, v)} />
-      </div>
+      {step.active ? (
+        <p className="tctx muted">
+          {tb.name} · {VIEWS.find((v) => v.v === view)!.label}
+        </p>
+      ) : (
+        <div className="tctrl">
+          <Seg label="Tabelle" options={TABLES.map((t) => ({ v: t.id, label: t.name }))} value={tb.id} onChange={(v) => onRoute(v, view)} />
+          <Seg label="Modus" options={VIEWS} value={view} onChange={(v) => onRoute(tb.id, v)} />
+        </div>
+      )}
       {tray && <Glass className="tray">{tray}</Glass>}
       {look && step.active && (
         <div className="btns">
@@ -421,8 +465,49 @@ export function Tables({
           </button>
         </div>
       )}
+      {colMode && (
+        <div className="colpick" role="radiogroup" aria-label="Spalte">
+          {tb.cols.map((c, ci) => {
+            const cnt = tb.items.filter((x) => x[2] === ci).length;
+            const have = Object.entries(placed).reduce((a, [k, l]) => a + (k.endsWith("_" + ci) ? l.length : 0), 0);
+            return (
+              <button
+                type="button"
+                role="radio"
+                aria-checked={shownCol === ci}
+                key={c}
+                className={`chip ${shownCol === ci ? "sel" : ""}`}
+                onClick={() => setCol(ci)}
+              >
+                {c}
+                {view === "learn" && (
+                  <span className="num cc">
+                    {have}/{cnt}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      )}
       {tableEl}
+      <p className="sr" aria-live="polite">
+        {say}
+      </p>
       <div ref={ghostRef} className="chip big ghost" hidden aria-hidden="true" />
     </div>
   );
+}
+
+// Schmaler Bildschirm (Handy): Tabellen mit vielen Spalten spaltenweise
+function useNarrow() {
+  const q = "(max-width: 600px)";
+  const [m, setM] = useState(() => typeof matchMedia !== "undefined" && matchMedia(q).matches);
+  useEffect(() => {
+    const mq = matchMedia(q);
+    const on = () => setM(mq.matches);
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  return m;
 }

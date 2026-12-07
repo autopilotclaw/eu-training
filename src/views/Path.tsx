@@ -1,14 +1,29 @@
 import { PATH, STEPS, type FlatStep } from "../data";
 import { Glass } from "../components/Glass";
 import { Check, ChevronRight, External } from "../components/Icons";
+import type { Score } from "../App";
+
+// Prüfung am Dienstag, 08.12.2026
+const EXAM = new Date(2026, 11, 8);
+function examTitle() {
+  const t = new Date();
+  const today = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+  const d = Math.round((EXAM.getTime() - today.getTime()) / 864e5);
+  if (d === 0) return "Prüfung heute";
+  if (d === 1) return "Prüfung morgen";
+  if (d > 1 && d < 7) return `Prüfung in ${d} Tagen`;
+  return "Prüfung am Dienstag";
+}
 
 export function Path({
   done,
+  scores,
   onRun,
   onLink,
   onReset,
 }: {
   done: Record<string, 1>;
+  scores: Record<string, Score>;
   onRun: (s: FlatStep) => void;
   onLink: (id: string) => void;
   onReset: () => void;
@@ -20,7 +35,7 @@ export function Path({
   return (
     <div className="path">
       <div className="ptop">
-        <h2 className="h2">Prüfung am Dienstag</h2>
+        <h2 className="h2">{examTitle()}</h2>
         <p className="muted">
           <span className="num">
             {dn} von {total}
@@ -58,16 +73,26 @@ export function Path({
             <Glass className="list steps">
               {b.steps.map((st) => {
                 const flat = STEPS.find((x) => x.id === st.id)!;
+                const sc = scores[st.id];
+                const tried = !done[st.id] && !!sc;
                 const inner = (
                   <>
-                    <span className={`dot ${done[st.id] ? "on" : ""}`} aria-label={done[st.id] ? "erledigt" : "offen"}>
+                    <span
+                      className={`dot ${done[st.id] ? "on" : tried ? "try" : ""}`}
+                      aria-label={done[st.id] ? "erledigt" : tried ? "versucht, noch nicht bestanden" : "offen"}
+                    >
                       {done[st.id] && <Check size={13} />}
                     </span>
                     <span className={`st ${st.exam ? "exam" : ""}`}>
                       {st.n}
                       <small>{st.d}</small>
                     </span>
-                    {st.exam ? <span className="tagx">Test</span> : st.link ? <span className="tagx">Extern</span> : null}
+                    {sc && (
+                      <span className={`score-tag num ${tried ? "warn" : ""}`}>
+                        {sc.ok} von {sc.n}
+                      </span>
+                    )}
+                    {st.exam && !sc ? <span className="tagx">Test</span> : st.link ? <span className="tagx">Extern</span> : null}
                     {st.link ? <External size={16} className="chev" /> : <ChevronRight size={16} className="chev" />}
                   </>
                 );

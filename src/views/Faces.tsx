@@ -76,6 +76,19 @@ export function Faces({ step }: { step: StepCtx }) {
               {p.a}
               <small>{p.b}</small>
             </div>
+            {faces[p.a] && (
+              <button
+                type="button"
+                className="link rmface"
+                onClick={() => {
+                  const next = { ...faces };
+                  delete next[p.a];
+                  setFaces(next);
+                }}
+              >
+                Entfernen
+              </button>
+            )}
             <label>
               {faces[p.a] ? "Ändern" : "Foto hinzufügen"}
               <input

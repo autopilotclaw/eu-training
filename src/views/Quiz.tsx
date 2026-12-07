@@ -20,7 +20,11 @@ type Round = {
   typed: string;
   finished: boolean;
   wrong: Set<string>;
+  missed: Set<Item>;
 };
+
+// Fragen, die mindestens einmal falsch waren (auch ohne Länder-Auswahl gezählt)
+const firstWrong = (st: Round) => st.missed.size;
 
 type Props = {
   def: QuizDef;
@@ -107,7 +111,7 @@ export function Quiz({ def, flip, typing, onFlip, onTyping, step }: Props) {
     if (!deck.length) deck = shuf(def.set);
     r.current = {
       deck, cur: null, options: [], total: deck.length, done: 0, mistakes: 0, answered: false, ok: false,
-      typo: false, chosen: null, typed: "", finished: false, wrong: new Set(),
+      typo: false, chosen: null, typed: "", finished: false, wrong: new Set(), missed: new Set(),
     };
     next();
   }, [selOf, def.set, next]);
@@ -123,6 +127,7 @@ export function Quiz({ def, flip, typing, onFlip, onTyping, step }: Props) {
     const st = r.current!;
     const cur = st.cur!;
     if (!ok && selectable) st.wrong.add(cur.a);
+    if (!ok) st.missed.add(cur);
     st.answered = true;
     st.ok = ok;
     st.typo = typo;
@@ -257,6 +262,18 @@ export function Quiz({ def, flip, typing, onFlip, onTyping, step }: Props) {
               </button>
             ))}
           </div>
+          <div className="btns sel-actions">
+          <button
+            type="button"
+            className="link"
+            onClick={() => {
+              setSelecting(null);
+              // war die Frage schon beantwortet, geht es mit der nächsten weiter
+              if (r.current?.answered) next();
+            }}
+          >
+            Abbrechen
+          </button>
           <button
             type="button"
             className="pill"
@@ -271,7 +288,7 @@ export function Quiz({ def, flip, typing, onFlip, onTyping, step }: Props) {
                 if (!deck.length) deck = shuf(def.set);
                 r.current = {
                   deck, cur: null, options: [], total: deck.length, done: 0, mistakes: 0, answered: false, ok: false,
-                  typo: false, chosen: null, typed: "", finished: false, wrong: new Set(),
+                  typo: false, chosen: null, typed: "", finished: false, wrong: new Set(), missed: new Set(),
                 };
                 next();
               }, 0);
@@ -279,6 +296,7 @@ export function Quiz({ def, flip, typing, onFlip, onTyping, step }: Props) {
           >
             Los mit {selecting.size} {selecting.size === 1 ? "Land" : "Ländern"}
           </button>
+          </div>
         </div>
       </>
     );
@@ -294,7 +312,14 @@ export function Quiz({ def, flip, typing, onFlip, onTyping, step }: Props) {
           <div className="big num">
             {st.total} von {st.total}
           </div>
-          <p className="muted">{st.mistakes ? `${st.mistakes} Fehler auf dem Weg.` : "Ohne einen Fehler."}</p>
+          <p className="muted">
+            {st.mistakes ? `${st.mistakes} Fehler auf dem Weg. ` : "Ohne einen Fehler. "}
+            {st.wrong.size > 0 || st.mistakes ? (
+              <span className="num">
+                {st.total - firstWrong(st)} von {st.total} beim ersten Versuch richtig.
+              </span>
+            ) : null}
+          </p>
           <div className="btns center">
             {step.active ? (
               <>

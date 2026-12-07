@@ -12,7 +12,15 @@ import { Write } from "./views/Write";
 import { MapExam } from "./views/MapExam";
 import { List } from "./views/List";
 
-export type StepCtx = { active: boolean; onDone: () => void; onNext: () => void };
+export type StepCtx = {
+  active: boolean;
+  /** Übungsschritt geschafft (Haken). */
+  onDone: () => void;
+  /** Ergebnis einer Aufgabe mit Punkten. Haken nur, wenn bestanden. */
+  onScore: (ok: number, n: number, passed: boolean) => void;
+  onNext: () => void;
+};
+export type Score = { ok: number; n: number };
 
 type Group = (typeof NAV)[number]["n"];
 
@@ -44,6 +52,7 @@ export default function App() {
   const [route, setRoute] = useState<Route>({ kind: "path" });
   const [curStep, setCurStep] = useState<FlatStep | null>(null);
   const [done, setDone] = useStored<Record<string, 1>>("eu-path", {});
+  const [scores, setScores] = useStored<Record<string, Score>>("eu-score", {});
 
   const go = useCallback((r: Route, step: FlatStep | null = null) => {
     setCurStep(step);
@@ -77,9 +86,14 @@ export default function App() {
     () => ({
       active: !!curStep,
       onDone: () => curStep && mark(curStep.id),
+      onScore: (ok, n, passed) => {
+        if (!curStep) return;
+        setScores((sc) => ({ ...sc, [curStep.id]: { ok, n } }));
+        if (passed) mark(curStep.id);
+      },
       onNext: nextStep,
     }),
-    [curStep, mark, nextStep],
+    [curStep, mark, nextStep, setScores],
   );
 
   const group = groupOf(route);
@@ -94,7 +108,18 @@ export default function App() {
   let view: React.ReactNode;
   switch (route.kind) {
     case "path":
-      view = <Path done={done} onRun={runStep} onLink={mark} onReset={() => setDone({})} />;
+      view = (
+        <Path
+          done={done}
+          scores={scores}
+          onRun={runStep}
+          onLink={mark}
+          onReset={() => {
+            setDone({});
+            setScores({});
+          }}
+        />
+      );
       break;
     case "quiz": {
       const def = QUIZZES[route.id];
@@ -132,9 +157,13 @@ export default function App() {
 
   return (
     <main className={`wrap ${wide}`}>
-      <header className="top">
-        <h1>EU-Training</h1>
-      </header>
+      {route.kind === "path" && !curStep ? (
+        <header className="top">
+          <h1>EU-Training</h1>
+        </header>
+      ) : (
+        <h1 className="sr">EU-Training</h1>
+      )}
 
       {curStep ? (
         <Glass className="stepbar" as="nav">
@@ -162,10 +191,10 @@ export default function App() {
               onChange={(g) => go(g === "Lernpfad" ? { kind: "path" } : routeOfSub(NAV.find((x) => x.n === g)!.ids[0]))}
             />
           </Glass>
-          {group !== "Lernpfad" && (
-            <Seg label="Modus" className="subseg" options={SUBS[group]} value={sub} onChange={(v) => go(routeOfSub(v))} />
-          )}
         </nav>
+      )}
+      {!curStep && group !== "Lernpfad" && (
+        <Seg label="Modus" className="subseg" options={SUBS[group]} value={sub} onChange={(v) => go(routeOfSub(v))} />
       )}
 
       <div className="view" key={viewKey}>

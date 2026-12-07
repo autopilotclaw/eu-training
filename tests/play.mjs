@@ -23,12 +23,17 @@ const stepName = () => page.locator(".stepbar .sb b").textContent();
 const click = (role, name) => page.getByRole(role, { name, exact: true }).first().click();
 
 async function table() {
-  const view = await page.locator(".tctrl [role=radio][aria-checked=true]").nth(1).textContent();
-  const tname = await page.locator(".tctrl [role=radio][aria-checked=true]").nth(0).textContent();
+  // Im Lernpfad gibt es keine Umschalter, nur die Zeile "Tabelle · Modus"
+  const ctxt = (await page.locator(".tctx").textContent()).trim();
+  const cut = ctxt.lastIndexOf(" · ");
+  const tname = ctxt.slice(0, cut), view = ctxt.slice(cut + 3);
+  // Handy + große Tabelle: immer nur eine Spalte sichtbar, per Chip wählen
+  const pick = async (c) => { if (await page.locator(".colpick").count()) await page.locator(".colpick [role=radio]").nth(c).click(); };
   const tb = await page.evaluate((n) => window.__EU.TABLES.find((t) => t.name === n), tname);
   if (view === "Ansehen") return click("button", "Gelesen, nächster Schritt");
   if (view === "Schreiben") {
-    for (let r = 0; r < tb.rows.length; r++) for (let c = 0; c < tb.cols.length; c++) {
+    for (let c = 0; c < tb.cols.length; c++) for (let r = 0; r < tb.rows.length; r++) {
+      if (r === 0) await pick(c);
       const t = tb.items.filter((x) => x[1] === r && x[2] === c).map((x) => x[0]).join(", ");
       await page.getByLabel(`${tb.rows[r]} · ${tb.cols[c]}`, { exact: true }).fill(t);
     }
@@ -41,11 +46,13 @@ async function table() {
   for (let i = 0; i < tb.items.length; i++) {
     const txt = await page.locator(".tray .chip.big").textContent();
     const it = tb.items.find((x) => x[0] === txt);
+    await pick(it[2]);
     const cell = page.locator(`td.cell[data-r="${it[1]}"][data-c="${it[2]}"]`);
     if (first && view === "Üben") {
       const wrong = page.locator(`td.cell[data-r="${(it[1] + 1) % tb.rows.length}"][data-c="${it[2]}"]`);
       await wrong.click();
       await expect(page.locator(".tray .cnt").textContent().then((s) => s.startsWith("0 von")), "falsches Feld zählt nicht");
+      await expect(page.locator(".hintline").isVisible(), "Hinweis zeigt richtiges Feld");
     }
     if (first && bn === "chromium") {
       await cell.scrollIntoViewIfNeeded();
@@ -121,10 +128,10 @@ async function mapx() {
 await page.locator(".pill.wide").click();
 for (let n = 0; n < 40; n++) {
   if (!(await page.locator(".stepbar").count())) { log("Ende, Ansicht:", (await page.locator("main").innerText()).slice(0, 300).replace(/\n/g, " | ")); break; }
-  await page.waitForSelector(".tctrl, .faces, .write, .llist, .mapx, .quiz, .done");
+  await page.waitForSelector(".tables, .faces, .write, .llist, .mapx, .quiz, .done");
   const s = await stepName();
   log("Schritt:", s);
-  if (await page.locator(".tctrl").count()) await table();
+  if (await page.locator(".tables").count()) await table();
   else if (await page.locator(".faces").count()) await click("button", "Überspringen");
   else if (await page.locator(".write").count()) {
     await page.getByLabel("Deine Antwort").fill("Befürworter: kaum Einfluss auf die Regierungsbildung, Hinterzimmer. Kein Initiativrecht. Kritiker: absolute Mehrheit nötig, Gesetzgebung mit dem Ministerrat. Fazit: teilweise.");

@@ -43,7 +43,8 @@ export function Write({ step }: { step: StepCtx }) {
           className="pill"
           onClick={() => {
             setShow(true);
-            step.onDone();
+            const got = WCHK.filter(([, re]) => re.test(text)).length;
+            step.onScore(got, WCHK.length, got === WCHK.length);
           }}
         >
           {show ? "Nochmal prüfen" : "Mit Lösung vergleichen"}
@@ -59,7 +60,7 @@ export function Write({ step }: { step: StepCtx }) {
           <div className="score num">
             {n} von {WCHK.length}
           </div>
-          <p className="mini">Punkte, die in deinem Text vorkommen. Die Prüfung schaut nur nach Stichworten, lies die Musterlösung trotzdem.</p>
+          <p className="mini">Punkte, die in deinem Text vorkommen. Dieser Check sucht nur nach Stichworten, lies die Musterlösung trotzdem.</p>
           <Glass className="list checks">
             {hits.map(([l, h]) => (
               <div key={l} className="crow">

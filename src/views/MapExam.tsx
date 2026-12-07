@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { ALT, MAPC } from "../data";
-import { lev, norm } from "../lib/util";
+import { ALT, MAPC, type MapRow } from "../data";
+import { lev, norm, useStored } from "../lib/util";
 import { Glass } from "../components/Glass";
 import { Seg } from "../components/Seg";
 import { Check, Cross } from "../components/Icons";
@@ -8,28 +8,45 @@ import type { StepCtx } from "../App";
 
 type Ans = { s?: "EU" | "K" | "N"; c?: string };
 
-export function MapExam({ step }: { step: StepCtx }) {
-  const [ans, setAns] = useState<Record<number, Ans>>({});
-  const [graded, setGraded] = useState(false);
+const isRight = (x: MapRow, a: Ans) => {
+  const sOk = a.s === x.s;
+  const cOk =
+    x.s === "N" || (!!a.c && ([x.c!, ...(ALT[x.c!] || [])].map(norm).includes(norm(a.c)) || lev(norm(a.c), norm(x.c!)) <= 1));
+  return sOk && cOk;
+};
+const answered = (x: MapRow, a: Ans | undefined) => !!a?.s && (a.s === "N" || !!a.c?.trim() || x.s === "N");
 
-  let ok = 0;
+export function MapExam({ step }: { step: StepCtx }) {
+  // Antworten überleben Neuladen und Wechsel in andere Bereiche
+  const [ans, setAns] = useStored<Record<number, Ans>>("eu-map", {});
+  const [graded, setGraded] = useStored("eu-map-graded", false);
+  const [onlyWrong, setOnlyWrong] = useState(false);
+
+  const filled = MAPC.filter((x, i) => answered(x, ans[i])).length;
+  const ok = graded ? MAPC.filter((x, i) => isRight(x, ans[i] || {})).length : 0;
+  const wrongCount = MAPC.length - ok;
+
+  const grade = () => {
+    const empty = MAPC.length - filled;
+    if (empty && !confirm(`${empty} ${empty === 1 ? "Land ist" : "Länder sind"} noch leer. Trotzdem auswerten?`)) return;
+    const got = MAPC.filter((x, i) => isRight(x, ans[i] || {})).length;
+    setGraded(true);
+    setOnlyWrong(false);
+    step.onScore(got, MAPC.length, got >= Math.ceil(MAPC.length * 0.9));
+    scrollTo({ top: 0 });
+  };
+
   const rows = MAPC.map((x, i) => {
     const a = ans[i] || {};
-    let cls = "",
-      sol = "";
-    if (graded) {
-      const sOk = a.s === x.s;
-      const cOk =
-        x.s === "N" ||
-        (!!a.c && ([x.c!, ...(ALT[x.c!] || [])].map(norm).includes(norm(a.c)) || lev(norm(a.c), norm(x.c!)) <= 1));
-      const good = sOk && cOk;
-      if (good) ok++;
-      cls = good ? "good" : "bad";
-      if (!good)
-        sol = `Richtig: ${x.s === "EU" ? "EU-Mitglied" : x.s === "K" ? "Beitrittskandidat" : "nicht in der EU, kein Kandidat"}${
-          x.c ? ", Hauptstadt " + x.c : ""
-        }${x.note ? " (" + x.note + ")" : ""}`;
-    }
+    const good = graded && isRight(x, a);
+    if (graded && onlyWrong && good) return null;
+    const cls = graded ? (good ? "good" : "bad") : "";
+    const sol =
+      graded && !good
+        ? `Richtig: ${x.s === "EU" ? "EU-Mitglied" : x.s === "K" ? "Beitrittskandidat" : "nicht in der EU, kein Kandidat"}${
+            x.c ? ", Hauptstadt " + x.c : ""
+          }${x.note ? " (" + x.note + ")" : ""}`
+        : "";
     return (
       <div className={`xrow ${cls}`} key={x.a}>
         <span className="nm">
@@ -52,8 +69,9 @@ export function MapExam({ step }: { step: StepCtx }) {
         />
         <input
           aria-label={`Hauptstadt von ${x.a}`}
+          className={a.s === "N" ? "dim" : ""}
           value={a.c || ""}
-          placeholder="Hauptstadt (nur bei EU oder Kandidat)"
+          placeholder={a.s === "N" ? "keine Hauptstadt nötig" : "Hauptstadt"}
           autoComplete="off"
           autoCorrect="off"
           autoCapitalize="words"
@@ -80,37 +98,68 @@ export function MapExam({ step }: { step: StepCtx }) {
           <div className="score num">
             {ok} von {MAPC.length}
           </div>
+          <p className="mini">{ok >= Math.ceil(MAPC.length * 0.9) ? "Bestanden. Ab 90 Prozent gibt es den Haken." : "Ab 90 Prozent gibt es den Haken im Lernpfad."}</p>
           <div className="btns">
-            <button
-              type="button"
-              className="pill"
-              onClick={() => {
-                setAns({});
-                setGraded(false);
-              }}
-            >
-              Nochmal
-            </button>
+            {wrongCount > 0 && (
+              <button
+                type="button"
+                className="pill"
+                onClick={() => {
+                  // Richtige bleiben stehen, nur die falschen werden geleert
+                  setAns((m) => {
+                    const n: Record<number, Ans> = {};
+                    MAPC.forEach((x, i) => {
+                      if (isRight(x, m[i] || {})) n[i] = m[i];
+                    });
+                    return n;
+                  });
+                  setGraded(false);
+                  setOnlyWrong(false);
+                }}
+              >
+                Fehler nochmal
+              </button>
+            )}
             {step.active && (
               <button type="button" className="pill sec" onClick={step.onNext}>
                 Nächster Schritt
               </button>
             )}
+            <button
+              type="button"
+              className="link"
+              onClick={() => {
+                if (confirm("Alles leeren und von vorn anfangen?")) {
+                  setAns({});
+                  setGraded(false);
+                }
+              }}
+            >
+              Ganz von vorn
+            </button>
           </div>
+          {wrongCount > 0 && (
+            <Seg
+              label="Anzeigen"
+              size="sm"
+              className="filter"
+              options={[
+                { v: "all", label: "Alle" },
+                { v: "wrong", label: `Nur Fehler (${wrongCount})` },
+              ]}
+              value={onlyWrong ? "wrong" : "all"}
+              onChange={(v) => setOnlyWrong(v === "wrong")}
+            />
+          )}
         </>
       )}
       <Glass className="list xbox">{rows}</Glass>
       {!graded && (
-        <div className="btns">
-          <button
-            type="button"
-            className="pill"
-            onClick={() => {
-              setGraded(true);
-              step.onDone();
-              scrollTo({ top: 0 });
-            }}
-          >
+        <div className="stickybar">
+          <span className="cnt num">
+            {filled} von {MAPC.length} beantwortet
+          </span>
+          <button type="button" className="pill" onClick={grade}>
             Auswerten
           </button>
         </div>
