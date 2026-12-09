@@ -505,17 +505,17 @@
     },
     {
      "list": [
-      "ils finissent → que je finisse",
-      "ils viennent → que je vienne, que nous venions",
-      "prendre → que je prenne, que nous prenions",
-      "attendre → que j'attende",
-      "dormir → que je dorme",
-      "croire → que je croie, que nous croyions",
-      "acheter → que j'achète, que nous achetions",
-      "lire → que je lise",
-      "connaître → que je connaisse",
-      "entendre → que j'entende",
-      "offrir → que j'offre"
+      "finir (beenden): ils finissent → que je finisse",
+      "venir (kommen): ils viennent → que je vienne, que nous venions",
+      "prendre (nehmen) → que je prenne, que nous prenions",
+      "attendre (warten) → que j'attende",
+      "dormir (schlafen) → que je dorme",
+      "croire (glauben) → que je croie, que nous croyions",
+      "acheter (kaufen) → que j'achète, que nous achetions",
+      "lire (lesen) → que je lise",
+      "connaître (kennen) → que je connaisse",
+      "entendre (hören) → que j'entende",
+      "offrir (schenken, anbieten) → que j'offre"
      ]
     },
     {
@@ -530,7 +530,7 @@
      ],
      "rows": [
       [
-       "être",
+       "être (sein)",
        "sois",
        "sois",
        "soit",
@@ -539,7 +539,7 @@
        "soient"
       ],
       [
-       "avoir",
+       "avoir (haben)",
        "aie",
        "aies",
        "ait",
@@ -548,7 +548,7 @@
        "aient"
       ],
       [
-       "faire",
+       "faire (machen, tun)",
        "fasse",
        "fasses",
        "fasse",
@@ -557,7 +557,7 @@
        "fassent"
       ],
       [
-       "aller",
+       "aller (gehen)",
        "aille",
        "ailles",
        "aille",
@@ -566,7 +566,7 @@
        "aillent"
       ],
       [
-       "pouvoir",
+       "pouvoir (können)",
        "puisse",
        "puisses",
        "puisse",
@@ -575,7 +575,7 @@
        "puissent"
       ],
       [
-       "savoir",
+       "savoir (wissen)",
        "sache",
        "saches",
        "sache",
@@ -584,7 +584,7 @@
        "sachent"
       ],
       [
-       "vouloir",
+       "vouloir (wollen)",
        "veuille",
        "veuilles",
        "veuille",
@@ -596,7 +596,184 @@
      "h": "Sonderformen"
     },
     {
-     "note": "falloir → qu'il faille; pleuvoir → qu'il pleuve."
+     "note": "falloir (nötig sein) → qu'il faille; pleuvoir (regnen) → qu'il pleuve."
+    },
+    {
+     "head": [
+      "Verb",
+      "deutsch"
+     ],
+     "rows": [
+      [
+       "acheter",
+       "kaufen"
+      ],
+      [
+       "s'adapter",
+       "sich anpassen"
+      ],
+      [
+       "aller",
+       "gehen"
+      ],
+      [
+       "apporter",
+       "mitbringen"
+      ],
+      [
+       "apprendre",
+       "lernen"
+      ],
+      [
+       "attendre",
+       "warten"
+      ],
+      [
+       "avoir",
+       "haben"
+      ],
+      [
+       "composer",
+       "komponieren"
+      ],
+      [
+       "connaître",
+       "kennen"
+      ],
+      [
+       "contrôler",
+       "kontrollieren"
+      ],
+      [
+       "croire",
+       "glauben"
+      ],
+      [
+       "désirer",
+       "wünschen"
+      ],
+      [
+       "dormir",
+       "schlafen"
+      ],
+      [
+       "emmener",
+       "mitnehmen"
+      ],
+      [
+       "empêcher",
+       "hindern"
+      ],
+      [
+       "entendre",
+       "hören"
+      ],
+      [
+       "essayer",
+       "versuchen"
+      ],
+      [
+       "être",
+       "sein"
+      ],
+      [
+       "faire",
+       "machen, tun"
+      ],
+      [
+       "falloir",
+       "nötig sein (il faut = man muss)"
+      ],
+      [
+       "finir",
+       "beenden"
+      ],
+      [
+       "gagner",
+       "verdienen, gewinnen"
+      ],
+      [
+       "lire",
+       "lesen"
+      ],
+      [
+       "offrir",
+       "schenken, anbieten"
+      ],
+      [
+       "oublier",
+       "vergessen"
+      ],
+      [
+       "partir",
+       "weggehen, abfahren"
+      ],
+      [
+       "pleuvoir",
+       "regnen"
+      ],
+      [
+       "poser",
+       "stellen (poser sa candidature = sich bewerben)"
+      ],
+      [
+       "pouvoir",
+       "können"
+      ],
+      [
+       "prendre",
+       "nehmen"
+      ],
+      [
+       "profiter",
+       "profitieren, nutzen"
+      ],
+      [
+       "programmer",
+       "programmieren"
+      ],
+      [
+       "rater",
+       "verpassen, durchfallen"
+      ],
+      [
+       "respecter",
+       "respektieren, einhalten"
+      ],
+      [
+       "réussir",
+       "schaffen, Erfolg haben"
+      ],
+      [
+       "sauver",
+       "retten"
+      ],
+      [
+       "savoir",
+       "wissen"
+      ],
+      [
+       "travailler",
+       "arbeiten"
+      ],
+      [
+       "trouver",
+       "finden"
+      ],
+      [
+       "venir",
+       "kommen"
+      ],
+      [
+       "vouloir",
+       "wollen"
+      ],
+      [
+       "voyager",
+       "reisen"
+      ]
+     ],
+     "h": "Alle Verben aus den Übungen"
     }
    ]
   },
@@ -607,7 +784,7 @@
     {
      "head": [
       "Form",
-      "boire"
+      "boire (trinken)"
      ],
      "rows": [
       [
@@ -643,7 +820,7 @@
     {
      "head": [
       "Form",
-      "se plaindre"
+      "se plaindre (sich beschweren)"
      ],
      "rows": [
       [
@@ -1208,7 +1385,7 @@
     {
      "id": "subj-finir-je",
      "q": "que je ___",
-     "sub": "Subjonctif · finir",
+     "sub": "Subjonctif · finir = beenden",
      "type": [
       {
        "ans": "finisse",
@@ -1223,7 +1400,7 @@
     {
      "id": "subj-finir-tu",
      "q": "que tu ___",
-     "sub": "Subjonctif · finir",
+     "sub": "Subjonctif · finir = beenden",
      "type": [
       {
        "ans": "finisses",
@@ -1238,7 +1415,7 @@
     {
      "id": "subj-finir-il",
      "q": "qu'il ___",
-     "sub": "Subjonctif · finir",
+     "sub": "Subjonctif · finir = beenden",
      "type": [
       {
        "ans": "finisse",
@@ -1253,7 +1430,7 @@
     {
      "id": "subj-finir-nous",
      "q": "que nous ___",
-     "sub": "Subjonctif · finir",
+     "sub": "Subjonctif · finir = beenden",
      "type": [
       {
        "ans": "finissions",
@@ -1268,7 +1445,7 @@
     {
      "id": "subj-finir-vous",
      "q": "que vous ___",
-     "sub": "Subjonctif · finir",
+     "sub": "Subjonctif · finir = beenden",
      "type": [
       {
        "ans": "finissiez",
@@ -1283,7 +1460,7 @@
     {
      "id": "subj-finir-ils",
      "q": "qu'ils ___",
-     "sub": "Subjonctif · finir",
+     "sub": "Subjonctif · finir = beenden",
      "type": [
       {
        "ans": "finissent",
@@ -1298,7 +1475,7 @@
     {
      "id": "subj-venir-je",
      "q": "que je ___",
-     "sub": "Subjonctif · venir",
+     "sub": "Subjonctif · venir = kommen",
      "type": [
       {
        "ans": "vienne",
@@ -1313,7 +1490,7 @@
     {
      "id": "subj-venir-tu",
      "q": "que tu ___",
-     "sub": "Subjonctif · venir",
+     "sub": "Subjonctif · venir = kommen",
      "type": [
       {
        "ans": "viennes",
@@ -1328,7 +1505,7 @@
     {
      "id": "subj-venir-il",
      "q": "qu'il ___",
-     "sub": "Subjonctif · venir",
+     "sub": "Subjonctif · venir = kommen",
      "type": [
       {
        "ans": "vienne",
@@ -1343,7 +1520,7 @@
     {
      "id": "subj-venir-nous",
      "q": "que nous ___",
-     "sub": "Subjonctif · venir",
+     "sub": "Subjonctif · venir = kommen",
      "type": [
       {
        "ans": "venions",
@@ -1358,7 +1535,7 @@
     {
      "id": "subj-venir-vous",
      "q": "que vous ___",
-     "sub": "Subjonctif · venir",
+     "sub": "Subjonctif · venir = kommen",
      "type": [
       {
        "ans": "veniez",
@@ -1373,7 +1550,7 @@
     {
      "id": "subj-venir-ils",
      "q": "qu'ils ___",
-     "sub": "Subjonctif · venir",
+     "sub": "Subjonctif · venir = kommen",
      "type": [
       {
        "ans": "viennent",
@@ -1388,7 +1565,7 @@
     {
      "id": "subj-prendre-je",
      "q": "que je ___",
-     "sub": "Subjonctif · prendre",
+     "sub": "Subjonctif · prendre = nehmen",
      "type": [
       {
        "ans": "prenne",
@@ -1403,7 +1580,7 @@
     {
      "id": "subj-prendre-tu",
      "q": "que tu ___",
-     "sub": "Subjonctif · prendre",
+     "sub": "Subjonctif · prendre = nehmen",
      "type": [
       {
        "ans": "prennes",
@@ -1418,7 +1595,7 @@
     {
      "id": "subj-prendre-il",
      "q": "qu'il ___",
-     "sub": "Subjonctif · prendre",
+     "sub": "Subjonctif · prendre = nehmen",
      "type": [
       {
        "ans": "prenne",
@@ -1433,7 +1610,7 @@
     {
      "id": "subj-prendre-nous",
      "q": "que nous ___",
-     "sub": "Subjonctif · prendre",
+     "sub": "Subjonctif · prendre = nehmen",
      "type": [
       {
        "ans": "prenions",
@@ -1448,7 +1625,7 @@
     {
      "id": "subj-prendre-vous",
      "q": "que vous ___",
-     "sub": "Subjonctif · prendre",
+     "sub": "Subjonctif · prendre = nehmen",
      "type": [
       {
        "ans": "preniez",
@@ -1463,7 +1640,7 @@
     {
      "id": "subj-prendre-ils",
      "q": "qu'ils ___",
-     "sub": "Subjonctif · prendre",
+     "sub": "Subjonctif · prendre = nehmen",
      "type": [
       {
        "ans": "prennent",
@@ -1478,7 +1655,7 @@
     {
      "id": "subj-attendre-je",
      "q": "que j'___",
-     "sub": "Subjonctif · attendre",
+     "sub": "Subjonctif · attendre = warten",
      "type": [
       {
        "ans": "attende",
@@ -1493,7 +1670,7 @@
     {
      "id": "subj-attendre-tu",
      "q": "que tu ___",
-     "sub": "Subjonctif · attendre",
+     "sub": "Subjonctif · attendre = warten",
      "type": [
       {
        "ans": "attendes",
@@ -1508,7 +1685,7 @@
     {
      "id": "subj-attendre-il",
      "q": "qu'il ___",
-     "sub": "Subjonctif · attendre",
+     "sub": "Subjonctif · attendre = warten",
      "type": [
       {
        "ans": "attende",
@@ -1523,7 +1700,7 @@
     {
      "id": "subj-attendre-nous",
      "q": "que nous ___",
-     "sub": "Subjonctif · attendre",
+     "sub": "Subjonctif · attendre = warten",
      "type": [
       {
        "ans": "attendions",
@@ -1538,7 +1715,7 @@
     {
      "id": "subj-attendre-vous",
      "q": "que vous ___",
-     "sub": "Subjonctif · attendre",
+     "sub": "Subjonctif · attendre = warten",
      "type": [
       {
        "ans": "attendiez",
@@ -1553,7 +1730,7 @@
     {
      "id": "subj-attendre-ils",
      "q": "qu'ils ___",
-     "sub": "Subjonctif · attendre",
+     "sub": "Subjonctif · attendre = warten",
      "type": [
       {
        "ans": "attendent",
@@ -1568,7 +1745,7 @@
     {
      "id": "subj-dormir-je",
      "q": "que je ___",
-     "sub": "Subjonctif · dormir",
+     "sub": "Subjonctif · dormir = schlafen",
      "type": [
       {
        "ans": "dorme",
@@ -1583,7 +1760,7 @@
     {
      "id": "subj-dormir-tu",
      "q": "que tu ___",
-     "sub": "Subjonctif · dormir",
+     "sub": "Subjonctif · dormir = schlafen",
      "type": [
       {
        "ans": "dormes",
@@ -1598,7 +1775,7 @@
     {
      "id": "subj-dormir-il",
      "q": "qu'il ___",
-     "sub": "Subjonctif · dormir",
+     "sub": "Subjonctif · dormir = schlafen",
      "type": [
       {
        "ans": "dorme",
@@ -1613,7 +1790,7 @@
     {
      "id": "subj-dormir-nous",
      "q": "que nous ___",
-     "sub": "Subjonctif · dormir",
+     "sub": "Subjonctif · dormir = schlafen",
      "type": [
       {
        "ans": "dormions",
@@ -1628,7 +1805,7 @@
     {
      "id": "subj-dormir-vous",
      "q": "que vous ___",
-     "sub": "Subjonctif · dormir",
+     "sub": "Subjonctif · dormir = schlafen",
      "type": [
       {
        "ans": "dormiez",
@@ -1643,7 +1820,7 @@
     {
      "id": "subj-dormir-ils",
      "q": "qu'ils ___",
-     "sub": "Subjonctif · dormir",
+     "sub": "Subjonctif · dormir = schlafen",
      "type": [
       {
        "ans": "dorment",
@@ -1658,7 +1835,7 @@
     {
      "id": "subj-croire-je",
      "q": "que je ___",
-     "sub": "Subjonctif · croire",
+     "sub": "Subjonctif · croire = glauben",
      "type": [
       {
        "ans": "croie",
@@ -1673,7 +1850,7 @@
     {
      "id": "subj-croire-tu",
      "q": "que tu ___",
-     "sub": "Subjonctif · croire",
+     "sub": "Subjonctif · croire = glauben",
      "type": [
       {
        "ans": "croies",
@@ -1688,7 +1865,7 @@
     {
      "id": "subj-croire-il",
      "q": "qu'il ___",
-     "sub": "Subjonctif · croire",
+     "sub": "Subjonctif · croire = glauben",
      "type": [
       {
        "ans": "croie",
@@ -1703,7 +1880,7 @@
     {
      "id": "subj-croire-nous",
      "q": "que nous ___",
-     "sub": "Subjonctif · croire",
+     "sub": "Subjonctif · croire = glauben",
      "type": [
       {
        "ans": "croyions",
@@ -1718,7 +1895,7 @@
     {
      "id": "subj-croire-vous",
      "q": "que vous ___",
-     "sub": "Subjonctif · croire",
+     "sub": "Subjonctif · croire = glauben",
      "type": [
       {
        "ans": "croyiez",
@@ -1733,7 +1910,7 @@
     {
      "id": "subj-croire-ils",
      "q": "qu'ils ___",
-     "sub": "Subjonctif · croire",
+     "sub": "Subjonctif · croire = glauben",
      "type": [
       {
        "ans": "croient",
@@ -1748,7 +1925,7 @@
     {
      "id": "subj-acheter-je",
      "q": "que j'___",
-     "sub": "Subjonctif · acheter",
+     "sub": "Subjonctif · acheter = kaufen",
      "type": [
       {
        "ans": "achète",
@@ -1763,7 +1940,7 @@
     {
      "id": "subj-acheter-tu",
      "q": "que tu ___",
-     "sub": "Subjonctif · acheter",
+     "sub": "Subjonctif · acheter = kaufen",
      "type": [
       {
        "ans": "achètes",
@@ -1778,7 +1955,7 @@
     {
      "id": "subj-acheter-il",
      "q": "qu'il ___",
-     "sub": "Subjonctif · acheter",
+     "sub": "Subjonctif · acheter = kaufen",
      "type": [
       {
        "ans": "achète",
@@ -1793,7 +1970,7 @@
     {
      "id": "subj-acheter-nous",
      "q": "que nous ___",
-     "sub": "Subjonctif · acheter",
+     "sub": "Subjonctif · acheter = kaufen",
      "type": [
       {
        "ans": "achetions",
@@ -1808,7 +1985,7 @@
     {
      "id": "subj-acheter-vous",
      "q": "que vous ___",
-     "sub": "Subjonctif · acheter",
+     "sub": "Subjonctif · acheter = kaufen",
      "type": [
       {
        "ans": "achetiez",
@@ -1823,7 +2000,7 @@
     {
      "id": "subj-acheter-ils",
      "q": "qu'ils ___",
-     "sub": "Subjonctif · acheter",
+     "sub": "Subjonctif · acheter = kaufen",
      "type": [
       {
        "ans": "achètent",
@@ -1838,7 +2015,7 @@
     {
      "id": "subj-lire-je",
      "q": "que je ___",
-     "sub": "Subjonctif · lire",
+     "sub": "Subjonctif · lire = lesen",
      "type": [
       {
        "ans": "lise",
@@ -1853,7 +2030,7 @@
     {
      "id": "subj-lire-tu",
      "q": "que tu ___",
-     "sub": "Subjonctif · lire",
+     "sub": "Subjonctif · lire = lesen",
      "type": [
       {
        "ans": "lises",
@@ -1868,7 +2045,7 @@
     {
      "id": "subj-lire-il",
      "q": "qu'il ___",
-     "sub": "Subjonctif · lire",
+     "sub": "Subjonctif · lire = lesen",
      "type": [
       {
        "ans": "lise",
@@ -1883,7 +2060,7 @@
     {
      "id": "subj-lire-nous",
      "q": "que nous ___",
-     "sub": "Subjonctif · lire",
+     "sub": "Subjonctif · lire = lesen",
      "type": [
       {
        "ans": "lisions",
@@ -1898,7 +2075,7 @@
     {
      "id": "subj-lire-vous",
      "q": "que vous ___",
-     "sub": "Subjonctif · lire",
+     "sub": "Subjonctif · lire = lesen",
      "type": [
       {
        "ans": "lisiez",
@@ -1913,7 +2090,7 @@
     {
      "id": "subj-lire-ils",
      "q": "qu'ils ___",
-     "sub": "Subjonctif · lire",
+     "sub": "Subjonctif · lire = lesen",
      "type": [
       {
        "ans": "lisent",
@@ -1928,7 +2105,7 @@
     {
      "id": "subj-connaître-je",
      "q": "que je ___",
-     "sub": "Subjonctif · connaître",
+     "sub": "Subjonctif · connaître = kennen",
      "type": [
       {
        "ans": "connaisse",
@@ -1943,7 +2120,7 @@
     {
      "id": "subj-connaître-tu",
      "q": "que tu ___",
-     "sub": "Subjonctif · connaître",
+     "sub": "Subjonctif · connaître = kennen",
      "type": [
       {
        "ans": "connaisses",
@@ -1958,7 +2135,7 @@
     {
      "id": "subj-connaître-il",
      "q": "qu'il ___",
-     "sub": "Subjonctif · connaître",
+     "sub": "Subjonctif · connaître = kennen",
      "type": [
       {
        "ans": "connaisse",
@@ -1973,7 +2150,7 @@
     {
      "id": "subj-connaître-nous",
      "q": "que nous ___",
-     "sub": "Subjonctif · connaître",
+     "sub": "Subjonctif · connaître = kennen",
      "type": [
       {
        "ans": "connaissions",
@@ -1988,7 +2165,7 @@
     {
      "id": "subj-connaître-vous",
      "q": "que vous ___",
-     "sub": "Subjonctif · connaître",
+     "sub": "Subjonctif · connaître = kennen",
      "type": [
       {
        "ans": "connaissiez",
@@ -2003,7 +2180,7 @@
     {
      "id": "subj-connaître-ils",
      "q": "qu'ils ___",
-     "sub": "Subjonctif · connaître",
+     "sub": "Subjonctif · connaître = kennen",
      "type": [
       {
        "ans": "connaissent",
@@ -2018,7 +2195,7 @@
     {
      "id": "subj-entendre-je",
      "q": "que j'___",
-     "sub": "Subjonctif · entendre",
+     "sub": "Subjonctif · entendre = hören",
      "type": [
       {
        "ans": "entende",
@@ -2036,7 +2213,7 @@
     {
      "id": "subj-entendre-tu",
      "q": "que tu ___",
-     "sub": "Subjonctif · entendre",
+     "sub": "Subjonctif · entendre = hören",
      "type": [
       {
        "ans": "entendes",
@@ -2051,7 +2228,7 @@
     {
      "id": "subj-entendre-il",
      "q": "qu'il ___",
-     "sub": "Subjonctif · entendre",
+     "sub": "Subjonctif · entendre = hören",
      "type": [
       {
        "ans": "entende",
@@ -2066,7 +2243,7 @@
     {
      "id": "subj-entendre-nous",
      "q": "que nous ___",
-     "sub": "Subjonctif · entendre",
+     "sub": "Subjonctif · entendre = hören",
      "type": [
       {
        "ans": "entendions",
@@ -2081,7 +2258,7 @@
     {
      "id": "subj-entendre-vous",
      "q": "que vous ___",
-     "sub": "Subjonctif · entendre",
+     "sub": "Subjonctif · entendre = hören",
      "type": [
       {
        "ans": "entendiez",
@@ -2096,7 +2273,7 @@
     {
      "id": "subj-entendre-ils",
      "q": "qu'ils ___",
-     "sub": "Subjonctif · entendre",
+     "sub": "Subjonctif · entendre = hören",
      "type": [
       {
        "ans": "entendent",
@@ -2111,7 +2288,7 @@
     {
      "id": "subj-offrir-je",
      "q": "que j'___",
-     "sub": "Subjonctif · offrir",
+     "sub": "Subjonctif · offrir = schenken, anbieten",
      "type": [
       {
        "ans": "offre",
@@ -2126,7 +2303,7 @@
     {
      "id": "subj-offrir-tu",
      "q": "que tu ___",
-     "sub": "Subjonctif · offrir",
+     "sub": "Subjonctif · offrir = schenken, anbieten",
      "type": [
       {
        "ans": "offres",
@@ -2141,7 +2318,7 @@
     {
      "id": "subj-offrir-il",
      "q": "qu'il ___",
-     "sub": "Subjonctif · offrir",
+     "sub": "Subjonctif · offrir = schenken, anbieten",
      "type": [
       {
        "ans": "offre",
@@ -2156,7 +2333,7 @@
     {
      "id": "subj-offrir-nous",
      "q": "que nous ___",
-     "sub": "Subjonctif · offrir",
+     "sub": "Subjonctif · offrir = schenken, anbieten",
      "type": [
       {
        "ans": "offrions",
@@ -2171,7 +2348,7 @@
     {
      "id": "subj-offrir-vous",
      "q": "que vous ___",
-     "sub": "Subjonctif · offrir",
+     "sub": "Subjonctif · offrir = schenken, anbieten",
      "type": [
       {
        "ans": "offriez",
@@ -2186,7 +2363,7 @@
     {
      "id": "subj-offrir-ils",
      "q": "qu'ils ___",
-     "sub": "Subjonctif · offrir",
+     "sub": "Subjonctif · offrir = schenken, anbieten",
      "type": [
       {
        "ans": "offrent",
@@ -2208,7 +2385,7 @@
     {
      "id": "subj-être-je",
      "q": "que je ___",
-     "sub": "Subjonctif · être",
+     "sub": "Subjonctif · être = sein",
      "type": [
       {
        "ans": "sois",
@@ -2226,7 +2403,7 @@
     {
      "id": "subj-être-tu",
      "q": "que tu ___",
-     "sub": "Subjonctif · être",
+     "sub": "Subjonctif · être = sein",
      "type": [
       {
        "ans": "sois",
@@ -2244,7 +2421,7 @@
     {
      "id": "subj-être-il",
      "q": "qu'il ___",
-     "sub": "Subjonctif · être",
+     "sub": "Subjonctif · être = sein",
      "type": [
       {
        "ans": "soit",
@@ -2262,7 +2439,7 @@
     {
      "id": "subj-être-nous",
      "q": "que nous ___",
-     "sub": "Subjonctif · être",
+     "sub": "Subjonctif · être = sein",
      "type": [
       {
        "ans": "soyons",
@@ -2280,7 +2457,7 @@
     {
      "id": "subj-être-vous",
      "q": "que vous ___",
-     "sub": "Subjonctif · être",
+     "sub": "Subjonctif · être = sein",
      "type": [
       {
        "ans": "soyez",
@@ -2298,7 +2475,7 @@
     {
      "id": "subj-être-ils",
      "q": "qu'ils ___",
-     "sub": "Subjonctif · être",
+     "sub": "Subjonctif · être = sein",
      "type": [
       {
        "ans": "soient",
@@ -2316,7 +2493,7 @@
     {
      "id": "subj-avoir-je",
      "q": "que j'___",
-     "sub": "Subjonctif · avoir",
+     "sub": "Subjonctif · avoir = haben",
      "type": [
       {
        "ans": "aie",
@@ -2334,7 +2511,7 @@
     {
      "id": "subj-avoir-tu",
      "q": "que tu ___",
-     "sub": "Subjonctif · avoir",
+     "sub": "Subjonctif · avoir = haben",
      "type": [
       {
        "ans": "aies",
@@ -2352,7 +2529,7 @@
     {
      "id": "subj-avoir-il",
      "q": "qu'il ___",
-     "sub": "Subjonctif · avoir",
+     "sub": "Subjonctif · avoir = haben",
      "type": [
       {
        "ans": "ait",
@@ -2370,7 +2547,7 @@
     {
      "id": "subj-avoir-nous",
      "q": "que nous ___",
-     "sub": "Subjonctif · avoir",
+     "sub": "Subjonctif · avoir = haben",
      "type": [
       {
        "ans": "ayons",
@@ -2388,7 +2565,7 @@
     {
      "id": "subj-avoir-vous",
      "q": "que vous ___",
-     "sub": "Subjonctif · avoir",
+     "sub": "Subjonctif · avoir = haben",
      "type": [
       {
        "ans": "ayez",
@@ -2406,7 +2583,7 @@
     {
      "id": "subj-avoir-ils",
      "q": "qu'ils ___",
-     "sub": "Subjonctif · avoir",
+     "sub": "Subjonctif · avoir = haben",
      "type": [
       {
        "ans": "aient",
@@ -2424,7 +2601,7 @@
     {
      "id": "subj-faire-je",
      "q": "que je ___",
-     "sub": "Subjonctif · faire",
+     "sub": "Subjonctif · faire = machen, tun",
      "type": [
       {
        "ans": "fasse",
@@ -2442,7 +2619,7 @@
     {
      "id": "subj-faire-tu",
      "q": "que tu ___",
-     "sub": "Subjonctif · faire",
+     "sub": "Subjonctif · faire = machen, tun",
      "type": [
       {
        "ans": "fasses",
@@ -2460,7 +2637,7 @@
     {
      "id": "subj-faire-il",
      "q": "qu'il ___",
-     "sub": "Subjonctif · faire",
+     "sub": "Subjonctif · faire = machen, tun",
      "type": [
       {
        "ans": "fasse",
@@ -2478,7 +2655,7 @@
     {
      "id": "subj-faire-nous",
      "q": "que nous ___",
-     "sub": "Subjonctif · faire",
+     "sub": "Subjonctif · faire = machen, tun",
      "type": [
       {
        "ans": "fassions",
@@ -2496,7 +2673,7 @@
     {
      "id": "subj-faire-vous",
      "q": "que vous ___",
-     "sub": "Subjonctif · faire",
+     "sub": "Subjonctif · faire = machen, tun",
      "type": [
       {
        "ans": "fassiez",
@@ -2514,7 +2691,7 @@
     {
      "id": "subj-faire-ils",
      "q": "qu'ils ___",
-     "sub": "Subjonctif · faire",
+     "sub": "Subjonctif · faire = machen, tun",
      "type": [
       {
        "ans": "fassent",
@@ -2532,7 +2709,7 @@
     {
      "id": "subj-aller-je",
      "q": "que j'___",
-     "sub": "Subjonctif · aller",
+     "sub": "Subjonctif · aller = gehen",
      "type": [
       {
        "ans": "aille",
@@ -2550,7 +2727,7 @@
     {
      "id": "subj-aller-tu",
      "q": "que tu ___",
-     "sub": "Subjonctif · aller",
+     "sub": "Subjonctif · aller = gehen",
      "type": [
       {
        "ans": "ailles",
@@ -2568,7 +2745,7 @@
     {
      "id": "subj-aller-il",
      "q": "qu'il ___",
-     "sub": "Subjonctif · aller",
+     "sub": "Subjonctif · aller = gehen",
      "type": [
       {
        "ans": "aille",
@@ -2586,7 +2763,7 @@
     {
      "id": "subj-aller-nous",
      "q": "que nous ___",
-     "sub": "Subjonctif · aller",
+     "sub": "Subjonctif · aller = gehen",
      "type": [
       {
        "ans": "allions",
@@ -2604,7 +2781,7 @@
     {
      "id": "subj-aller-vous",
      "q": "que vous ___",
-     "sub": "Subjonctif · aller",
+     "sub": "Subjonctif · aller = gehen",
      "type": [
       {
        "ans": "alliez",
@@ -2622,7 +2799,7 @@
     {
      "id": "subj-aller-ils",
      "q": "qu'ils ___",
-     "sub": "Subjonctif · aller",
+     "sub": "Subjonctif · aller = gehen",
      "type": [
       {
        "ans": "aillent",
@@ -2640,7 +2817,7 @@
     {
      "id": "subj-pouvoir-je",
      "q": "que je ___",
-     "sub": "Subjonctif · pouvoir",
+     "sub": "Subjonctif · pouvoir = können",
      "type": [
       {
        "ans": "puisse",
@@ -2658,7 +2835,7 @@
     {
      "id": "subj-pouvoir-tu",
      "q": "que tu ___",
-     "sub": "Subjonctif · pouvoir",
+     "sub": "Subjonctif · pouvoir = können",
      "type": [
       {
        "ans": "puisses",
@@ -2676,7 +2853,7 @@
     {
      "id": "subj-pouvoir-il",
      "q": "qu'il ___",
-     "sub": "Subjonctif · pouvoir",
+     "sub": "Subjonctif · pouvoir = können",
      "type": [
       {
        "ans": "puisse",
@@ -2694,7 +2871,7 @@
     {
      "id": "subj-pouvoir-nous",
      "q": "que nous ___",
-     "sub": "Subjonctif · pouvoir",
+     "sub": "Subjonctif · pouvoir = können",
      "type": [
       {
        "ans": "puissions",
@@ -2712,7 +2889,7 @@
     {
      "id": "subj-pouvoir-vous",
      "q": "que vous ___",
-     "sub": "Subjonctif · pouvoir",
+     "sub": "Subjonctif · pouvoir = können",
      "type": [
       {
        "ans": "puissiez",
@@ -2730,7 +2907,7 @@
     {
      "id": "subj-pouvoir-ils",
      "q": "qu'ils ___",
-     "sub": "Subjonctif · pouvoir",
+     "sub": "Subjonctif · pouvoir = können",
      "type": [
       {
        "ans": "puissent",
@@ -2748,7 +2925,7 @@
     {
      "id": "subj-savoir-je",
      "q": "que je ___",
-     "sub": "Subjonctif · savoir",
+     "sub": "Subjonctif · savoir = wissen",
      "type": [
       {
        "ans": "sache",
@@ -2766,7 +2943,7 @@
     {
      "id": "subj-savoir-tu",
      "q": "que tu ___",
-     "sub": "Subjonctif · savoir",
+     "sub": "Subjonctif · savoir = wissen",
      "type": [
       {
        "ans": "saches",
@@ -2784,7 +2961,7 @@
     {
      "id": "subj-savoir-il",
      "q": "qu'il ___",
-     "sub": "Subjonctif · savoir",
+     "sub": "Subjonctif · savoir = wissen",
      "type": [
       {
        "ans": "sache",
@@ -2802,7 +2979,7 @@
     {
      "id": "subj-savoir-nous",
      "q": "que nous ___",
-     "sub": "Subjonctif · savoir",
+     "sub": "Subjonctif · savoir = wissen",
      "type": [
       {
        "ans": "sachions",
@@ -2820,7 +2997,7 @@
     {
      "id": "subj-savoir-vous",
      "q": "que vous ___",
-     "sub": "Subjonctif · savoir",
+     "sub": "Subjonctif · savoir = wissen",
      "type": [
       {
        "ans": "sachiez",
@@ -2838,7 +3015,7 @@
     {
      "id": "subj-savoir-ils",
      "q": "qu'ils ___",
-     "sub": "Subjonctif · savoir",
+     "sub": "Subjonctif · savoir = wissen",
      "type": [
       {
        "ans": "sachent",
@@ -2856,7 +3033,7 @@
     {
      "id": "subj-vouloir-je",
      "q": "que je ___",
-     "sub": "Subjonctif · vouloir",
+     "sub": "Subjonctif · vouloir = wollen",
      "type": [
       {
        "ans": "veuille",
@@ -2874,7 +3051,7 @@
     {
      "id": "subj-vouloir-tu",
      "q": "que tu ___",
-     "sub": "Subjonctif · vouloir",
+     "sub": "Subjonctif · vouloir = wollen",
      "type": [
       {
        "ans": "veuilles",
@@ -2892,7 +3069,7 @@
     {
      "id": "subj-vouloir-il",
      "q": "qu'il ___",
-     "sub": "Subjonctif · vouloir",
+     "sub": "Subjonctif · vouloir = wollen",
      "type": [
       {
        "ans": "veuille",
@@ -2910,7 +3087,7 @@
     {
      "id": "subj-vouloir-nous",
      "q": "que nous ___",
-     "sub": "Subjonctif · vouloir",
+     "sub": "Subjonctif · vouloir = wollen",
      "type": [
       {
        "ans": "voulions",
@@ -2928,7 +3105,7 @@
     {
      "id": "subj-vouloir-vous",
      "q": "que vous ___",
-     "sub": "Subjonctif · vouloir",
+     "sub": "Subjonctif · vouloir = wollen",
      "type": [
       {
        "ans": "vouliez",
@@ -2946,7 +3123,7 @@
     {
      "id": "subj-vouloir-ils",
      "q": "qu'ils ___",
-     "sub": "Subjonctif · vouloir",
+     "sub": "Subjonctif · vouloir = wollen",
      "type": [
       {
        "ans": "veuillent",
@@ -3007,7 +3184,7 @@
     {
      "id": "subj-finir-je",
      "q": "que je ___",
-     "sub": "Subjonctif · finir",
+     "sub": "Subjonctif · finir = beenden",
      "type": [
       {
        "ans": "finisse",
@@ -3022,7 +3199,7 @@
     {
      "id": "subj-finir-tu",
      "q": "que tu ___",
-     "sub": "Subjonctif · finir",
+     "sub": "Subjonctif · finir = beenden",
      "type": [
       {
        "ans": "finisses",
@@ -3037,7 +3214,7 @@
     {
      "id": "subj-finir-il",
      "q": "qu'il ___",
-     "sub": "Subjonctif · finir",
+     "sub": "Subjonctif · finir = beenden",
      "type": [
       {
        "ans": "finisse",
@@ -3052,7 +3229,7 @@
     {
      "id": "subj-finir-nous",
      "q": "que nous ___",
-     "sub": "Subjonctif · finir",
+     "sub": "Subjonctif · finir = beenden",
      "type": [
       {
        "ans": "finissions",
@@ -3067,7 +3244,7 @@
     {
      "id": "subj-finir-vous",
      "q": "que vous ___",
-     "sub": "Subjonctif · finir",
+     "sub": "Subjonctif · finir = beenden",
      "type": [
       {
        "ans": "finissiez",
@@ -3082,7 +3259,7 @@
     {
      "id": "subj-finir-ils",
      "q": "qu'ils ___",
-     "sub": "Subjonctif · finir",
+     "sub": "Subjonctif · finir = beenden",
      "type": [
       {
        "ans": "finissent",
@@ -3097,7 +3274,7 @@
     {
      "id": "subj-venir-je",
      "q": "que je ___",
-     "sub": "Subjonctif · venir",
+     "sub": "Subjonctif · venir = kommen",
      "type": [
       {
        "ans": "vienne",
@@ -3112,7 +3289,7 @@
     {
      "id": "subj-venir-tu",
      "q": "que tu ___",
-     "sub": "Subjonctif · venir",
+     "sub": "Subjonctif · venir = kommen",
      "type": [
       {
        "ans": "viennes",
@@ -3127,7 +3304,7 @@
     {
      "id": "subj-venir-il",
      "q": "qu'il ___",
-     "sub": "Subjonctif · venir",
+     "sub": "Subjonctif · venir = kommen",
      "type": [
       {
        "ans": "vienne",
@@ -3142,7 +3319,7 @@
     {
      "id": "subj-venir-nous",
      "q": "que nous ___",
-     "sub": "Subjonctif · venir",
+     "sub": "Subjonctif · venir = kommen",
      "type": [
       {
        "ans": "venions",
@@ -3157,7 +3334,7 @@
     {
      "id": "subj-venir-vous",
      "q": "que vous ___",
-     "sub": "Subjonctif · venir",
+     "sub": "Subjonctif · venir = kommen",
      "type": [
       {
        "ans": "veniez",
@@ -3172,7 +3349,7 @@
     {
      "id": "subj-venir-ils",
      "q": "qu'ils ___",
-     "sub": "Subjonctif · venir",
+     "sub": "Subjonctif · venir = kommen",
      "type": [
       {
        "ans": "viennent",
@@ -3187,7 +3364,7 @@
     {
      "id": "subj-prendre-je",
      "q": "que je ___",
-     "sub": "Subjonctif · prendre",
+     "sub": "Subjonctif · prendre = nehmen",
      "type": [
       {
        "ans": "prenne",
@@ -3202,7 +3379,7 @@
     {
      "id": "subj-prendre-tu",
      "q": "que tu ___",
-     "sub": "Subjonctif · prendre",
+     "sub": "Subjonctif · prendre = nehmen",
      "type": [
       {
        "ans": "prennes",
@@ -3217,7 +3394,7 @@
     {
      "id": "subj-prendre-il",
      "q": "qu'il ___",
-     "sub": "Subjonctif · prendre",
+     "sub": "Subjonctif · prendre = nehmen",
      "type": [
       {
        "ans": "prenne",
@@ -3232,7 +3409,7 @@
     {
      "id": "subj-prendre-nous",
      "q": "que nous ___",
-     "sub": "Subjonctif · prendre",
+     "sub": "Subjonctif · prendre = nehmen",
      "type": [
       {
        "ans": "prenions",
@@ -3247,7 +3424,7 @@
     {
      "id": "subj-prendre-vous",
      "q": "que vous ___",
-     "sub": "Subjonctif · prendre",
+     "sub": "Subjonctif · prendre = nehmen",
      "type": [
       {
        "ans": "preniez",
@@ -3262,7 +3439,7 @@
     {
      "id": "subj-prendre-ils",
      "q": "qu'ils ___",
-     "sub": "Subjonctif · prendre",
+     "sub": "Subjonctif · prendre = nehmen",
      "type": [
       {
        "ans": "prennent",
@@ -3277,7 +3454,7 @@
     {
      "id": "subj-attendre-je",
      "q": "que j'___",
-     "sub": "Subjonctif · attendre",
+     "sub": "Subjonctif · attendre = warten",
      "type": [
       {
        "ans": "attende",
@@ -3292,7 +3469,7 @@
     {
      "id": "subj-attendre-tu",
      "q": "que tu ___",
-     "sub": "Subjonctif · attendre",
+     "sub": "Subjonctif · attendre = warten",
      "type": [
       {
        "ans": "attendes",
@@ -3307,7 +3484,7 @@
     {
      "id": "subj-attendre-il",
      "q": "qu'il ___",
-     "sub": "Subjonctif · attendre",
+     "sub": "Subjonctif · attendre = warten",
      "type": [
       {
        "ans": "attende",
@@ -3322,7 +3499,7 @@
     {
      "id": "subj-attendre-nous",
      "q": "que nous ___",
-     "sub": "Subjonctif · attendre",
+     "sub": "Subjonctif · attendre = warten",
      "type": [
       {
        "ans": "attendions",
@@ -3337,7 +3514,7 @@
     {
      "id": "subj-attendre-vous",
      "q": "que vous ___",
-     "sub": "Subjonctif · attendre",
+     "sub": "Subjonctif · attendre = warten",
      "type": [
       {
        "ans": "attendiez",
@@ -3352,7 +3529,7 @@
     {
      "id": "subj-attendre-ils",
      "q": "qu'ils ___",
-     "sub": "Subjonctif · attendre",
+     "sub": "Subjonctif · attendre = warten",
      "type": [
       {
        "ans": "attendent",
@@ -3367,7 +3544,7 @@
     {
      "id": "subj-dormir-je",
      "q": "que je ___",
-     "sub": "Subjonctif · dormir",
+     "sub": "Subjonctif · dormir = schlafen",
      "type": [
       {
        "ans": "dorme",
@@ -3382,7 +3559,7 @@
     {
      "id": "subj-dormir-tu",
      "q": "que tu ___",
-     "sub": "Subjonctif · dormir",
+     "sub": "Subjonctif · dormir = schlafen",
      "type": [
       {
        "ans": "dormes",
@@ -3397,7 +3574,7 @@
     {
      "id": "subj-dormir-il",
      "q": "qu'il ___",
-     "sub": "Subjonctif · dormir",
+     "sub": "Subjonctif · dormir = schlafen",
      "type": [
       {
        "ans": "dorme",
@@ -3412,7 +3589,7 @@
     {
      "id": "subj-dormir-nous",
      "q": "que nous ___",
-     "sub": "Subjonctif · dormir",
+     "sub": "Subjonctif · dormir = schlafen",
      "type": [
       {
        "ans": "dormions",
@@ -3427,7 +3604,7 @@
     {
      "id": "subj-dormir-vous",
      "q": "que vous ___",
-     "sub": "Subjonctif · dormir",
+     "sub": "Subjonctif · dormir = schlafen",
      "type": [
       {
        "ans": "dormiez",
@@ -3442,7 +3619,7 @@
     {
      "id": "subj-dormir-ils",
      "q": "qu'ils ___",
-     "sub": "Subjonctif · dormir",
+     "sub": "Subjonctif · dormir = schlafen",
      "type": [
       {
        "ans": "dorment",
@@ -3457,7 +3634,7 @@
     {
      "id": "subj-croire-je",
      "q": "que je ___",
-     "sub": "Subjonctif · croire",
+     "sub": "Subjonctif · croire = glauben",
      "type": [
       {
        "ans": "croie",
@@ -3472,7 +3649,7 @@
     {
      "id": "subj-croire-tu",
      "q": "que tu ___",
-     "sub": "Subjonctif · croire",
+     "sub": "Subjonctif · croire = glauben",
      "type": [
       {
        "ans": "croies",
@@ -3487,7 +3664,7 @@
     {
      "id": "subj-croire-il",
      "q": "qu'il ___",
-     "sub": "Subjonctif · croire",
+     "sub": "Subjonctif · croire = glauben",
      "type": [
       {
        "ans": "croie",
@@ -3502,7 +3679,7 @@
     {
      "id": "subj-croire-nous",
      "q": "que nous ___",
-     "sub": "Subjonctif · croire",
+     "sub": "Subjonctif · croire = glauben",
      "type": [
       {
        "ans": "croyions",
@@ -3517,7 +3694,7 @@
     {
      "id": "subj-croire-vous",
      "q": "que vous ___",
-     "sub": "Subjonctif · croire",
+     "sub": "Subjonctif · croire = glauben",
      "type": [
       {
        "ans": "croyiez",
@@ -3532,7 +3709,7 @@
     {
      "id": "subj-croire-ils",
      "q": "qu'ils ___",
-     "sub": "Subjonctif · croire",
+     "sub": "Subjonctif · croire = glauben",
      "type": [
       {
        "ans": "croient",
@@ -3547,7 +3724,7 @@
     {
      "id": "subj-acheter-je",
      "q": "que j'___",
-     "sub": "Subjonctif · acheter",
+     "sub": "Subjonctif · acheter = kaufen",
      "type": [
       {
        "ans": "achète",
@@ -3562,7 +3739,7 @@
     {
      "id": "subj-acheter-tu",
      "q": "que tu ___",
-     "sub": "Subjonctif · acheter",
+     "sub": "Subjonctif · acheter = kaufen",
      "type": [
       {
        "ans": "achètes",
@@ -3577,7 +3754,7 @@
     {
      "id": "subj-acheter-il",
      "q": "qu'il ___",
-     "sub": "Subjonctif · acheter",
+     "sub": "Subjonctif · acheter = kaufen",
      "type": [
       {
        "ans": "achète",
@@ -3592,7 +3769,7 @@
     {
      "id": "subj-acheter-nous",
      "q": "que nous ___",
-     "sub": "Subjonctif · acheter",
+     "sub": "Subjonctif · acheter = kaufen",
      "type": [
       {
        "ans": "achetions",
@@ -3607,7 +3784,7 @@
     {
      "id": "subj-acheter-vous",
      "q": "que vous ___",
-     "sub": "Subjonctif · acheter",
+     "sub": "Subjonctif · acheter = kaufen",
      "type": [
       {
        "ans": "achetiez",
@@ -3622,7 +3799,7 @@
     {
      "id": "subj-acheter-ils",
      "q": "qu'ils ___",
-     "sub": "Subjonctif · acheter",
+     "sub": "Subjonctif · acheter = kaufen",
      "type": [
       {
        "ans": "achètent",
@@ -3637,7 +3814,7 @@
     {
      "id": "subj-lire-je",
      "q": "que je ___",
-     "sub": "Subjonctif · lire",
+     "sub": "Subjonctif · lire = lesen",
      "type": [
       {
        "ans": "lise",
@@ -3652,7 +3829,7 @@
     {
      "id": "subj-lire-tu",
      "q": "que tu ___",
-     "sub": "Subjonctif · lire",
+     "sub": "Subjonctif · lire = lesen",
      "type": [
       {
        "ans": "lises",
@@ -3667,7 +3844,7 @@
     {
      "id": "subj-lire-il",
      "q": "qu'il ___",
-     "sub": "Subjonctif · lire",
+     "sub": "Subjonctif · lire = lesen",
      "type": [
       {
        "ans": "lise",
@@ -3682,7 +3859,7 @@
     {
      "id": "subj-lire-nous",
      "q": "que nous ___",
-     "sub": "Subjonctif · lire",
+     "sub": "Subjonctif · lire = lesen",
      "type": [
       {
        "ans": "lisions",
@@ -3697,7 +3874,7 @@
     {
      "id": "subj-lire-vous",
      "q": "que vous ___",
-     "sub": "Subjonctif · lire",
+     "sub": "Subjonctif · lire = lesen",
      "type": [
       {
        "ans": "lisiez",
@@ -3712,7 +3889,7 @@
     {
      "id": "subj-lire-ils",
      "q": "qu'ils ___",
-     "sub": "Subjonctif · lire",
+     "sub": "Subjonctif · lire = lesen",
      "type": [
       {
        "ans": "lisent",
@@ -3727,7 +3904,7 @@
     {
      "id": "subj-connaître-je",
      "q": "que je ___",
-     "sub": "Subjonctif · connaître",
+     "sub": "Subjonctif · connaître = kennen",
      "type": [
       {
        "ans": "connaisse",
@@ -3742,7 +3919,7 @@
     {
      "id": "subj-connaître-tu",
      "q": "que tu ___",
-     "sub": "Subjonctif · connaître",
+     "sub": "Subjonctif · connaître = kennen",
      "type": [
       {
        "ans": "connaisses",
@@ -3757,7 +3934,7 @@
     {
      "id": "subj-connaître-il",
      "q": "qu'il ___",
-     "sub": "Subjonctif · connaître",
+     "sub": "Subjonctif · connaître = kennen",
      "type": [
       {
        "ans": "connaisse",
@@ -3772,7 +3949,7 @@
     {
      "id": "subj-connaître-nous",
      "q": "que nous ___",
-     "sub": "Subjonctif · connaître",
+     "sub": "Subjonctif · connaître = kennen",
      "type": [
       {
        "ans": "connaissions",
@@ -3787,7 +3964,7 @@
     {
      "id": "subj-connaître-vous",
      "q": "que vous ___",
-     "sub": "Subjonctif · connaître",
+     "sub": "Subjonctif · connaître = kennen",
      "type": [
       {
        "ans": "connaissiez",
@@ -3802,7 +3979,7 @@
     {
      "id": "subj-connaître-ils",
      "q": "qu'ils ___",
-     "sub": "Subjonctif · connaître",
+     "sub": "Subjonctif · connaître = kennen",
      "type": [
       {
        "ans": "connaissent",
@@ -3817,7 +3994,7 @@
     {
      "id": "subj-entendre-je",
      "q": "que j'___",
-     "sub": "Subjonctif · entendre",
+     "sub": "Subjonctif · entendre = hören",
      "type": [
       {
        "ans": "entende",
@@ -3835,7 +4012,7 @@
     {
      "id": "subj-entendre-tu",
      "q": "que tu ___",
-     "sub": "Subjonctif · entendre",
+     "sub": "Subjonctif · entendre = hören",
      "type": [
       {
        "ans": "entendes",
@@ -3850,7 +4027,7 @@
     {
      "id": "subj-entendre-il",
      "q": "qu'il ___",
-     "sub": "Subjonctif · entendre",
+     "sub": "Subjonctif · entendre = hören",
      "type": [
       {
        "ans": "entende",
@@ -3865,7 +4042,7 @@
     {
      "id": "subj-entendre-nous",
      "q": "que nous ___",
-     "sub": "Subjonctif · entendre",
+     "sub": "Subjonctif · entendre = hören",
      "type": [
       {
        "ans": "entendions",
@@ -3880,7 +4057,7 @@
     {
      "id": "subj-entendre-vous",
      "q": "que vous ___",
-     "sub": "Subjonctif · entendre",
+     "sub": "Subjonctif · entendre = hören",
      "type": [
       {
        "ans": "entendiez",
@@ -3895,7 +4072,7 @@
     {
      "id": "subj-entendre-ils",
      "q": "qu'ils ___",
-     "sub": "Subjonctif · entendre",
+     "sub": "Subjonctif · entendre = hören",
      "type": [
       {
        "ans": "entendent",
@@ -3910,7 +4087,7 @@
     {
      "id": "subj-offrir-je",
      "q": "que j'___",
-     "sub": "Subjonctif · offrir",
+     "sub": "Subjonctif · offrir = schenken, anbieten",
      "type": [
       {
        "ans": "offre",
@@ -3925,7 +4102,7 @@
     {
      "id": "subj-offrir-tu",
      "q": "que tu ___",
-     "sub": "Subjonctif · offrir",
+     "sub": "Subjonctif · offrir = schenken, anbieten",
      "type": [
       {
        "ans": "offres",
@@ -3940,7 +4117,7 @@
     {
      "id": "subj-offrir-il",
      "q": "qu'il ___",
-     "sub": "Subjonctif · offrir",
+     "sub": "Subjonctif · offrir = schenken, anbieten",
      "type": [
       {
        "ans": "offre",
@@ -3955,7 +4132,7 @@
     {
      "id": "subj-offrir-nous",
      "q": "que nous ___",
-     "sub": "Subjonctif · offrir",
+     "sub": "Subjonctif · offrir = schenken, anbieten",
      "type": [
       {
        "ans": "offrions",
@@ -3970,7 +4147,7 @@
     {
      "id": "subj-offrir-vous",
      "q": "que vous ___",
-     "sub": "Subjonctif · offrir",
+     "sub": "Subjonctif · offrir = schenken, anbieten",
      "type": [
       {
        "ans": "offriez",
@@ -3985,7 +4162,7 @@
     {
      "id": "subj-offrir-ils",
      "q": "qu'ils ___",
-     "sub": "Subjonctif · offrir",
+     "sub": "Subjonctif · offrir = schenken, anbieten",
      "type": [
       {
        "ans": "offrent",
@@ -4000,7 +4177,7 @@
     {
      "id": "subj-être-je",
      "q": "que je ___",
-     "sub": "Subjonctif · être",
+     "sub": "Subjonctif · être = sein",
      "type": [
       {
        "ans": "sois",
@@ -4018,7 +4195,7 @@
     {
      "id": "subj-être-tu",
      "q": "que tu ___",
-     "sub": "Subjonctif · être",
+     "sub": "Subjonctif · être = sein",
      "type": [
       {
        "ans": "sois",
@@ -4036,7 +4213,7 @@
     {
      "id": "subj-être-il",
      "q": "qu'il ___",
-     "sub": "Subjonctif · être",
+     "sub": "Subjonctif · être = sein",
      "type": [
       {
        "ans": "soit",
@@ -4054,7 +4231,7 @@
     {
      "id": "subj-être-nous",
      "q": "que nous ___",
-     "sub": "Subjonctif · être",
+     "sub": "Subjonctif · être = sein",
      "type": [
       {
        "ans": "soyons",
@@ -4072,7 +4249,7 @@
     {
      "id": "subj-être-vous",
      "q": "que vous ___",
-     "sub": "Subjonctif · être",
+     "sub": "Subjonctif · être = sein",
      "type": [
       {
        "ans": "soyez",
@@ -4090,7 +4267,7 @@
     {
      "id": "subj-être-ils",
      "q": "qu'ils ___",
-     "sub": "Subjonctif · être",
+     "sub": "Subjonctif · être = sein",
      "type": [
       {
        "ans": "soient",
@@ -4108,7 +4285,7 @@
     {
      "id": "subj-avoir-je",
      "q": "que j'___",
-     "sub": "Subjonctif · avoir",
+     "sub": "Subjonctif · avoir = haben",
      "type": [
       {
        "ans": "aie",
@@ -4126,7 +4303,7 @@
     {
      "id": "subj-avoir-tu",
      "q": "que tu ___",
-     "sub": "Subjonctif · avoir",
+     "sub": "Subjonctif · avoir = haben",
      "type": [
       {
        "ans": "aies",
@@ -4144,7 +4321,7 @@
     {
      "id": "subj-avoir-il",
      "q": "qu'il ___",
-     "sub": "Subjonctif · avoir",
+     "sub": "Subjonctif · avoir = haben",
      "type": [
       {
        "ans": "ait",
@@ -4162,7 +4339,7 @@
     {
      "id": "subj-avoir-nous",
      "q": "que nous ___",
-     "sub": "Subjonctif · avoir",
+     "sub": "Subjonctif · avoir = haben",
      "type": [
       {
        "ans": "ayons",
@@ -4180,7 +4357,7 @@
     {
      "id": "subj-avoir-vous",
      "q": "que vous ___",
-     "sub": "Subjonctif · avoir",
+     "sub": "Subjonctif · avoir = haben",
      "type": [
       {
        "ans": "ayez",
@@ -4198,7 +4375,7 @@
     {
      "id": "subj-avoir-ils",
      "q": "qu'ils ___",
-     "sub": "Subjonctif · avoir",
+     "sub": "Subjonctif · avoir = haben",
      "type": [
       {
        "ans": "aient",
@@ -4216,7 +4393,7 @@
     {
      "id": "subj-faire-je",
      "q": "que je ___",
-     "sub": "Subjonctif · faire",
+     "sub": "Subjonctif · faire = machen, tun",
      "type": [
       {
        "ans": "fasse",
@@ -4234,7 +4411,7 @@
     {
      "id": "subj-faire-tu",
      "q": "que tu ___",
-     "sub": "Subjonctif · faire",
+     "sub": "Subjonctif · faire = machen, tun",
      "type": [
       {
        "ans": "fasses",
@@ -4252,7 +4429,7 @@
     {
      "id": "subj-faire-il",
      "q": "qu'il ___",
-     "sub": "Subjonctif · faire",
+     "sub": "Subjonctif · faire = machen, tun",
      "type": [
       {
        "ans": "fasse",
@@ -4270,7 +4447,7 @@
     {
      "id": "subj-faire-nous",
      "q": "que nous ___",
-     "sub": "Subjonctif · faire",
+     "sub": "Subjonctif · faire = machen, tun",
      "type": [
       {
        "ans": "fassions",
@@ -4288,7 +4465,7 @@
     {
      "id": "subj-faire-vous",
      "q": "que vous ___",
-     "sub": "Subjonctif · faire",
+     "sub": "Subjonctif · faire = machen, tun",
      "type": [
       {
        "ans": "fassiez",
@@ -4306,7 +4483,7 @@
     {
      "id": "subj-faire-ils",
      "q": "qu'ils ___",
-     "sub": "Subjonctif · faire",
+     "sub": "Subjonctif · faire = machen, tun",
      "type": [
       {
        "ans": "fassent",
@@ -4324,7 +4501,7 @@
     {
      "id": "subj-aller-je",
      "q": "que j'___",
-     "sub": "Subjonctif · aller",
+     "sub": "Subjonctif · aller = gehen",
      "type": [
       {
        "ans": "aille",
@@ -4342,7 +4519,7 @@
     {
      "id": "subj-aller-tu",
      "q": "que tu ___",
-     "sub": "Subjonctif · aller",
+     "sub": "Subjonctif · aller = gehen",
      "type": [
       {
        "ans": "ailles",
@@ -4360,7 +4537,7 @@
     {
      "id": "subj-aller-il",
      "q": "qu'il ___",
-     "sub": "Subjonctif · aller",
+     "sub": "Subjonctif · aller = gehen",
      "type": [
       {
        "ans": "aille",
@@ -4378,7 +4555,7 @@
     {
      "id": "subj-aller-nous",
      "q": "que nous ___",
-     "sub": "Subjonctif · aller",
+     "sub": "Subjonctif · aller = gehen",
      "type": [
       {
        "ans": "allions",
@@ -4396,7 +4573,7 @@
     {
      "id": "subj-aller-vous",
      "q": "que vous ___",
-     "sub": "Subjonctif · aller",
+     "sub": "Subjonctif · aller = gehen",
      "type": [
       {
        "ans": "alliez",
@@ -4414,7 +4591,7 @@
     {
      "id": "subj-aller-ils",
      "q": "qu'ils ___",
-     "sub": "Subjonctif · aller",
+     "sub": "Subjonctif · aller = gehen",
      "type": [
       {
        "ans": "aillent",
@@ -4432,7 +4609,7 @@
     {
      "id": "subj-pouvoir-je",
      "q": "que je ___",
-     "sub": "Subjonctif · pouvoir",
+     "sub": "Subjonctif · pouvoir = können",
      "type": [
       {
        "ans": "puisse",
@@ -4450,7 +4627,7 @@
     {
      "id": "subj-pouvoir-tu",
      "q": "que tu ___",
-     "sub": "Subjonctif · pouvoir",
+     "sub": "Subjonctif · pouvoir = können",
      "type": [
       {
        "ans": "puisses",
@@ -4468,7 +4645,7 @@
     {
      "id": "subj-pouvoir-il",
      "q": "qu'il ___",
-     "sub": "Subjonctif · pouvoir",
+     "sub": "Subjonctif · pouvoir = können",
      "type": [
       {
        "ans": "puisse",
@@ -4486,7 +4663,7 @@
     {
      "id": "subj-pouvoir-nous",
      "q": "que nous ___",
-     "sub": "Subjonctif · pouvoir",
+     "sub": "Subjonctif · pouvoir = können",
      "type": [
       {
        "ans": "puissions",
@@ -4504,7 +4681,7 @@
     {
      "id": "subj-pouvoir-vous",
      "q": "que vous ___",
-     "sub": "Subjonctif · pouvoir",
+     "sub": "Subjonctif · pouvoir = können",
      "type": [
       {
        "ans": "puissiez",
@@ -4522,7 +4699,7 @@
     {
      "id": "subj-pouvoir-ils",
      "q": "qu'ils ___",
-     "sub": "Subjonctif · pouvoir",
+     "sub": "Subjonctif · pouvoir = können",
      "type": [
       {
        "ans": "puissent",
@@ -4540,7 +4717,7 @@
     {
      "id": "subj-savoir-je",
      "q": "que je ___",
-     "sub": "Subjonctif · savoir",
+     "sub": "Subjonctif · savoir = wissen",
      "type": [
       {
        "ans": "sache",
@@ -4558,7 +4735,7 @@
     {
      "id": "subj-savoir-tu",
      "q": "que tu ___",
-     "sub": "Subjonctif · savoir",
+     "sub": "Subjonctif · savoir = wissen",
      "type": [
       {
        "ans": "saches",
@@ -4576,7 +4753,7 @@
     {
      "id": "subj-savoir-il",
      "q": "qu'il ___",
-     "sub": "Subjonctif · savoir",
+     "sub": "Subjonctif · savoir = wissen",
      "type": [
       {
        "ans": "sache",
@@ -4594,7 +4771,7 @@
     {
      "id": "subj-savoir-nous",
      "q": "que nous ___",
-     "sub": "Subjonctif · savoir",
+     "sub": "Subjonctif · savoir = wissen",
      "type": [
       {
        "ans": "sachions",
@@ -4612,7 +4789,7 @@
     {
      "id": "subj-savoir-vous",
      "q": "que vous ___",
-     "sub": "Subjonctif · savoir",
+     "sub": "Subjonctif · savoir = wissen",
      "type": [
       {
        "ans": "sachiez",
@@ -4630,7 +4807,7 @@
     {
      "id": "subj-savoir-ils",
      "q": "qu'ils ___",
-     "sub": "Subjonctif · savoir",
+     "sub": "Subjonctif · savoir = wissen",
      "type": [
       {
        "ans": "sachent",
@@ -4648,7 +4825,7 @@
     {
      "id": "subj-vouloir-je",
      "q": "que je ___",
-     "sub": "Subjonctif · vouloir",
+     "sub": "Subjonctif · vouloir = wollen",
      "type": [
       {
        "ans": "veuille",
@@ -4666,7 +4843,7 @@
     {
      "id": "subj-vouloir-tu",
      "q": "que tu ___",
-     "sub": "Subjonctif · vouloir",
+     "sub": "Subjonctif · vouloir = wollen",
      "type": [
       {
        "ans": "veuilles",
@@ -4684,7 +4861,7 @@
     {
      "id": "subj-vouloir-il",
      "q": "qu'il ___",
-     "sub": "Subjonctif · vouloir",
+     "sub": "Subjonctif · vouloir = wollen",
      "type": [
       {
        "ans": "veuille",
@@ -4702,7 +4879,7 @@
     {
      "id": "subj-vouloir-nous",
      "q": "que nous ___",
-     "sub": "Subjonctif · vouloir",
+     "sub": "Subjonctif · vouloir = wollen",
      "type": [
       {
        "ans": "voulions",
@@ -4720,7 +4897,7 @@
     {
      "id": "subj-vouloir-vous",
      "q": "que vous ___",
-     "sub": "Subjonctif · vouloir",
+     "sub": "Subjonctif · vouloir = wollen",
      "type": [
       {
        "ans": "vouliez",
@@ -4738,7 +4915,7 @@
     {
      "id": "subj-vouloir-ils",
      "q": "qu'ils ___",
-     "sub": "Subjonctif · vouloir",
+     "sub": "Subjonctif · vouloir = wollen",
      "type": [
       {
        "ans": "veuillent",
@@ -4799,7 +4976,7 @@
     {
      "id": "gap-0",
      "q": "Je veux que tout le monde ___ au courant.",
-     "sub": "(être)",
+     "sub": "(être = sein)",
      "choose": {
       "options": [
        "Indicatif",
@@ -4820,7 +4997,7 @@
     {
      "id": "gap-1",
      "q": "Je suis sûr que vous ___ contents.",
-     "sub": "(être)",
+     "sub": "(être = sein)",
      "choose": {
       "options": [
        "Indicatif",
@@ -4841,7 +5018,7 @@
     {
      "id": "gap-2",
      "q": "Je suis content que vous ___ y aller.",
-     "sub": "(pouvoir)",
+     "sub": "(pouvoir = können)",
      "choose": {
       "options": [
        "Indicatif",
@@ -4862,7 +5039,7 @@
     {
      "id": "gap-3",
      "q": "Il faut que vous n'___ rien.",
-     "sub": "(oublier)",
+     "sub": "(oublier = vergessen)",
      "choose": {
       "options": [
        "Indicatif",
@@ -4883,7 +5060,7 @@
     {
      "id": "gap-4",
      "q": "Il est possible que vous ___ vos portables, mais il faut savoir que c'est vous qui êtes responsables.",
-     "sub": "(emmener)",
+     "sub": "(emmener = mitnehmen)",
      "choose": {
       "options": [
        "Indicatif",
@@ -4904,7 +5081,7 @@
     {
      "id": "gap-5",
      "q": "Il est possible que vous emmeniez vos portables, mais il faut savoir que c'est vous qui ___ responsables.",
-     "sub": "(être)",
+     "sub": "(être = sein)",
      "choose": {
       "options": [
        "Indicatif",
@@ -4928,7 +5105,7 @@
     {
      "id": "gap-6",
      "q": "Il n'est pas nécessaire que tu ___ ton portable.",
-     "sub": "(contrôler)",
+     "sub": "(contrôler = kontrollieren)",
      "choose": {
       "options": [
        "Indicatif",
@@ -4949,7 +5126,7 @@
     {
      "id": "gap-7",
      "q": "Il est normal que vous ___ un cadeau, mais je crois que vous le savez déjà.",
-     "sub": "(apporter)",
+     "sub": "(apporter = mitbringen)",
      "choose": {
       "options": [
        "Indicatif",
@@ -4970,7 +5147,7 @@
     {
      "id": "gap-8",
      "q": "Il est normal que vous apportiez un cadeau, mais je crois que vous le ___ déjà.",
-     "sub": "(savoir)",
+     "sub": "(savoir = wissen)",
      "choose": {
       "options": [
        "Indicatif",
@@ -4991,7 +5168,7 @@
     {
      "id": "gap-9",
      "q": "Il sera important que vous n'___ pas vos correspondants de travailler parce qu'ils ne sont pas en vacances.",
-     "sub": "(empêcher)",
+     "sub": "(empêcher = hindern)",
      "choose": {
       "options": [
        "Indicatif",
@@ -5012,7 +5189,7 @@
     {
      "id": "gap-10",
      "q": "Il sera important que vous n'empêchiez pas vos correspondants de travailler parce qu'ils ne ___ pas en vacances.",
-     "sub": "(être)",
+     "sub": "(être = sein)",
      "choose": {
       "options": [
        "Indicatif",
@@ -5033,7 +5210,7 @@
     {
      "id": "gap-11",
      "q": "Vos familles attendent que vous ___ les règles.",
-     "sub": "(respecter)",
+     "sub": "(respecter = respektieren, einhalten)",
      "choose": {
       "options": [
        "Indicatif",
@@ -5054,7 +5231,7 @@
     {
      "id": "gap-12",
      "q": "Je pense que j'___ tout dit.",
-     "sub": "(avoir)",
+     "sub": "(avoir = haben)",
      "choose": {
       "options": [
        "Indicatif",
@@ -5075,7 +5252,7 @@
     {
      "id": "gap-13",
      "q": "Il faut que vous ___ de parler français et je désire que vous fassiez des progrès.",
-     "sub": "(essayer)",
+     "sub": "(essayer = versuchen)",
      "choose": {
       "options": [
        "Indicatif",
@@ -5096,7 +5273,7 @@
     {
      "id": "gap-14",
      "q": "Il faut que vous essayiez de parler français et je désire que vous ___ des progrès.",
-     "sub": "(faire)",
+     "sub": "(faire = machen, tun)",
      "choose": {
       "options": [
        "Indicatif",
@@ -5117,7 +5294,7 @@
     {
      "id": "gap-15",
      "q": "J'aimerais que vous ___ vos exercices.",
-     "sub": "(faire)",
+     "sub": "(faire = machen, tun)",
      "choose": {
       "options": [
        "Indicatif",
@@ -5138,7 +5315,7 @@
     {
      "id": "gap-16",
      "q": "C'est triste que je ne ___ pas, mais il est important que vous profitiez de l'échange.",
-     "sub": "(venir)",
+     "sub": "(venir = kommen)",
      "choose": {
       "options": [
        "Indicatif",
@@ -5159,7 +5336,7 @@
     {
      "id": "gap-17",
      "q": "C'est triste que je ne vienne pas, mais il est important que vous ___ de l'échange.",
-     "sub": "(profiter)",
+     "sub": "(profiter = profitieren, nutzen)",
      "choose": {
       "options": [
        "Indicatif",
@@ -5180,7 +5357,7 @@
     {
      "id": "gap-18",
      "q": "Je veux que tu ___.",
-     "sub": "(venir)",
+     "sub": "(venir = kommen)",
      "choose": {
       "options": [
        "Indicatif",
@@ -5204,7 +5381,7 @@
     {
      "id": "gap-19",
      "q": "Il faut que je ___.",
-     "sub": "(partir)",
+     "sub": "(partir = weggehen, abfahren)",
      "choose": {
       "options": [
        "Indicatif",
@@ -5225,7 +5402,7 @@
     {
      "id": "gap-20",
      "q": "J'ai peur qu'il ___ malade.",
-     "sub": "(être)",
+     "sub": "(être = sein)",
      "choose": {
       "options": [
        "Indicatif",
@@ -5246,7 +5423,7 @@
     {
      "id": "gap-21",
      "q": "C'est normal que tu ___ là.",
-     "sub": "(être)",
+     "sub": "(être = sein)",
      "choose": {
       "options": [
        "Indicatif",
@@ -5267,7 +5444,7 @@
     {
      "id": "gap-22",
      "q": "Je pars avant qu'il ___.",
-     "sub": "(venir)",
+     "sub": "(venir = kommen)",
      "choose": {
       "options": [
        "Indicatif",
@@ -5288,7 +5465,7 @@
     {
      "id": "gap-23",
      "q": "Je voudrais que mon travail ___ intéressant.",
-     "sub": "(être)",
+     "sub": "(être = sein)",
      "choose": {
       "options": [
        "Indicatif",
@@ -5312,7 +5489,7 @@
     {
      "id": "gap-24",
      "q": "Je suis content que mes parents me ___ confiance.",
-     "sub": "(faire)",
+     "sub": "(faire = machen, tun)",
      "choose": {
       "options": [
        "Indicatif",
@@ -5333,7 +5510,7 @@
     {
      "id": "gap-25",
      "q": "J'espère que je ___ un stage.",
-     "sub": "(trouver)",
+     "sub": "(trouver = finden)",
      "choose": {
       "options": [
        "Indicatif",
@@ -5354,7 +5531,7 @@
     {
      "id": "gap-26",
      "q": "Il faut que je ___ du travail.",
-     "sub": "(trouver)",
+     "sub": "(trouver = finden)",
      "choose": {
       "options": [
        "Indicatif",
@@ -5375,7 +5552,7 @@
     {
      "id": "gap-27",
      "q": "Je ne veux pas que ce ___ pendant vos heures de travail.",
-     "sub": "(être)",
+     "sub": "(être = sein)",
      "choose": {
       "options": [
        "Indicatif",
@@ -5399,7 +5576,7 @@
     {
      "id": "gap-28",
      "q": "Je voudrais que tu ___ un métier.",
-     "sub": "(apprendre)",
+     "sub": "(apprendre = lernen)",
      "choose": {
       "options": [
        "Indicatif",
@@ -5423,7 +5600,7 @@
     {
      "id": "gap-29",
      "q": "Je pense qu'il ___ malade.",
-     "sub": "(être)",
+     "sub": "(être = sein)",
      "choose": {
       "options": [
        "Indicatif",
@@ -5444,7 +5621,7 @@
     {
      "id": "gap-30",
      "q": "Je crois que tu ___ raison.",
-     "sub": "(avoir)",
+     "sub": "(avoir = haben)",
      "choose": {
       "options": [
        "Indicatif",
@@ -5465,7 +5642,7 @@
     {
      "id": "gap-31",
      "q": "Je suis sûr que tu ___ le faire.",
-     "sub": "(pouvoir)",
+     "sub": "(pouvoir = können)",
      "choose": {
       "options": [
        "Indicatif",
@@ -5486,7 +5663,7 @@
     {
      "id": "gap-32",
      "q": "Je suis convaincu que c'___ une bonne idée.",
-     "sub": "(être)",
+     "sub": "(être = sein)",
      "choose": {
       "options": [
        "Indicatif",
@@ -5507,7 +5684,7 @@
     {
      "id": "gap-33",
      "q": "Je trouve que tu ___ raison.",
-     "sub": "(avoir)",
+     "sub": "(avoir = haben)",
      "choose": {
       "options": [
        "Indicatif",
@@ -5528,7 +5705,7 @@
     {
      "id": "gap-34",
      "q": "Je trouve bien que tu ___ un stage.",
-     "sub": "(faire)",
+     "sub": "(faire = machen, tun)",
      "choose": {
       "options": [
        "Indicatif",
@@ -5549,7 +5726,7 @@
     {
      "id": "gap-35",
      "q": "Je reste à la maison parce que je ___ malade.",
-     "sub": "(être)",
+     "sub": "(être = sein)",
      "choose": {
       "options": [
        "Indicatif",
@@ -5570,7 +5747,7 @@
     {
      "id": "gap-36",
      "q": "Il est temps que nous ___.",
-     "sub": "(partir)",
+     "sub": "(partir = weggehen, abfahren)",
      "choose": {
       "options": [
        "Indicatif",
@@ -5591,7 +5768,7 @@
     {
      "id": "gap-37",
      "q": "Bien que tu ___ le temps, tu restes à la maison.",
-     "sub": "(avoir)",
+     "sub": "(avoir = haben)",
      "choose": {
       "options": [
        "Indicatif",
@@ -5612,7 +5789,7 @@
     {
      "id": "gap-38",
      "q": "J'attends jusqu'à ce que tu ___ tes devoirs.",
-     "sub": "(finir)",
+     "sub": "(finir = beenden)",
      "choose": {
       "options": [
        "Indicatif",
@@ -5633,7 +5810,7 @@
     {
      "id": "gap-39",
      "q": "Je parle fort pour que tu m'___.",
-     "sub": "(entendre)",
+     "sub": "(entendre = hören)",
      "choose": {
       "options": [
        "Indicatif",
@@ -5657,7 +5834,7 @@
     {
      "id": "gap-41",
      "q": "C'est dommage que tu ne ___ pas nager.",
-     "sub": "(savoir)",
+     "sub": "(savoir = wissen)",
      "choose": {
       "options": [
        "Indicatif",
@@ -5678,7 +5855,7 @@
     {
      "id": "gap-42",
      "q": "Il faut que j'___ chez le médecin.",
-     "sub": "(aller)",
+     "sub": "(aller = gehen)",
      "choose": {
       "options": [
        "Indicatif",
@@ -5699,7 +5876,7 @@
     {
      "id": "gap-43",
      "q": "Je préfère que vous ___ ce texte.",
-     "sub": "(lire)",
+     "sub": "(lire = lesen)",
      "choose": {
       "options": [
        "Indicatif",
@@ -5720,7 +5897,7 @@
     {
      "id": "gap-44",
      "q": "Il est nécessaire que tu ___ assez.",
-     "sub": "(dormir)",
+     "sub": "(dormir = schlafen)",
      "choose": {
       "options": [
        "Indicatif",
@@ -5741,7 +5918,7 @@
     {
      "id": "gap-45",
      "q": "C'est génial que vous ___ venir.",
-     "sub": "(pouvoir)",
+     "sub": "(pouvoir = können)",
      "choose": {
       "options": [
        "Indicatif",
@@ -5762,7 +5939,7 @@
     {
      "id": "gap-46",
      "q": "Je suis triste que tu ne ___ pas là.",
-     "sub": "(être)",
+     "sub": "(être = sein)",
      "choose": {
       "options": [
        "Indicatif",
@@ -5783,7 +5960,7 @@
     {
      "id": "gap-47",
      "q": "Il faut que j'___ ce que tu dis.",
-     "sub": "(entendre)",
+     "sub": "(entendre = hören)",
      "choose": {
       "options": [
        "Indicatif",
@@ -5917,7 +6094,7 @@
     {
      "id": "boire-pres",
      "q": "boire · présent",
-     "sub": "Alle Formen tippen",
+     "sub": "boire = trinken · alle Formen tippen",
      "type": [
       {
        "label": "je",
@@ -5950,7 +6127,7 @@
     {
      "id": "plaindre-pres",
      "q": "se plaindre · présent",
-     "sub": "Alle Formen tippen",
+     "sub": "se plaindre = sich beschweren · alle Formen tippen",
      "type": [
       {
        "label": "je me",
@@ -5989,7 +6166,8 @@
        "ans": "buvais"
       }
      ],
-     "exact": true
+     "exact": true,
+     "sub": "boire = trinken"
     },
     {
      "id": "boire-fut",
@@ -6000,7 +6178,8 @@
        "ans": "boirai"
       }
      ],
-     "exact": true
+     "exact": true,
+     "sub": "boire = trinken"
     },
     {
      "id": "boire-cond",
@@ -6011,7 +6190,8 @@
        "ans": "boirais"
       }
      ],
-     "exact": true
+     "exact": true,
+     "sub": "boire = trinken"
     },
     {
      "id": "boire-subj",
@@ -6026,7 +6206,8 @@
        "ans": "buvions"
       }
      ],
-     "exact": true
+     "exact": true,
+     "sub": "boire = trinken"
     },
     {
      "id": "boire-pc",
@@ -6037,7 +6218,8 @@
        "ans": "bu"
       }
      ],
-     "exact": true
+     "exact": true,
+     "sub": "boire = trinken"
     },
     {
      "id": "boire-impe",
@@ -6056,7 +6238,8 @@
        "ans": "buvez"
       }
      ],
-     "exact": true
+     "exact": true,
+     "sub": "boire = trinken"
     },
     {
      "id": "plaindre-imp",
@@ -6067,7 +6250,8 @@
        "ans": "plaignais"
       }
      ],
-     "exact": true
+     "exact": true,
+     "sub": "se plaindre = sich beschweren"
     },
     {
      "id": "plaindre-subj",
@@ -6078,7 +6262,8 @@
        "ans": "plaigne"
       }
      ],
-     "exact": true
+     "exact": true,
+     "sub": "se plaindre = sich beschweren"
     },
     {
      "id": "plaindre-cond",
@@ -6089,7 +6274,8 @@
        "ans": "plaindrais"
       }
      ],
-     "exact": true
+     "exact": true,
+     "sub": "se plaindre = sich beschweren"
     },
     {
      "id": "plaindre-pc",
@@ -6103,7 +6289,8 @@
        ]
       }
      ],
-     "exact": true
+     "exact": true,
+     "sub": "se plaindre = sich beschweren"
     }
    ],
    "pass": 0.8
@@ -6426,11 +6613,11 @@
      "sub": "irreal",
      "type": [
       {
-       "label": "si-Satz (être)",
+       "label": "si-Satz (être = sein)",
        "ans": "étaient"
       },
       {
-       "label": "Hauptsatz (partir)",
+       "label": "Hauptsatz (partir = weggehen, abfahren)",
        "ans": "partirais"
       }
      ],
@@ -6443,11 +6630,11 @@
      "sub": "irreal",
      "type": [
       {
-       "label": "si-Satz (réussir)",
+       "label": "si-Satz (réussir = schaffen, Erfolg haben)",
        "ans": "réussissait"
       },
       {
-       "label": "Hauptsatz (être)",
+       "label": "Hauptsatz (être = sein)",
        "ans": "seraient"
       }
      ],
@@ -6460,11 +6647,11 @@
      "sub": "irreal",
      "type": [
       {
-       "label": "si-Satz (avoir)",
+       "label": "si-Satz (avoir = haben)",
        "ans": "avait"
       },
       {
-       "label": "Hauptsatz (aller)",
+       "label": "Hauptsatz (aller = gehen)",
        "ans": "irait"
       }
      ],
@@ -6477,11 +6664,11 @@
      "sub": "irreal",
      "type": [
       {
-       "label": "si-Satz (être)",
+       "label": "si-Satz (être = sein)",
        "ans": "était"
       },
       {
-       "label": "Hauptsatz (composer)",
+       "label": "Hauptsatz (composer = komponieren)",
        "ans": "composerait"
       }
      ],
@@ -6494,11 +6681,11 @@
      "sub": "irreal",
      "type": [
       {
-       "label": "si-Satz (faire)",
+       "label": "si-Satz (faire = machen, tun)",
        "ans": "faisait"
       },
       {
-       "label": "Hauptsatz (avoir)",
+       "label": "Hauptsatz (avoir = haben)",
        "ans": "aurait"
       }
      ],
@@ -6511,11 +6698,11 @@
      "sub": "irreal",
      "type": [
       {
-       "label": "si-Satz (pouvoir)",
+       "label": "si-Satz (pouvoir = können)",
        "ans": "pouvions"
       },
       {
-       "label": "Hauptsatz (apprendre)",
+       "label": "Hauptsatz (apprendre = lernen)",
        "ans": "apprendrions"
       }
      ],
@@ -6528,11 +6715,11 @@
      "sub": "irreal",
      "type": [
       {
-       "label": "si-Satz (avoir)",
+       "label": "si-Satz (avoir = haben)",
        "ans": "avais"
       },
       {
-       "label": "Hauptsatz (venir)",
+       "label": "Hauptsatz (venir = kommen)",
        "ans": "viendrais"
       }
      ],
@@ -6545,11 +6732,11 @@
      "sub": "real",
      "type": [
       {
-       "label": "si-Satz (avoir)",
+       "label": "si-Satz (avoir = haben)",
        "ans": "ai"
       },
       {
-       "label": "Hauptsatz (venir)",
+       "label": "Hauptsatz (venir = kommen)",
        "ans": "viendrai",
        "alt": [
         "viens"
@@ -6565,11 +6752,11 @@
      "sub": "irreal",
      "type": [
       {
-       "label": "si-Satz (avoir)",
+       "label": "si-Satz (avoir = haben)",
        "ans": "avais"
       },
       {
-       "label": "Hauptsatz (voyager)",
+       "label": "Hauptsatz (voyager = reisen)",
        "ans": "voyagerais"
       }
      ],
@@ -6582,11 +6769,11 @@
      "sub": "irreal",
      "type": [
       {
-       "label": "Hauptsatz (faire)",
+       "label": "Hauptsatz (faire = machen, tun)",
        "ans": "ferais"
       },
       {
-       "label": "si-Satz (gagner)",
+       "label": "si-Satz (gagner = verdienen, gewinnen)",
        "ans": "gagnais"
       }
      ],
@@ -6599,11 +6786,11 @@
      "sub": "real",
      "type": [
       {
-       "label": "si-Satz (être)",
+       "label": "si-Satz (être = sein)",
        "ans": "sont"
       },
       {
-       "label": "Hauptsatz (partir)",
+       "label": "Hauptsatz (partir = weggehen, abfahren)",
        "ans": "partirai",
        "alt": [
         "pars"
@@ -6619,11 +6806,11 @@
      "sub": "real",
      "type": [
       {
-       "label": "si-Satz (réussir)",
+       "label": "si-Satz (réussir = schaffen, Erfolg haben)",
        "ans": "réussit"
       },
       {
-       "label": "Hauptsatz (être)",
+       "label": "Hauptsatz (être = sein)",
        "ans": "seront",
        "alt": [
         "sont"
@@ -6639,11 +6826,11 @@
      "sub": "real",
      "type": [
       {
-       "label": "si-Satz (être)",
+       "label": "si-Satz (être = sein)",
        "ans": "est"
       },
       {
-       "label": "Hauptsatz (composer)",
+       "label": "Hauptsatz (composer = komponieren)",
        "ans": "composera",
        "alt": [
         "compose"
@@ -6659,11 +6846,11 @@
      "sub": "real",
      "type": [
       {
-       "label": "si-Satz (faire)",
+       "label": "si-Satz (faire = machen, tun)",
        "ans": "fait"
       },
       {
-       "label": "Hauptsatz (avoir)",
+       "label": "Hauptsatz (avoir = haben)",
        "ans": "aura",
        "alt": [
         "a"
@@ -6679,11 +6866,11 @@
      "sub": "real",
      "type": [
       {
-       "label": "si-Satz (pouvoir)",
+       "label": "si-Satz (pouvoir = können)",
        "ans": "pouvons"
       },
       {
-       "label": "Hauptsatz (apprendre)",
+       "label": "Hauptsatz (apprendre = lernen)",
        "ans": "apprendrons",
        "alt": [
         "apprenons"
@@ -9126,7 +9313,7 @@
     {
      "id": "wp-0",
      "q": "___ des décisions",
-     "sub": "Wortpaar (Klassenarbeit)",
+     "sub": "Wortpaar: Entscheidungen treffen",
      "choose": {
       "options": [
        "prendre"
@@ -9146,12 +9333,12 @@
       "être",
       "avoir"
      ],
-     "why": "prendre des décisions"
+     "why": "prendre des décisions = Entscheidungen treffen (prendre = nehmen)"
     },
     {
      "id": "wp-1",
      "q": "___ en équipe",
-     "sub": "Wortpaar (Klassenarbeit)",
+     "sub": "Wortpaar: im Team arbeiten",
      "choose": {
       "options": [
        "travailler"
@@ -9171,12 +9358,12 @@
       "être",
       "avoir"
      ],
-     "why": "travailler en équipe"
+     "why": "travailler en équipe = im Team arbeiten (travailler = arbeiten)"
     },
     {
      "id": "wp-2",
      "q": "___ beaucoup d'argent",
-     "sub": "Wortpaar (Klassenarbeit)",
+     "sub": "Wortpaar: viel Geld verdienen",
      "choose": {
       "options": [
        "gagner"
@@ -9196,12 +9383,12 @@
       "être",
       "avoir"
      ],
-     "why": "gagner beaucoup d'argent"
+     "why": "gagner beaucoup d'argent = viel Geld verdienen (gagner = verdienen, gewinnen)"
     },
     {
      "id": "wp-3",
      "q": "___ à de nouvelles situations",
-     "sub": "Wortpaar (Klassenarbeit)",
+     "sub": "Wortpaar: sich an neue Situationen anpassen",
      "choose": {
       "options": [
        "s'adapter"
@@ -9221,12 +9408,12 @@
       "être",
       "avoir"
      ],
-     "why": "s'adapter à de nouvelles situations"
+     "why": "s'adapter à de nouvelles situations = sich an neue Situationen anpassen (s'adapter = sich anpassen)"
     },
     {
      "id": "wp-4",
      "q": "___ un stage",
-     "sub": "Wortpaar (Klassenarbeit)",
+     "sub": "Wortpaar: ein Praktikum machen",
      "choose": {
       "options": [
        "faire"
@@ -9246,12 +9433,12 @@
       "être",
       "avoir"
      ],
-     "why": "faire un stage"
+     "why": "faire un stage = ein Praktikum machen (faire = machen, tun)"
     },
     {
      "id": "wp-5",
      "q": "___ sa candidature",
-     "sub": "Wortpaar (Klassenarbeit)",
+     "sub": "Wortpaar: sich bewerben",
      "choose": {
       "options": [
        "poser"
@@ -9271,12 +9458,12 @@
       "être",
       "avoir"
      ],
-     "why": "poser sa candidature"
+     "why": "poser sa candidature = sich bewerben (poser = stellen (poser sa candidature = sich bewerben))"
     },
     {
      "id": "wp-6",
      "q": "___ une solution",
-     "sub": "Wortpaar (Klassenarbeit)",
+     "sub": "Wortpaar: eine Lösung finden",
      "choose": {
       "options": [
        "trouver"
@@ -9296,12 +9483,12 @@
       "être",
       "avoir"
      ],
-     "why": "trouver une solution"
+     "why": "trouver une solution = eine Lösung finden (trouver = finden)"
     },
     {
      "id": "wp-7",
      "q": "___ un examen",
-     "sub": "Wortpaar (Klassenarbeit)",
+     "sub": "Wortpaar: durch eine Prüfung fallen",
      "choose": {
       "options": [
        "rater"
@@ -9321,12 +9508,12 @@
       "être",
       "avoir"
      ],
-     "why": "rater un examen"
+     "why": "rater un examen = durch eine Prüfung fallen (rater = verpassen, durchfallen)"
     },
     {
      "id": "wp-8",
      "q": "___ des jeux vidéo",
-     "sub": "Wortpaar (Klassenarbeit)",
+     "sub": "Wortpaar: Videospiele programmieren",
      "choose": {
       "options": [
        "programmer"
@@ -9346,12 +9533,12 @@
       "être",
       "avoir"
      ],
-     "why": "programmer des jeux vidéo"
+     "why": "programmer des jeux vidéo = Videospiele programmieren (programmer = programmieren)"
     },
     {
      "id": "wp-9",
      "q": "___ des vies",
-     "sub": "Wortpaar (Klassenarbeit)",
+     "sub": "Wortpaar: Leben retten",
      "choose": {
       "options": [
        "sauver"
@@ -9371,12 +9558,12 @@
       "être",
       "avoir"
      ],
-     "why": "sauver des vies"
+     "why": "sauver des vies = Leben retten (sauver = retten)"
     },
     {
      "id": "wp-10",
      "q": "___ doué(e) pour un métier",
-     "sub": "Wortpaar (Klassenarbeit)",
+     "sub": "Wortpaar: für einen Beruf begabt sein",
      "choose": {
       "options": [
        "être"
@@ -9396,12 +9583,12 @@
       "sauver",
       "avoir"
      ],
-     "why": "être doué(e) pour un métier"
+     "why": "être doué(e) pour un métier = für einen Beruf begabt sein (être = sein)"
     },
     {
      "id": "wp-11",
      "q": "___ des horaires flexibles",
-     "sub": "Wortpaar (Klassenarbeit)",
+     "sub": "Wortpaar: flexible Arbeitszeiten haben",
      "choose": {
       "options": [
        "avoir"
@@ -9421,7 +9608,7 @@
       "sauver",
       "être"
      ],
-     "why": "avoir des horaires flexibles"
+     "why": "avoir des horaires flexibles = flexible Arbeitszeiten haben (avoir = haben)"
     }
    ],
    "pool": true,

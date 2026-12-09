@@ -1,6 +1,6 @@
 # Baut src/exams/fr-u2.json aus den Inhalten von Franzoesisch_Unite2_Inhalte.md.
 # Fakten 1:1 aus der .md. Zusätzliche Übungssätze nur nach demselben Muster (mit "muster": true markiert im Kommentar).
-import json, re, os
+import json, re, os, unicodedata
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "src", "exams", "fr-u2.json")
 
@@ -31,6 +31,23 @@ t_ausl = {
     "items": [[x, r, 0, []] for r, g in enumerate(TROWS) for x in TRIG[g]],
     "views": ["look", "learn", "exam"],
 }
+
+# ---------- Deutsche Bedeutung der Verben (zum Mitlernen) ----------
+# rater/poser sa candidature wie in der Liste des mots (Abschnitt 8), sonst Standardbedeutung.
+DE = {
+    "acheter": "kaufen", "aller": "gehen", "apporter": "mitbringen", "apprendre": "lernen", "attendre": "warten",
+    "avoir": "haben", "boire": "trinken", "composer": "komponieren", "connaître": "kennen", "contrôler": "kontrollieren",
+    "croire": "glauben", "dormir": "schlafen", "emmener": "mitnehmen", "empêcher": "hindern", "entendre": "hören",
+    "essayer": "versuchen", "être": "sein", "faire": "machen, tun", "falloir": "nötig sein (il faut = man muss)",
+    "finir": "beenden", "gagner": "verdienen, gewinnen", "lire": "lesen", "offrir": "schenken, anbieten",
+    "oublier": "vergessen", "partir": "weggehen, abfahren", "pleuvoir": "regnen", "pouvoir": "können",
+    "prendre": "nehmen", "profiter": "profitieren, nutzen", "respecter": "respektieren, einhalten", "réussir": "schaffen, Erfolg haben",
+    "savoir": "wissen", "se plaindre": "sich beschweren", "trouver": "finden", "venir": "kommen", "vouloir": "wollen",
+    "voyager": "reisen", "travailler": "arbeiten", "s'adapter": "sich anpassen", "poser": "stellen (poser sa candidature = sich bewerben)",
+    "rater": "verpassen, durchfallen", "programmer": "programmieren", "sauver": "retten", "désirer": "wünschen",
+}
+def vde(v):
+    return f"{v} = {DE[v]}"
 
 # ---------- 2. Subjonctif Bildung ----------
 P = ["je", "tu", "il", "nous", "vous", "ils"]
@@ -73,7 +90,7 @@ def conj_cards(table, special):
         for i, p in enumerate(P):
             f = forms[i]
             pre = que(p, f)
-            c = {"id": f"subj-{v}-{p}", "q": pre + "___", "sub": f"Subjonctif · {v}", "type": [{"ans": f, "alt": [pre + f]}], "exact": True}
+            c = {"id": f"subj-{v}-{p}", "q": pre + "___", "sub": f"Subjonctif · {vde(v)}", "type": [{"ans": f, "alt": [pre + f]}], "exact": True}
             if special:
                 c["tags"] = ["special"]
                 c["why"] = f"Sonderform: {v} → {pre}{f}"
@@ -151,7 +168,7 @@ for i, g in enumerate(GAPS):
         continue
     s, inf, mood, ans, why = g[:5]
     tags = g[5] if len(g) > 5 else []
-    c = {"id": f"gap-{i}", "q": s, "sub": f"({inf})", "choose": {"options": [I, S], "ans": mood, "label": "Erst entscheiden"},
+    c = {"id": f"gap-{i}", "q": s, "sub": f"({vde(inf)})", "choose": {"options": [I, S], "ans": mood, "label": "Erst entscheiden"},
          "type": [{"label": "Form", "ans": ans}], "exact": True, "why": why}
     if tags:
         c["tags"] = tags
@@ -191,6 +208,10 @@ VERB_CARDS = [
     {"id": "plaindre-cond", "q": "se plaindre · conditionnel", "type": [{"label": "je me", "ans": "plaindrais"}], "exact": True},
     {"id": "plaindre-pc", "q": "se plaindre · passé composé", "type": [{"label": "je me suis", "ans": "plaint", "alt": ["plainte"]}], "exact": True},
 ]
+
+for c in VERB_CARDS:
+    v = "se plaindre" if c["id"].startswith("plaindre") else "boire"
+    c["sub"] = vde(v) + (" · alle Formen tippen" if c["id"].endswith("-pres") else "")
 
 # ---------- 4. Fragen ----------
 QO = ["Qu'est-ce qui", "Qu'est-ce que", "Qui est-ce qui", "Qui est-ce que"]
@@ -260,7 +281,7 @@ for i, (s, kind, infs, ans, pres) in enumerate(SI):
     first_si = s.startswith("Si")
     lab = ["si-Satz", "Hauptsatz"] if first_si else ["Hauptsatz", "si-Satz"]
     rule = "real: si + présent, Hauptsatz présent oder futur simple" if kind == "real" else "irreal: si + imparfait, Hauptsatz conditionnel"
-    t = [{"label": f"{lab[0]} ({infs[0]})", "ans": ans[0]}, {"label": f"{lab[1]} ({infs[1]})", "ans": ans[1]}]
+    t = [{"label": f"{lab[0]} ({vde(infs[0])})", "ans": ans[0]}, {"label": f"{lab[1]} ({vde(infs[1])})", "ans": ans[1]}]
     if pres:
         t[1]["alt"] = [pres]
     si_cards.append({"id": f"si-{i}", "q": s, "sub": kind, "type": t, "exact": True,
@@ -361,6 +382,13 @@ VOC_RAW = "faire du bien à qn – jdm gut tun · intéresser qn – jdn interes
 VOC = [dict(zip(("fr", "de"), x.split(" – "))) for x in VOC_RAW.split(" · ")]
 assert len(VOC) == 34, len(VOC)
 
+PAIRS_DE = {
+    "prendre des décisions": "Entscheidungen treffen", "travailler en équipe": "im Team arbeiten",
+    "gagner beaucoup d'argent": "viel Geld verdienen", "s'adapter à de nouvelles situations": "sich an neue Situationen anpassen",
+    "faire un stage": "ein Praktikum machen", "poser sa candidature": "sich bewerben", "trouver une solution": "eine Lösung finden",
+    "rater un examen": "durch eine Prüfung fallen", "programmer des jeux vidéo": "Videospiele programmieren", "sauver des vies": "Leben retten",
+    "être doué(e) pour un métier": "für einen Beruf begabt sein", "avoir des horaires flexibles": "flexible Arbeitszeiten haben",
+}
 PAIRS = ["prendre des décisions", "travailler en équipe", "gagner beaucoup d'argent", "s'adapter à de nouvelles situations", "faire un stage",
          "poser sa candidature", "trouver une solution", "rater un examen", "programmer des jeux vidéo", "sauver des vies",
          "être doué(e) pour un métier", "avoir des horaires flexibles"]
@@ -373,7 +401,7 @@ pair_cards = []
 verbs = [split_pair(p)[0] for p in PAIRS]
 for i, p in enumerate(PAIRS):
     v, rest = split_pair(p)
-    pair_cards.append({"id": f"wp-{i}", "q": f"___ {rest}", "sub": "Wortpaar (Klassenarbeit)", "choose": {"options": [v], "ans": v}, "pool": [x for x in verbs if x != v], "why": p})
+    pair_cards.append({"id": f"wp-{i}", "q": f"___ {rest}", "sub": "Wortpaar: " + PAIRS_DE[p], "choose": {"options": [v], "ans": v}, "pool": [x for x in verbs if x != v], "why": f"{p} = {PAIRS_DE[p]} ({vde(v)})"})
 
 # ---------- Hörverstehen ----------
 DICT = [
@@ -418,16 +446,18 @@ TOPICS = [
     ]},
     {"id": "w2", "title": "Subjonctif – Bildung", "sheet": [
         {"text": "ils-Form Präsens, -ent weg, Endungen -e, -es, -e, -ions, -iez, -ent. nous/vous = Form des Imparfait."},
-        {"list": ["ils finissent → que je finisse", "ils viennent → que je vienne, que nous venions", "prendre → que je prenne, que nous prenions",
-                  "attendre → que j'attende", "dormir → que je dorme", "croire → que je croie, que nous croyions", "acheter → que j'achète, que nous achetions",
-                  "lire → que je lise", "connaître → que je connaisse", "entendre → que j'entende", "offrir → que j'offre"]},
-        tbl(["Verb", "que je", "que tu", "qu'il", "que nous", "que vous", "qu'ils"], [[v] + f for v, f in IRR.items()], "Sonderformen"),
-        {"note": "falloir → qu'il faille; pleuvoir → qu'il pleuve."},
+        {"list": ["finir (beenden): ils finissent → que je finisse", "venir (kommen): ils viennent → que je vienne, que nous venions",
+                  "prendre (nehmen) → que je prenne, que nous prenions", "attendre (warten) → que j'attende", "dormir (schlafen) → que je dorme",
+                  "croire (glauben) → que je croie, que nous croyions", "acheter (kaufen) → que j'achète, que nous achetions",
+                  "lire (lesen) → que je lise", "connaître (kennen) → que je connaisse", "entendre (hören) → que j'entende", "offrir (schenken, anbieten) → que j'offre"]},
+        tbl(["Verb", "que je", "que tu", "qu'il", "que nous", "que vous", "qu'ils"], [[f"{v} ({DE[v]})"] + f for v, f in IRR.items()], "Sonderformen"),
+        {"note": "falloir (nötig sein) → qu'il faille; pleuvoir (regnen) → qu'il pleuve."},
+        tbl(["Verb", "deutsch"], [[v, DE[v]] for v in sorted(DE, key=lambda x: unicodedata.normalize("NFD", x.removeprefix("se ").removeprefix("s'"))) if v not in ("se plaindre", "boire")], "Alle Verben aus den Übungen"),
     ]},
     {"id": "w3", "title": "Neue Verben: boire, se plaindre", "sheet": [
-        tbl(["Form", "boire"], [["présent", "je bois, tu bois, il boit, nous buvons, vous buvez, ils boivent"], ["imparfait", "je buvais"], ["futur", "je boirai"],
+        tbl(["Form", "boire (trinken)"], [["présent", "je bois, tu bois, il boit, nous buvons, vous buvez, ils boivent"], ["imparfait", "je buvais"], ["futur", "je boirai"],
                                 ["conditionnel", "je boirais"], ["subjonctif", "que je boive, que nous buvions"], ["passé composé", "j'ai bu"], ["impératif", "bois, buvons, buvez"]]),
-        tbl(["Form", "se plaindre"], [["présent", "je me plains, tu te plains, il se plaint, nous nous plaignons, vous vous plaignez, ils se plaignent"], ["imparfait", "je me plaignais"],
+        tbl(["Form", "se plaindre (sich beschweren)"], [["présent", "je me plains, tu te plains, il se plaint, nous nous plaignons, vous vous plaignez, ils se plaignent"], ["imparfait", "je me plaignais"],
                                       ["subjonctif", "que je me plaigne"], ["conditionnel", "je me plaindrais"], ["passé composé", "je me suis plaint(e)"]]),
     ]},
     {"id": "w4", "title": "Fragen", "sheet": [
