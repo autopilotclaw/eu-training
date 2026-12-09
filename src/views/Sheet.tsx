@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import type { Sheet as SheetT, Topic } from "../exams/types";
 import { Glass } from "../components/Glass";
-import { nb } from "../lib/util";
+import { Tr } from "../components/Tr";
 import type { StepCtx } from "../App";
 
 // Ein Baustein: Tabelle, Liste, Text oder Merksatz. Breite Tabellen werden auf dem Handy zu Karten.
@@ -9,13 +9,21 @@ function Block({ b }: { b: SheetT }) {
   return (
     <>
       {b.h && <h4 className="sh4">{b.h}</h4>}
-      {b.text && <p className="stext">{b.text}</p>}
-      {b.note && <p className="snote">{nb(b.note)}</p>}
+      {b.text && (
+        <p className="stext">
+          <Tr s={b.text} />
+        </p>
+      )}
+      {b.note && (
+        <p className="snote">
+          <Tr s={b.note} />
+        </p>
+      )}
       {b.list && (
         <ul className="slist">
           {b.list.map((x) => (
             <li key={x}>
-              {nb(x)}
+              <Tr s={x} />
             </li>
           ))}
         </ul>
@@ -40,11 +48,11 @@ function Block({ b }: { b: SheetT }) {
                   {r.map((c, j) =>
                     j === 0 ? (
                       <th key={j} scope="row">
-                        {c}
+                        <Tr s={c} />
                       </th>
                     ) : (
                       <td key={j} data-label={b.head?.[j] || ""}>
-                        {nb(c)}
+                        <Tr s={c} />
                       </td>
                     ),
                   )}

@@ -667,6 +667,11 @@ EXAM = {
     "id": "fr-u2", "store": "fr-u2-", "subject": "Französisch", "topic": "Unité 2 · À plus! 4", "date": "2026-12-11", "accent": "fr",
     "overview": OVERVIEW, "weak": WEAK, "path": PATH, "topics": TOPICS, "practice": PRACTICE, "modes": MODES, "tables": [t_ausl], "write": WRITE,
 }
+import sys
+sys.path.insert(0, os.path.dirname(__file__))
+import fr_de  # noqa: E402  deutsche Übersetzungen, bricht ab wenn eine fehlt
+
+fr_de.apply(EXAM)
 with open(OUT, "w", encoding="utf-8") as f:
     json.dump(EXAM, f, ensure_ascii=False, indent=1)
 print("ok", sum(len(m.get("cards", [])) for m in MODES.values()), "Karten,", len(VOC), "Vokabeln")

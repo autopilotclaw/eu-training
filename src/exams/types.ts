@@ -58,6 +58,9 @@ export type Card = {
   dict?: boolean;
   // weitere Antwort-Optionen, aus denen Ablenker gezogen werden
   pool?: string[];
+  // deutsche Übersetzung der Frage; deAfter: erst nach der Antwort (sonst verrät sie die Lösung)
+  de?: string;
+  deAfter?: boolean;
 };
 
 export type Vocab = { fr: string; de: string; tags?: string[] };
@@ -106,4 +109,6 @@ export type Exam = {
   // vom Nutzer angelegt, Inhalte fehlen noch
   custom?: boolean;
   eu?: unknown;
+  // Übersetzungen französischer Begriffe (Antwort-Optionen, Tabellen-Begriffe)
+  gloss?: Record<string, string>;
 };

@@ -11,6 +11,8 @@ import type { StepCtx } from "../App";
 type Chip = { t: string; r: number; c: number };
 // Lern-Auswahl: ganze Tabelle, eine Spalte, eine Zeile, eine Gruppe (Kandidaten) oder "Meine Fehler"
 type Focus = { k: "all" } | { k: "w" } | { k: "c" | "r" | "g"; i: number };
+// Übersetzungen der offenen Prüfung (nur Französisch hat welche)
+const gl = (): Record<string, string> => curExam().gloss || {};
 const parseFocus = (f?: string): Focus => {
   if (f === "w") return { k: "w" };
   const m = /^([crg])(\d+)$/.exec(f || "");
@@ -40,6 +42,7 @@ export function Tables({
   onRoute: (tid: string, view: TView, focus?: string) => void;
   step: StepCtx;
 }) {
+  const G = gl();
   const tb = allTables().find((t) => t.id === tid) || allTables()[0];
   const kt = isK(tb) ? tb : null;
   // Kandidaten: Lösung einer Zelle und passende Merkhilfe (Eselsbrücke Westbalkan, Falle Türkei)
@@ -260,6 +263,7 @@ export function Tables({
                 <div key={x[0]} className={`got ${h ? "" : "miss"}`}>
                   {h ? "" : "fehlt: "}
                   {x[0]}
+                  {G[x[0]] && <small className="de">{G[x[0]]}</small>}
                 </div>
               );
             })}
@@ -295,6 +299,7 @@ export function Tables({
             <div key={x.t + i}>
               <div className={`got ${cls}`}>
                 {x.t}
+                {G[x.t] && <small className="de">{G[x.t]}</small>}
                 {cls === "pend" && (
                   <button
                     type="button"
@@ -407,6 +412,7 @@ export function Tables({
       >
         {bank[0].t}
       </div>
+      {G[bank[0].t] && <p className="trde">{G[bank[0].t]}</p>}
       {hint && hint === bank[0] && !ex && (
         <p className="hintline">
           Gehört zu: <b>{tb.rows[hint.r]}</b> · <b>{tb.cols[hint.c]}</b>

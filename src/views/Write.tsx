@@ -5,6 +5,7 @@ import type { WriteDef } from "../exams/types";
 import { Glass } from "../components/Glass";
 import { Check, Cross } from "../components/Icons";
 import { useStored, wNorm } from "../lib/util";
+import { Tr } from "../components/Tr";
 import type { StepCtx } from "../App";
 
 const rich = (p: string) => {
@@ -12,10 +13,10 @@ const rich = (p: string) => {
   return m ? (
     <>
       <b>{m[1]}</b>
-      {m[2]}
+      <Tr s={m[2]} />
     </>
   ) : (
-    p
+    <Tr s={p} />
   );
 };
 
@@ -114,7 +115,7 @@ export function Write({ step, def }: { step: StepCtx; def?: WriteDef }) {
           <Glass className="model">
             <h4>{def?.modelTitle || "Musterlösung"}</h4>
             {model.map((p, i) => (
-              <p key={i} lang={def?.lang}>
+              <p key={i}>
                 {rich(p)}
               </p>
             ))}

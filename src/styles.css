@@ -2453,3 +2453,30 @@ textarea {
   transform: rotate(-135deg);
   top: 24px;
 }
+
+/* Deutsche Übersetzung unter französischem Text */
+small.de {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.8em;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--mute);
+  letter-spacing: 0;
+}
+.trp { display: block; }
+.trp + .trp { margin-top: 8px; }
+.dde {
+  margin: 6px 0 14px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: var(--mute);
+}
+.trde {
+  margin: 6px 0 0;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--mute);
+}
+.opt > span { min-width: 0; }
+.got small.de { font-size: 0.75em; }

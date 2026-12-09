@@ -442,28 +442,28 @@
      "rows": [
       [
        "Wille",
-       "je veux que, je voudrais que, je préfère que, j'aimerais que, désirer que, souhaiter que, avoir envie que, accepter que, refuser que, permettre que, interdire que, demander que, proposer que",
-       "Je veux que tu viennes."
+       "je veux que || ich will, dass ¦ je voudrais que || ich möchte, dass ¦ je préfère que || mir ist lieber, dass ¦ j'aimerais que || ich hätte gern, dass ¦ désirer que || wünschen, dass ¦ souhaiter que || wünschen, dass ¦ avoir envie que || wollen, dass ¦ accepter que || akzeptieren, dass ¦ refuser que || ablehnen, dass ¦ permettre que || erlauben, dass ¦ interdire que || verbieten, dass ¦ demander que || verlangen, dass ¦ proposer que || vorschlagen, dass",
+       "Je veux que tu viennes. || Ich will, dass du kommst."
       ],
       [
        "Notwendigkeit",
-       "il faut que, il est nécessaire que, il est temps que",
-       "Il faut que je parte."
+       "il faut que || es ist nötig, dass (man muss) ¦ il est nécessaire que || es ist notwendig, dass ¦ il est temps que || es ist Zeit, dass",
+       "Il faut que je parte. || Ich muss gehen."
       ],
       [
        "Gefühl",
-       "je suis content(e)/heureux(-se)/triste/déçu(e)/surpris(e)/inquiet(-iète) que, j'ai peur que, ça m'énerve que",
-       "J'ai peur qu'il soit malade."
+       "je suis content(e)/heureux(-se)/triste/déçu(e)/surpris(e)/inquiet(-iète) que || ich bin froh/glücklich/traurig/enttäuscht/überrascht/besorgt, dass ¦ j'ai peur que || ich habe Angst, dass ¦ ça m'énerve que || es nervt mich, dass",
+       "J'ai peur qu'il soit malade. || Ich habe Angst, dass er krank ist."
       ],
       [
        "Beurteilung",
-       "c'est bien/normal/important/possible/bête/dommage/génial que, je trouve bien que, ça me plaît que, c'est une chance que",
-       "C'est normal que tu sois là."
+       "c'est bien/normal/important/possible/bête/dommage/génial que || es ist gut/normal/wichtig/möglich/blöd/schade/super, dass ¦ je trouve bien que || ich finde es gut, dass ¦ ça me plaît que || es gefällt mir, dass ¦ c'est une chance que || es ist ein Glück, dass",
+       "C'est normal que tu sois là. || Es ist normal, dass du da bist."
       ],
       [
        "Konjunktionen",
-       "pour que, bien que, sans que, avant que, jusqu'à ce que",
-       "Je pars avant qu'il vienne."
+       "pour que || damit ¦ bien que || obwohl ¦ sans que || ohne dass ¦ avant que || bevor ¦ jusqu'à ce que || bis",
+       "Je pars avant qu'il vienne. || Ich gehe, bevor er kommt."
       ]
      ]
     },
@@ -480,16 +480,16 @@
      ],
      "rows": [
       [
-       "Il faut que je trouve du travail",
-       "nécessité"
+       "Il faut que je trouve du travail || Ich muss Arbeit finden.",
+       "nécessité || Notwendigkeit"
       ],
       [
-       "Je ne veux pas que ce soit pendant vos heures de travail",
-       "volonté"
+       "Je ne veux pas que ce soit pendant vos heures de travail || Ich will nicht, dass es während eurer Arbeitszeit ist.",
+       "volonté || Wille"
       ],
       [
-       "Je voudrais que tu apprennes un métier",
-       "vœu"
+       "Je voudrais que tu apprennes un métier || Ich möchte, dass du einen Beruf lernst.",
+       "vœu || Wunsch"
       ]
      ],
      "h": "Wille oder Wunsch?"
@@ -788,32 +788,32 @@
      ],
      "rows": [
       [
-       "présent",
-       "je bois, tu bois, il boit, nous buvons, vous buvez, ils boivent"
+       "présent || Präsens (Gegenwart)",
+       "je bois, tu bois, il boit, nous buvons, vous buvez, ils boivent || ich trinke, du trinkst, er trinkt, wir trinken, ihr trinkt, sie trinken"
       ],
       [
-       "imparfait",
-       "je buvais"
+       "imparfait || Imperfekt (Vergangenheit)",
+       "je buvais || ich trank"
       ],
       [
-       "futur",
-       "je boirai"
+       "futur || Futur (Zukunft)",
+       "je boirai || ich werde trinken"
       ],
       [
-       "conditionnel",
-       "je boirais"
+       "conditionnel || Konditional (würde-Form)",
+       "je boirais || ich würde trinken"
       ],
       [
        "subjonctif",
-       "que je boive, que nous buvions"
+       "que je boive, que nous buvions || dass ich trinke, dass wir trinken"
       ],
       [
-       "passé composé",
-       "j'ai bu"
+       "passé composé || Perfekt",
+       "j'ai bu || ich habe getrunken"
       ],
       [
-       "impératif",
-       "bois, buvons, buvez"
+       "impératif || Imperativ (Befehlsform)",
+       "bois, buvons, buvez || trink!, lasst uns trinken!, trinkt!"
       ]
      ]
     },
@@ -824,24 +824,24 @@
      ],
      "rows": [
       [
-       "présent",
-       "je me plains, tu te plains, il se plaint, nous nous plaignons, vous vous plaignez, ils se plaignent"
+       "présent || Präsens (Gegenwart)",
+       "je me plains, tu te plains, il se plaint, nous nous plaignons, vous vous plaignez, ils se plaignent || ich beschwere mich, du beschwerst dich, er beschwert sich, wir beschweren uns, ihr beschwert euch, sie beschweren sich"
       ],
       [
-       "imparfait",
-       "je me plaignais"
+       "imparfait || Imperfekt (Vergangenheit)",
+       "je me plaignais || ich beschwerte mich"
       ],
       [
        "subjonctif",
-       "que je me plaigne"
+       "que je me plaigne || dass ich mich beschwere"
       ],
       [
-       "conditionnel",
-       "je me plaindrais"
+       "conditionnel || Konditional (würde-Form)",
+       "je me plaindrais || ich würde mich beschweren"
       ],
       [
-       "passé composé",
-       "je me suis plaint(e)"
+       "passé composé || Perfekt",
+       "je me suis plaint(e) || ich habe mich beschwert"
       ]
      ]
     }
@@ -860,13 +860,13 @@
      "rows": [
       [
        "+ Verb (Subjekt)",
-       "Qu'est-ce qui se passe ?",
-       "Qui est-ce qui vient ? (= Qui vient ?)"
+       "Qu'est-ce qui se passe ? || Was passiert?",
+       "Qui est-ce qui vient ? (= Qui vient ?) || Wer kommt?"
       ],
       [
        "+ Subjekt (Objekt)",
-       "Qu'est-ce que tu fais ? (= Que fais-tu ?)",
-       "Qui est-ce que tu vois ? (= Qui vois-tu ?)"
+       "Qu'est-ce que tu fais ? (= Que fais-tu ?) || Was machst du?",
+       "Qui est-ce que tu vois ? (= Qui vois-tu ?) || Wen siehst du?"
       ]
      ]
     },
@@ -889,15 +889,15 @@
      "rows": [
       [
        "real",
-       "présent",
-       "présent / futur simple",
-       "Si j'ai le temps, je viendrai à ta fête."
+       "présent || Präsens (Gegenwart)",
+       "présent / futur simple || Präsens / Futur",
+       "Si j'ai le temps, je viendrai à ta fête. || Wenn ich Zeit habe, komme ich zu deiner Party."
       ],
       [
        "irreal",
-       "imparfait",
-       "conditionnel",
-       "Si j'avais le temps, je viendrais à ta fête."
+       "imparfait || Imperfekt (Vergangenheit)",
+       "conditionnel || Konditional (würde-Form)",
+       "Si j'avais le temps, je viendrais à ta fête. || Wenn ich Zeit hätte, würde ich zu deiner Party kommen."
       ]
      ]
     },
@@ -907,12 +907,12 @@
     {
      "h": "Übungssätze (irreal)",
      "list": [
-      "Si mes parents étaient d'accord, je partirais en vacances avec ma meilleure amie.",
-      "Si Mehdi réussissait à faire un stage à la télé, ses parents seraient très fiers de lui.",
-      "Si Gina avait déjà 18 ans, elle irait vivre seule loin de la ville.",
-      "Si Adrian était plus doué pour la musique, il composerait des musiques de film.",
-      "Si Sophie faisait plus souvent ses devoirs de maths, elle aurait des meilleures notes dans cette matière.",
-      "Si nous pouvions rester plus longtemps en France, nous apprendrions le français plus vite."
+      "Si mes parents étaient d'accord, je partirais en vacances avec ma meilleure amie. || Wenn meine Eltern einverstanden wären, würde ich mit meiner besten Freundin in den Urlaub fahren.",
+      "Si Mehdi réussissait à faire un stage à la télé, ses parents seraient très fiers de lui. || Wenn Mehdi ein Praktikum beim Fernsehen schaffen würde, wären seine Eltern sehr stolz auf ihn.",
+      "Si Gina avait déjà 18 ans, elle irait vivre seule loin de la ville. || Wenn Gina schon 18 wäre, würde sie allein weit weg von der Stadt leben.",
+      "Si Adrian était plus doué pour la musique, il composerait des musiques de film. || Wenn Adrian musikalischer wäre, würde er Filmmusik komponieren.",
+      "Si Sophie faisait plus souvent ses devoirs de maths, elle aurait des meilleures notes dans cette matière. || Wenn Sophie öfter ihre Mathe-Hausaufgaben machen würde, hätte sie bessere Noten in diesem Fach.",
+      "Si nous pouvions rester plus longtemps en France, nous apprendrions le français plus vite. || Wenn wir länger in Frankreich bleiben könnten, würden wir schneller Französisch lernen."
      ]
     }
    ]
@@ -929,23 +929,23 @@
      "rows": [
       [
        "gut",
-       "ça me fait rire / rigoler / m'amuser · ça me fait rêver · ça me fait du bien · ça me rend heureux/heureuse · ça me rend fier/fière · ça me met de bonne humeur · ça me donne envie de rire"
+       "ça me fait rire / rigoler / m'amuser || das bringt mich zum Lachen ¦ ça me fait rêver || das bringt mich zum Träumen ¦ ça me fait du bien || das tut mir gut ¦ ça me rend heureux/heureuse || das macht mich glücklich ¦ ça me rend fier/fière || das macht mich stolz ¦ ça me met de bonne humeur || das macht mir gute Laune ¦ ça me donne envie de rire || da möchte ich lachen"
       ],
       [
        "neutral",
-       "ça m'est égal · ça ne m'intéresse pas · ça me fait réfléchir · ça me surprend"
+       "ça m'est égal || das ist mir egal ¦ ça ne m'intéresse pas || das interessiert mich nicht ¦ ça me fait réfléchir || das bringt mich zum Nachdenken ¦ ça me surprend || das überrascht mich"
       ],
       [
        "traurig",
-       "ça me rend triste · ça me rend malade · ça me donne envie de pleurer"
+       "ça me rend triste || das macht mich traurig ¦ ça me rend malade || das macht mich krank ¦ ça me donne envie de pleurer || da möchte ich weinen"
       ],
       [
        "wütend",
-       "ça m'énerve · ça me dérange · ça me stresse · ça me met en colère · ça me met de mauvaise humeur · ça me rend fou/folle · ça me rend agressif/agressive · ça me donne envie de crier / râler · ça m'empêche de dormir / travailler"
+       "ça m'énerve || das nervt mich ¦ ça me dérange || das stört mich ¦ ça me stresse || das stresst mich ¦ ça me met en colère || das macht mich wütend ¦ ça me met de mauvaise humeur || das macht mir schlechte Laune ¦ ça me rend fou/folle || das macht mich verrückt ¦ ça me rend agressif/agressive || das macht mich aggressiv ¦ ça me donne envie de crier / râler || da möchte ich schreien / meckern ¦ ça m'empêche de dormir / travailler || das hält mich vom Schlafen / Arbeiten ab"
       ],
       [
        "Angst",
-       "ça me fait peur"
+       "ça me fait peur || das macht mir Angst"
       ]
      ]
     },
@@ -968,36 +968,36 @@
      ],
      "rows": [
       [
-       "habiter à la campagne",
-       "dans un village qui compte 1000 habitants, où je connais tout le monde, où il n'y a rien, où il n'y a pas de bruit, près de la nature, à côté d'une forêt, dans une ferme avec des animaux, dans une maison avec un jardin, où je dépends des transports en commun"
+       "habiter à la campagne || auf dem Land wohnen",
+       "dans un village qui compte 1000 habitants || in einem Dorf mit 1000 Einwohnern ¦ où je connais tout le monde || wo ich alle kenne ¦ où il n'y a rien || wo es nichts gibt ¦ où il n'y a pas de bruit || wo es keinen Lärm gibt ¦ près de la nature || nah an der Natur ¦ à côté d'une forêt || neben einem Wald ¦ dans une ferme avec des animaux || auf einem Bauernhof mit Tieren ¦ dans une maison avec un jardin || in einem Haus mit Garten ¦ où je dépends des transports en commun || wo ich auf Bus und Bahn angewiesen bin"
       ],
       [
-       "habiter dans le centre-ville",
-       "qui compte 500 000 habitants, qui fait rêver, où les gens sont stressés, où la vie est chère, où il y a plein d'activités pour les jeunes"
+       "habiter dans le centre-ville || in der Innenstadt wohnen",
+       "qui compte 500 000 habitants || die 500 000 Einwohner hat ¦ qui fait rêver || von der man träumt ¦ où les gens sont stressés || wo die Leute gestresst sind ¦ où la vie est chère || wo das Leben teuer ist ¦ où il y a plein d'activités pour les jeunes || wo es viel für Jugendliche zu tun gibt"
       ],
       [
-       "habiter dans la banlieue",
-       "où beaucoup de gens n'ont pas de travail, où les gens ont des cultures différentes, où les habitants s'entendent bien/mal"
+       "habiter dans la banlieue || in der Vorstadt wohnen",
+       "où beaucoup de gens n'ont pas de travail || wo viele Leute keine Arbeit haben ¦ où les gens ont des cultures différentes || wo Leute aus verschiedenen Kulturen leben ¦ où les habitants s'entendent bien/mal || wo sich die Bewohner gut/schlecht verstehen"
       ],
       [
-       "dans un quartier",
-       "où il y a des cafés et des magasins, où on peut sortir le soir, où l'ambiance est sympa, où il y a beaucoup/peu de voitures, qui a une bonne/mauvaise réputation, qui me plaît beaucoup"
+       "dans un quartier || in einem Viertel",
+       "où il y a des cafés et des magasins || wo es Cafés und Geschäfte gibt ¦ où on peut sortir le soir || wo man abends ausgehen kann ¦ où l'ambiance est sympa || wo die Stimmung nett ist ¦ où il y a beaucoup/peu de voitures || wo es viele/wenige Autos gibt ¦ qui a une bonne/mauvaise réputation || das einen guten/schlechten Ruf hat ¦ qui me plaît beaucoup || das mir sehr gefällt"
       ],
       [
-       "dans un immeuble",
-       "au 1er étage, qui est moderne/vieux"
+       "dans un immeuble || in einem Wohnhaus",
+       "au 1er étage || im 1. Stock ¦ qui est moderne/vieux || das modern/alt ist"
       ],
       [
-       "dans un appartement",
-       "qui est grand/petit, d'où on a une belle vue"
+       "dans un appartement || in einer Wohnung",
+       "qui est grand/petit || die groß/klein ist ¦ d'où on a une belle vue || von der aus man eine schöne Aussicht hat"
       ],
       [
-       "vivre à la montagne",
-       "dans une région où il y a beaucoup de neige / où il fait froid en hiver"
+       "vivre à la montagne || in den Bergen leben",
+       "dans une région où il y a beaucoup de neige / où il fait froid en hiver || in einer Gegend, wo viel Schnee liegt / wo es im Winter kalt ist"
       ],
       [
-       "vivre sur une île",
-       "qui se trouve au bord de la mer / au milieu de l'océan, qui est loin de tout, où tout dépend du temps"
+       "vivre sur une île || auf einer Insel leben",
+       "qui se trouve au bord de la mer / au milieu de l'océan || die am Meer / mitten im Ozean liegt ¦ qui est loin de tout || die weit weg von allem ist ¦ où tout dépend du temps || wo alles vom Wetter abhängt"
       ]
      ]
     },
@@ -1158,18 +1158,18 @@
     {
      "h": "Wortpaare (Klassenarbeit)",
      "list": [
-      "prendre des décisions",
-      "travailler en équipe",
-      "gagner beaucoup d'argent",
-      "s'adapter à de nouvelles situations",
-      "faire un stage",
-      "poser sa candidature",
-      "trouver une solution",
-      "rater un examen",
-      "programmer des jeux vidéo",
-      "sauver des vies",
-      "être doué(e) pour un métier",
-      "avoir des horaires flexibles"
+      "prendre des décisions || Entscheidungen treffen",
+      "travailler en équipe || im Team arbeiten",
+      "gagner beaucoup d'argent || viel Geld verdienen",
+      "s'adapter à de nouvelles situations || sich an neue Situationen anpassen",
+      "faire un stage || ein Praktikum machen",
+      "poser sa candidature || sich bewerben",
+      "trouver une solution || eine Lösung finden",
+      "rater un examen || durch eine Prüfung fallen",
+      "programmer des jeux vidéo || Videospiele programmieren",
+      "sauver des vies || Leben retten",
+      "être doué(e) pour un métier || für einen Beruf begabt sein",
+      "avoir des horaires flexibles || flexible Arbeitszeiten haben"
      ]
     },
     {
@@ -1183,13 +1183,13 @@
    "sheet": [
     {
      "list": [
-      "À mon avis / Selon moi / Je pense que + indicatif / Je ne pense pas que + subjonctif / Il est important que + subjonctif",
-      "D'abord / Ensuite / De plus / Par exemple",
-      "parce que / car",
-      "donc / c'est pourquoi",
-      "Cependant / Pourtant",
-      "En conclusion / Pour conclure",
-      "Il faudrait que + subjonctif / On pourrait + infinitif"
+      "À mon avis / Selon moi / Je pense que + indicatif / Je ne pense pas que + subjonctif / Il est important que + subjonctif || Meiner Meinung nach / Meiner Ansicht nach / Ich denke, dass … / Ich denke nicht, dass … / Es ist wichtig, dass …",
+      "D'abord / Ensuite / De plus / Par exemple || Zuerst / Dann / Außerdem / Zum Beispiel",
+      "parce que / car || weil / denn",
+      "donc / c'est pourquoi || also / deshalb",
+      "Cependant / Pourtant || Jedoch / Trotzdem",
+      "En conclusion / Pour conclure || Zum Schluss / Abschließend",
+      "Il faudrait que + subjonctif / On pourrait + infinitif || Man müsste … / Man könnte …"
      ]
     }
    ]
@@ -1201,26 +1201,26 @@
     {
      "h": "Fragen",
      "list": [
-      "Qu'est-ce que tu aimerais faire plus tard ?",
-      "Qu'est-ce qui te plaît dans ce métier ?",
-      "Qui est-ce qui t'a aidé ?",
-      "Est-ce que tu as déjà fait un stage ?",
-      "Qu'est-ce que tu ferais si tu gagnais beaucoup d'argent ?"
+      "Qu'est-ce que tu aimerais faire plus tard ? || Was würdest du später gern machen?",
+      "Qu'est-ce qui te plaît dans ce métier ? || Was gefällt dir an diesem Beruf?",
+      "Qui est-ce qui t'a aidé ? || Wer hat dir geholfen?",
+      "Est-ce que tu as déjà fait un stage ? || Hast du schon mal ein Praktikum gemacht?",
+      "Qu'est-ce que tu ferais si tu gagnais beaucoup d'argent ? || Was würdest du machen, wenn du viel Geld verdienen würdest?"
      ]
     },
     {
      "h": "Antworten",
      "list": [
-      "Je voudrais que mon travail soit intéressant.",
-      "Quand je travaille en équipe, ça me rend heureux.",
-      "Je suis content que mes parents me fassent confiance.",
-      "J'ai peur de rater mon examen.",
-      "Si j'avais beaucoup d'argent, je voyagerais.",
-      "J'espère que je trouverai un stage."
+      "Je voudrais que mon travail soit intéressant. || Ich möchte, dass meine Arbeit interessant ist.",
+      "Quand je travaille en équipe, ça me rend heureux. || Wenn ich im Team arbeite, macht mich das glücklich.",
+      "Je suis content que mes parents me fassent confiance. || Ich bin froh, dass meine Eltern mir vertrauen.",
+      "J'ai peur de rater mon examen. || Ich habe Angst, durch meine Prüfung zu fallen.",
+      "Si j'avais beaucoup d'argent, je voyagerais. || Wenn ich viel Geld hätte, würde ich reisen.",
+      "J'espère que je trouverai un stage. || Ich hoffe, dass ich ein Praktikum finde."
      ]
     },
     {
-     "note": "Start: Bonjour, merci d'être là ! · Ende: Merci pour l'interview, bonne chance !"
+     "note": "Start: Bonjour, merci d'être là ! || Hallo, danke, dass du da bist! ¦ Ende: Merci pour l'interview, bonne chance ! || Danke für das Interview, viel Glück!"
     }
    ]
   },
@@ -4992,7 +4992,8 @@
       }
      ],
      "exact": true,
-     "why": "je veux que → Wille → Subjonctif"
+     "why": "je veux que → Wille → Subjonctif",
+     "de": "Ich will, dass alle Bescheid wissen."
     },
     {
      "id": "gap-1",
@@ -5013,7 +5014,8 @@
       }
      ],
      "exact": true,
-     "why": "je suis sûr que → kein Subjonctif"
+     "why": "je suis sûr que → kein Subjonctif",
+     "de": "Ich bin sicher, dass ihr zufrieden seid."
     },
     {
      "id": "gap-2",
@@ -5034,7 +5036,8 @@
       }
      ],
      "exact": true,
-     "why": "je suis content que → Gefühl → Subjonctif"
+     "why": "je suis content que → Gefühl → Subjonctif",
+     "de": "Ich freue mich, dass ihr hinfahren könnt."
     },
     {
      "id": "gap-3",
@@ -5055,7 +5058,8 @@
       }
      ],
      "exact": true,
-     "why": "il faut que → Notwendigkeit → Subjonctif (nous/vous wie Imparfait: oubliiez)"
+     "why": "il faut que → Notwendigkeit → Subjonctif (nous/vous wie Imparfait: oubliiez)",
+     "de": "Ihr dürft nichts vergessen."
     },
     {
      "id": "gap-4",
@@ -5076,7 +5080,8 @@
       }
      ],
      "exact": true,
-     "why": "il est possible que → Beurteilung → Subjonctif"
+     "why": "il est possible que → Beurteilung → Subjonctif",
+     "de": "Es ist möglich, dass ihr eure Handys mitnehmt, aber ihr müsst wissen, dass ihr dafür verantwortlich seid."
     },
     {
      "id": "gap-5",
@@ -5100,7 +5105,8 @@
      "why": "il faut savoir que → Indicatif. c'est vous qui êtes, nicht soyez",
      "tags": [
       "vous-qui"
-     ]
+     ],
+     "de": "Es ist möglich, dass ihr eure Handys mitnehmt, aber ihr müsst wissen, dass ihr dafür verantwortlich seid."
     },
     {
      "id": "gap-6",
@@ -5121,7 +5127,8 @@
       }
      ],
      "exact": true,
-     "why": "il (n')est (pas) nécessaire que → Subjonctif"
+     "why": "il (n')est (pas) nécessaire que → Subjonctif",
+     "de": "Es ist nicht nötig, dass du dein Handy kontrollierst."
     },
     {
      "id": "gap-7",
@@ -5142,7 +5149,8 @@
       }
      ],
      "exact": true,
-     "why": "il est normal que → Beurteilung → Subjonctif"
+     "why": "il est normal que → Beurteilung → Subjonctif",
+     "de": "Es ist normal, dass ihr ein Geschenk mitbringt, aber ich glaube, das wisst ihr schon."
     },
     {
      "id": "gap-8",
@@ -5163,7 +5171,8 @@
       }
      ],
      "exact": true,
-     "why": "je crois que → kein Subjonctif"
+     "why": "je crois que → kein Subjonctif",
+     "de": "Es ist normal, dass ihr ein Geschenk mitbringt, aber ich glaube, das wisst ihr schon."
     },
     {
      "id": "gap-9",
@@ -5184,7 +5193,8 @@
       }
      ],
      "exact": true,
-     "why": "il sera important que → Beurteilung → Subjonctif"
+     "why": "il sera important que → Beurteilung → Subjonctif",
+     "de": "Es wird wichtig sein, dass ihr eure Austauschpartner nicht vom Arbeiten abhaltet, weil sie keine Ferien haben."
     },
     {
      "id": "gap-10",
@@ -5205,7 +5215,8 @@
       }
      ],
      "exact": true,
-     "why": "parce que → kein Subjonctif"
+     "why": "parce que → kein Subjonctif",
+     "de": "Es wird wichtig sein, dass ihr eure Austauschpartner nicht vom Arbeiten abhaltet, weil sie keine Ferien haben."
     },
     {
      "id": "gap-11",
@@ -5226,7 +5237,8 @@
       }
      ],
      "exact": true,
-     "why": "attendre que → Subjonctif (Lösung aus dem Material)"
+     "why": "attendre que → Subjonctif (Lösung aus dem Material)",
+     "de": "Eure Familien erwarten, dass ihr die Regeln einhaltet."
     },
     {
      "id": "gap-12",
@@ -5247,7 +5259,8 @@
       }
      ],
      "exact": true,
-     "why": "je pense que → kein Subjonctif"
+     "why": "je pense que → kein Subjonctif",
+     "de": "Ich denke, dass ich alles gesagt habe."
     },
     {
      "id": "gap-13",
@@ -5268,7 +5281,8 @@
       }
      ],
      "exact": true,
-     "why": "il faut que → Notwendigkeit → Subjonctif"
+     "why": "il faut que → Notwendigkeit → Subjonctif",
+     "de": "Ihr müsst versuchen, Französisch zu sprechen, und ich wünsche mir, dass ihr Fortschritte macht."
     },
     {
      "id": "gap-14",
@@ -5289,7 +5303,8 @@
       }
      ],
      "exact": true,
-     "why": "désirer que → Wille → Subjonctif, Sonderform"
+     "why": "désirer que → Wille → Subjonctif, Sonderform",
+     "de": "Ihr müsst versuchen, Französisch zu sprechen, und ich wünsche mir, dass ihr Fortschritte macht."
     },
     {
      "id": "gap-15",
@@ -5310,7 +5325,8 @@
       }
      ],
      "exact": true,
-     "why": "j'aimerais que → Wille → Subjonctif, Sonderform"
+     "why": "j'aimerais que → Wille → Subjonctif, Sonderform",
+     "de": "Ich hätte gern, dass ihr eure Übungen macht."
     },
     {
      "id": "gap-16",
@@ -5331,7 +5347,8 @@
       }
      ],
      "exact": true,
-     "why": "c'est triste que → Gefühl → Subjonctif"
+     "why": "c'est triste que → Gefühl → Subjonctif",
+     "de": "Es ist traurig, dass ich nicht mitkomme, aber es ist wichtig, dass ihr den Austausch nutzt."
     },
     {
      "id": "gap-17",
@@ -5352,7 +5369,8 @@
       }
      ],
      "exact": true,
-     "why": "il est important que → Beurteilung → Subjonctif"
+     "why": "il est important que → Beurteilung → Subjonctif",
+     "de": "Es ist traurig, dass ich nicht mitkomme, aber es ist wichtig, dass ihr den Austausch nutzt."
     },
     {
      "id": "gap-18",
@@ -5376,7 +5394,8 @@
      "why": "je veux que → Wille → Subjonctif",
      "tags": [
       "veux-voudrais"
-     ]
+     ],
+     "de": "Ich will, dass du kommst."
     },
     {
      "id": "gap-19",
@@ -5397,7 +5416,8 @@
       }
      ],
      "exact": true,
-     "why": "il faut que → Notwendigkeit → Subjonctif"
+     "why": "il faut que → Notwendigkeit → Subjonctif",
+     "de": "Ich muss gehen."
     },
     {
      "id": "gap-20",
@@ -5418,7 +5438,8 @@
       }
      ],
      "exact": true,
-     "why": "j'ai peur que → Gefühl → Subjonctif"
+     "why": "j'ai peur que → Gefühl → Subjonctif",
+     "de": "Ich habe Angst, dass er krank ist."
     },
     {
      "id": "gap-21",
@@ -5439,7 +5460,8 @@
       }
      ],
      "exact": true,
-     "why": "c'est normal que → Beurteilung → Subjonctif"
+     "why": "c'est normal que → Beurteilung → Subjonctif",
+     "de": "Es ist normal, dass du da bist."
     },
     {
      "id": "gap-22",
@@ -5460,7 +5482,8 @@
       }
      ],
      "exact": true,
-     "why": "avant que → Konjunktion → Subjonctif"
+     "why": "avant que → Konjunktion → Subjonctif",
+     "de": "Ich gehe, bevor er kommt."
     },
     {
      "id": "gap-23",
@@ -5484,7 +5507,8 @@
      "why": "je voudrais que → Wunsch → Subjonctif",
      "tags": [
       "veux-voudrais"
-     ]
+     ],
+     "de": "Ich möchte, dass meine Arbeit interessant ist."
     },
     {
      "id": "gap-24",
@@ -5505,7 +5529,8 @@
       }
      ],
      "exact": true,
-     "why": "je suis content que → Gefühl → Subjonctif"
+     "why": "je suis content que → Gefühl → Subjonctif",
+     "de": "Ich bin froh, dass meine Eltern mir vertrauen."
     },
     {
      "id": "gap-25",
@@ -5526,7 +5551,8 @@
       }
      ],
      "exact": true,
-     "why": "j'espère que → Indicatif, meist futur"
+     "why": "j'espère que → Indicatif, meist futur",
+     "de": "Ich hoffe, dass ich ein Praktikum finde."
     },
     {
      "id": "gap-26",
@@ -5547,7 +5573,8 @@
       }
      ],
      "exact": true,
-     "why": "il faut que → Notwendigkeit → Subjonctif"
+     "why": "il faut que → Notwendigkeit → Subjonctif",
+     "de": "Ich muss Arbeit finden."
     },
     {
      "id": "gap-27",
@@ -5571,7 +5598,8 @@
      "why": "je ne veux pas que → Wille → Subjonctif",
      "tags": [
       "veux-voudrais"
-     ]
+     ],
+     "de": "Ich will nicht, dass es während eurer Arbeitszeit ist."
     },
     {
      "id": "gap-28",
@@ -5595,7 +5623,8 @@
      "why": "je voudrais que → Wunsch → Subjonctif",
      "tags": [
       "veux-voudrais"
-     ]
+     ],
+     "de": "Ich möchte, dass du einen Beruf lernst."
     },
     {
      "id": "gap-29",
@@ -5616,7 +5645,8 @@
       }
      ],
      "exact": true,
-     "why": "je pense que → kein Subjonctif"
+     "why": "je pense que → kein Subjonctif",
+     "de": "Ich denke, dass er krank ist."
     },
     {
      "id": "gap-30",
@@ -5637,7 +5667,8 @@
       }
      ],
      "exact": true,
-     "why": "je crois que → kein Subjonctif"
+     "why": "je crois que → kein Subjonctif",
+     "de": "Ich glaube, dass du recht hast."
     },
     {
      "id": "gap-31",
@@ -5658,7 +5689,8 @@
       }
      ],
      "exact": true,
-     "why": "je suis sûr que → kein Subjonctif"
+     "why": "je suis sûr que → kein Subjonctif",
+     "de": "Ich bin sicher, dass du das kannst."
     },
     {
      "id": "gap-32",
@@ -5679,7 +5711,8 @@
       }
      ],
      "exact": true,
-     "why": "je suis convaincu que → kein Subjonctif"
+     "why": "je suis convaincu que → kein Subjonctif",
+     "de": "Ich bin überzeugt, dass das eine gute Idee ist."
     },
     {
      "id": "gap-33",
@@ -5700,7 +5733,8 @@
       }
      ],
      "exact": true,
-     "why": "je trouve que ohne Adjektiv → kein Subjonctif"
+     "why": "je trouve que ohne Adjektiv → kein Subjonctif",
+     "de": "Ich finde, dass du recht hast."
     },
     {
      "id": "gap-34",
@@ -5721,7 +5755,8 @@
       }
      ],
      "exact": true,
-     "why": "je trouve bien que → Beurteilung → Subjonctif"
+     "why": "je trouve bien que → Beurteilung → Subjonctif",
+     "de": "Ich finde es gut, dass du ein Praktikum machst."
     },
     {
      "id": "gap-35",
@@ -5742,7 +5777,8 @@
       }
      ],
      "exact": true,
-     "why": "parce que → kein Subjonctif"
+     "why": "parce que → kein Subjonctif",
+     "de": "Ich bleibe zu Hause, weil ich krank bin."
     },
     {
      "id": "gap-36",
@@ -5763,7 +5799,8 @@
       }
      ],
      "exact": true,
-     "why": "il est temps que → Notwendigkeit → Subjonctif"
+     "why": "il est temps que → Notwendigkeit → Subjonctif",
+     "de": "Es ist Zeit, dass wir gehen."
     },
     {
      "id": "gap-37",
@@ -5784,7 +5821,8 @@
       }
      ],
      "exact": true,
-     "why": "bien que → Konjunktion → Subjonctif"
+     "why": "bien que → Konjunktion → Subjonctif",
+     "de": "Obwohl du Zeit hast, bleibst du zu Hause."
     },
     {
      "id": "gap-38",
@@ -5805,7 +5843,8 @@
       }
      ],
      "exact": true,
-     "why": "jusqu'à ce que → Konjunktion → Subjonctif"
+     "why": "jusqu'à ce que → Konjunktion → Subjonctif",
+     "de": "Ich warte, bis du deine Hausaufgaben fertig hast."
     },
     {
      "id": "gap-39",
@@ -5829,7 +5868,8 @@
      "why": "pour que → Konjunktion → Subjonctif",
      "tags": [
       "spell"
-     ]
+     ],
+     "de": "Ich spreche laut, damit du mich hörst."
     },
     {
      "id": "gap-41",
@@ -5850,7 +5890,8 @@
       }
      ],
      "exact": true,
-     "why": "c'est dommage que → Beurteilung → Subjonctif"
+     "why": "c'est dommage que → Beurteilung → Subjonctif",
+     "de": "Es ist schade, dass du nicht schwimmen kannst."
     },
     {
      "id": "gap-42",
@@ -5871,7 +5912,8 @@
       }
      ],
      "exact": true,
-     "why": "il faut que → Notwendigkeit → Subjonctif"
+     "why": "il faut que → Notwendigkeit → Subjonctif",
+     "de": "Ich muss zum Arzt gehen."
     },
     {
      "id": "gap-43",
@@ -5892,7 +5934,8 @@
       }
      ],
      "exact": true,
-     "why": "je préfère que → Wille → Subjonctif"
+     "why": "je préfère que → Wille → Subjonctif",
+     "de": "Mir ist lieber, dass ihr diesen Text lest."
     },
     {
      "id": "gap-44",
@@ -5913,7 +5956,8 @@
       }
      ],
      "exact": true,
-     "why": "il est nécessaire que → Notwendigkeit → Subjonctif"
+     "why": "il est nécessaire que → Notwendigkeit → Subjonctif",
+     "de": "Es ist nötig, dass du genug schläfst."
     },
     {
      "id": "gap-45",
@@ -5934,7 +5978,8 @@
       }
      ],
      "exact": true,
-     "why": "c'est génial que → Beurteilung → Subjonctif"
+     "why": "c'est génial que → Beurteilung → Subjonctif",
+     "de": "Es ist super, dass ihr kommen könnt."
     },
     {
      "id": "gap-46",
@@ -5955,7 +6000,8 @@
       }
      ],
      "exact": true,
-     "why": "je suis triste que → Gefühl → Subjonctif"
+     "why": "je suis triste que → Gefühl → Subjonctif",
+     "de": "Ich bin traurig, dass du nicht da bist."
     },
     {
      "id": "gap-47",
@@ -5979,7 +6025,8 @@
      "why": "il faut que → Subjonctif. Schreibweise: que j'entende",
      "tags": [
       "spell"
-     ]
+     ],
+     "de": "Ich muss hören, was du sagst."
     }
    ],
    "pass": 0.8
@@ -6002,7 +6049,9 @@
      "why": "il faut que = nécessité",
      "tags": [
       "veux-voudrais"
-     ]
+     ],
+     "de": "Ich muss Arbeit finden.",
+     "deAfter": true
     },
     {
      "id": "wu-1",
@@ -6018,7 +6067,9 @@
      "why": "je veux que = volonté (Wille)",
      "tags": [
       "veux-voudrais"
-     ]
+     ],
+     "de": "Ich will nicht, dass es während eurer Arbeitszeit ist.",
+     "deAfter": true
     },
     {
      "id": "wu-2",
@@ -6034,7 +6085,9 @@
      "why": "je voudrais que = vœu (Wunsch)",
      "tags": [
       "veux-voudrais"
-     ]
+     ],
+     "de": "Ich möchte, dass du einen Beruf lernst.",
+     "deAfter": true
     },
     {
      "id": "wu-3",
@@ -6050,7 +6103,9 @@
      "why": "je veux que = volonté (Wille)",
      "tags": [
       "veux-voudrais"
-     ]
+     ],
+     "de": "Ich will, dass du kommst.",
+     "deAfter": true
     },
     {
      "id": "wu-4",
@@ -6066,7 +6121,9 @@
      "why": "je voudrais que = vœu (Wunsch)",
      "tags": [
       "veux-voudrais"
-     ]
+     ],
+     "de": "Ich möchte, dass meine Arbeit interessant ist.",
+     "deAfter": true
     },
     {
      "id": "wu-5",
@@ -6082,7 +6139,9 @@
      "why": "il faut que = nécessité",
      "tags": [
       "veux-voudrais"
-     ]
+     ],
+     "de": "Ihr müsst versuchen, Französisch zu sprechen.",
+     "deAfter": true
     }
    ],
    "pass": 0.8
@@ -6311,7 +6370,9 @@
       ],
       "ans": "Qu'est-ce qui"
      },
-     "why": "Sache + direkt Verb (Subjekt) → qu'est-ce qui. Nach qui kommt direkt ein Verb, nach que erst ein Subjekt."
+     "why": "Sache + direkt Verb (Subjekt) → qu'est-ce qui. Nach qui kommt direkt ein Verb, nach que erst ein Subjekt.",
+     "de": "Was passiert?",
+     "deAfter": true
     },
     {
      "id": "fr-1",
@@ -6325,7 +6386,9 @@
       ],
       "ans": "Qui est-ce qui"
      },
-     "why": "Person + direkt Verb (Subjekt) → qui est-ce qui (= Qui …?). Nach qui kommt direkt ein Verb, nach que erst ein Subjekt."
+     "why": "Person + direkt Verb (Subjekt) → qui est-ce qui (= Qui …?). Nach qui kommt direkt ein Verb, nach que erst ein Subjekt.",
+     "de": "Wer kommt?",
+     "deAfter": true
     },
     {
      "id": "fr-2",
@@ -6339,7 +6402,9 @@
       ],
       "ans": "Qu'est-ce que"
      },
-     "why": "Sache + erst Subjekt (Objekt) → qu'est-ce que (= Que …?). Nach qui kommt direkt ein Verb, nach que erst ein Subjekt."
+     "why": "Sache + erst Subjekt (Objekt) → qu'est-ce que (= Que …?). Nach qui kommt direkt ein Verb, nach que erst ein Subjekt.",
+     "de": "Was machst du?",
+     "deAfter": true
     },
     {
      "id": "fr-3",
@@ -6354,7 +6419,9 @@
       "ans": "Qui est-ce que"
      },
      "why": "Person + erst Subjekt (Objekt) → qui est-ce que (= Qui … ?). Nach qui kommt direkt ein Verb, nach que erst ein Subjekt.",
-     "sub": "– Ma sœur."
+     "sub": "– Ma sœur.",
+     "de": "Wen siehst du?",
+     "deAfter": true
     },
     {
      "id": "fr-4",
@@ -6368,7 +6435,9 @@
       ],
       "ans": "Qu'est-ce que"
      },
-     "why": "Sache + erst Subjekt (Objekt) → qu'est-ce que (= Que …?). Nach qui kommt direkt ein Verb, nach que erst ein Subjekt."
+     "why": "Sache + erst Subjekt (Objekt) → qu'est-ce que (= Que …?). Nach qui kommt direkt ein Verb, nach que erst ein Subjekt.",
+     "de": "Was würdest du später gern machen?",
+     "deAfter": true
     },
     {
      "id": "fr-5",
@@ -6382,7 +6451,9 @@
       ],
       "ans": "Qu'est-ce qui"
      },
-     "why": "Sache + direkt Verb (Subjekt) → qu'est-ce qui. Nach qui kommt direkt ein Verb, nach que erst ein Subjekt."
+     "why": "Sache + direkt Verb (Subjekt) → qu'est-ce qui. Nach qui kommt direkt ein Verb, nach que erst ein Subjekt.",
+     "de": "Was gefällt dir an diesem Beruf?",
+     "deAfter": true
     },
     {
      "id": "fr-6",
@@ -6396,7 +6467,9 @@
       ],
       "ans": "Qui est-ce qui"
      },
-     "why": "Person + direkt Verb (Subjekt) → qui est-ce qui (= Qui …?). Nach qui kommt direkt ein Verb, nach que erst ein Subjekt."
+     "why": "Person + direkt Verb (Subjekt) → qui est-ce qui (= Qui …?). Nach qui kommt direkt ein Verb, nach que erst ein Subjekt.",
+     "de": "Wer hat dir geholfen?",
+     "deAfter": true
     },
     {
      "id": "fr-7",
@@ -6410,7 +6483,9 @@
       ],
       "ans": "Qu'est-ce que"
      },
-     "why": "Sache + erst Subjekt (Objekt) → qu'est-ce que (= Que …?). Nach qui kommt direkt ein Verb, nach que erst ein Subjekt."
+     "why": "Sache + erst Subjekt (Objekt) → qu'est-ce que (= Que …?). Nach qui kommt direkt ein Verb, nach que erst ein Subjekt.",
+     "de": "Was würdest du machen, wenn du viel Geld verdienen würdest?",
+     "deAfter": true
     },
     {
      "id": "fr-8",
@@ -6425,7 +6500,9 @@
       "ans": "Qu'est-ce qui"
      },
      "why": "Sache + direkt Verb (Subjekt) → qu'est-ce qui. Nach qui kommt direkt ein Verb, nach que erst ein Subjekt.",
-     "sub": "– L'informatique."
+     "sub": "– L'informatique.",
+     "de": "Was interessiert dich?",
+     "deAfter": true
     },
     {
      "id": "fr-9",
@@ -6440,7 +6517,9 @@
       "ans": "Qui est-ce que"
      },
      "why": "Person + erst Subjekt (Objekt) → qui est-ce que (= Qui … ?). Nach qui kommt direkt ein Verb, nach que erst ein Subjekt.",
-     "sub": "– Mon prof."
+     "sub": "– Mon prof.",
+     "de": "Wen hast du getroffen?",
+     "deAfter": true
     },
     {
      "id": "fr-10",
@@ -6455,7 +6534,9 @@
       "ans": "Qu'est-ce qui"
      },
      "why": "Sache + direkt Verb (Subjekt) → qu'est-ce qui. Nach qui kommt direkt ein Verb, nach que erst ein Subjekt.",
-     "sub": "– La machine."
+     "sub": "– La machine.",
+     "de": "Was macht Lärm?",
+     "deAfter": true
     },
     {
      "id": "fr-11",
@@ -6470,7 +6551,9 @@
       "ans": "Qu'est-ce que"
      },
      "why": "Sache + erst Subjekt (Objekt) → qu'est-ce que (= Que …?). Nach qui kommt direkt ein Verb, nach que erst ein Subjekt.",
-     "sub": "– Un film."
+     "sub": "– Un film.",
+     "de": "Was schaut dein Bruder an?",
+     "deAfter": true
     },
     {
      "id": "fr-12",
@@ -6485,7 +6568,9 @@
       "ans": "Qui est-ce qui"
      },
      "why": "Person + direkt Verb (Subjekt) → qui est-ce qui (= Qui …?). Nach qui kommt direkt ein Verb, nach que erst ein Subjekt.",
-     "sub": "– Mon équipe."
+     "sub": "– Mon équipe.",
+     "de": "Wer hat das Spiel gewonnen?",
+     "deAfter": true
     },
     {
      "id": "fr-13",
@@ -6500,7 +6585,9 @@
       "ans": "Qui est-ce que"
      },
      "why": "Person + erst Subjekt (Objekt) → qui est-ce que (= Qui … ?). Nach qui kommt direkt ein Verb, nach que erst ein Subjekt.",
-     "sub": "– Nos amis."
+     "sub": "– Nos amis.",
+     "de": "Wen ladet ihr ein?",
+     "deAfter": true
     },
     {
      "id": "fr-14",
@@ -6515,7 +6602,9 @@
       "ans": "Qu'est-ce qui"
      },
      "why": "Sache + direkt Verb (Subjekt) → qu'est-ce qui. Nach qui kommt direkt ein Verb, nach que erst ein Subjekt.",
-     "sub": "– Le robot."
+     "sub": "– Le robot.",
+     "de": "Was macht dir Angst?",
+     "deAfter": true
     },
     {
      "id": "fr-15",
@@ -6530,7 +6619,9 @@
       "ans": "Qu'est-ce que"
      },
      "why": "Sache + erst Subjekt (Objekt) → qu'est-ce que (= Que …?). Nach qui kommt direkt ein Verb, nach que erst ein Subjekt.",
-     "sub": "– Mes clés."
+     "sub": "– Mes clés.",
+     "de": "Was suchst du?",
+     "deAfter": true
     },
     {
      "id": "fr-que",
@@ -6547,7 +6638,9 @@
      "why": "Que ist nur Kurzform von qu'est-ce que, nicht von qu'est-ce qui.",
      "tags": [
       "que-kurz"
-     ]
+     ],
+     "de": "Que fais-tu ? = Was machst du?",
+     "deAfter": true
     },
     {
      "id": "fr-qui1",
@@ -6564,7 +6657,9 @@
      "why": "Qui vient ? = Qui est-ce qui vient ?",
      "tags": [
       "que-kurz"
-     ]
+     ],
+     "de": "Wer kommt?",
+     "deAfter": true
     },
     {
      "id": "fr-qui2",
@@ -6581,7 +6676,9 @@
      "why": "Qui vois-tu ? = Qui est-ce que tu vois ?",
      "tags": [
       "que-kurz"
-     ]
+     ],
+     "de": "Wen siehst du?",
+     "deAfter": true
     },
     {
      "id": "fr-qsp",
@@ -6598,7 +6695,9 @@
      "why": "qu'est-ce qui hat keine Kurzform mit Que.",
      "tags": [
       "que-kurz"
-     ]
+     ],
+     "de": "Was passiert?",
+     "deAfter": true
     }
    ],
    "pass": 0.8
@@ -6622,7 +6721,8 @@
       }
      ],
      "exact": true,
-     "why": "irreal: si + imparfait, Hauptsatz conditionnel. Nach si nie futur/conditionnel."
+     "why": "irreal: si + imparfait, Hauptsatz conditionnel. Nach si nie futur/conditionnel.",
+     "de": "Wenn meine Eltern einverstanden wären, würde ich mit meiner besten Freundin in den Urlaub fahren."
     },
     {
      "id": "si-1",
@@ -6639,7 +6739,8 @@
       }
      ],
      "exact": true,
-     "why": "irreal: si + imparfait, Hauptsatz conditionnel. Nach si nie futur/conditionnel."
+     "why": "irreal: si + imparfait, Hauptsatz conditionnel. Nach si nie futur/conditionnel.",
+     "de": "Wenn Mehdi ein Praktikum beim Fernsehen schaffen würde, wären seine Eltern sehr stolz auf ihn."
     },
     {
      "id": "si-2",
@@ -6656,7 +6757,8 @@
       }
      ],
      "exact": true,
-     "why": "irreal: si + imparfait, Hauptsatz conditionnel. Nach si nie futur/conditionnel."
+     "why": "irreal: si + imparfait, Hauptsatz conditionnel. Nach si nie futur/conditionnel.",
+     "de": "Wenn Gina schon 18 wäre, würde sie allein weit weg von der Stadt leben."
     },
     {
      "id": "si-3",
@@ -6673,7 +6775,8 @@
       }
      ],
      "exact": true,
-     "why": "irreal: si + imparfait, Hauptsatz conditionnel. Nach si nie futur/conditionnel."
+     "why": "irreal: si + imparfait, Hauptsatz conditionnel. Nach si nie futur/conditionnel.",
+     "de": "Wenn Adrian musikalischer wäre, würde er Filmmusik komponieren."
     },
     {
      "id": "si-4",
@@ -6690,7 +6793,8 @@
       }
      ],
      "exact": true,
-     "why": "irreal: si + imparfait, Hauptsatz conditionnel. Nach si nie futur/conditionnel."
+     "why": "irreal: si + imparfait, Hauptsatz conditionnel. Nach si nie futur/conditionnel.",
+     "de": "Wenn Sophie öfter ihre Mathe-Hausaufgaben machen würde, hätte sie bessere Noten in diesem Fach."
     },
     {
      "id": "si-5",
@@ -6707,7 +6811,8 @@
       }
      ],
      "exact": true,
-     "why": "irreal: si + imparfait, Hauptsatz conditionnel. Nach si nie futur/conditionnel."
+     "why": "irreal: si + imparfait, Hauptsatz conditionnel. Nach si nie futur/conditionnel.",
+     "de": "Wenn wir länger in Frankreich bleiben könnten, würden wir schneller Französisch lernen."
     },
     {
      "id": "si-6",
@@ -6724,7 +6829,8 @@
       }
      ],
      "exact": true,
-     "why": "irreal: si + imparfait, Hauptsatz conditionnel. Nach si nie futur/conditionnel."
+     "why": "irreal: si + imparfait, Hauptsatz conditionnel. Nach si nie futur/conditionnel.",
+     "de": "Wenn ich Zeit hätte, würde ich zu deiner Party kommen."
     },
     {
      "id": "si-7",
@@ -6744,7 +6850,8 @@
       }
      ],
      "exact": true,
-     "why": "real: si + présent, Hauptsatz présent oder futur simple. Nach si nie futur/conditionnel."
+     "why": "real: si + présent, Hauptsatz présent oder futur simple. Nach si nie futur/conditionnel.",
+     "de": "Wenn ich Zeit habe, komme ich zu deiner Party."
     },
     {
      "id": "si-8",
@@ -6761,7 +6868,8 @@
       }
      ],
      "exact": true,
-     "why": "irreal: si + imparfait, Hauptsatz conditionnel. Nach si nie futur/conditionnel."
+     "why": "irreal: si + imparfait, Hauptsatz conditionnel. Nach si nie futur/conditionnel.",
+     "de": "Wenn ich viel Geld hätte, würde ich reisen."
     },
     {
      "id": "si-9",
@@ -6778,7 +6886,8 @@
       }
      ],
      "exact": true,
-     "why": "irreal: si + imparfait, Hauptsatz conditionnel. Nach si nie futur/conditionnel."
+     "why": "irreal: si + imparfait, Hauptsatz conditionnel. Nach si nie futur/conditionnel.",
+     "de": "Was würdest du machen, wenn du viel Geld verdienen würdest?"
     },
     {
      "id": "si-10",
@@ -6798,7 +6907,8 @@
       }
      ],
      "exact": true,
-     "why": "real: si + présent, Hauptsatz présent oder futur simple. Nach si nie futur/conditionnel."
+     "why": "real: si + présent, Hauptsatz présent oder futur simple. Nach si nie futur/conditionnel.",
+     "de": "Wenn meine Eltern einverstanden sind, fahre ich mit meiner besten Freundin in den Urlaub."
     },
     {
      "id": "si-11",
@@ -6818,7 +6928,8 @@
       }
      ],
      "exact": true,
-     "why": "real: si + présent, Hauptsatz présent oder futur simple. Nach si nie futur/conditionnel."
+     "why": "real: si + présent, Hauptsatz présent oder futur simple. Nach si nie futur/conditionnel.",
+     "de": "Wenn Mehdi ein Praktikum beim Fernsehen schafft, werden seine Eltern sehr stolz auf ihn sein."
     },
     {
      "id": "si-12",
@@ -6838,7 +6949,8 @@
       }
      ],
      "exact": true,
-     "why": "real: si + présent, Hauptsatz présent oder futur simple. Nach si nie futur/conditionnel."
+     "why": "real: si + présent, Hauptsatz présent oder futur simple. Nach si nie futur/conditionnel.",
+     "de": "Wenn Adrian musikalischer ist, wird er Filmmusik komponieren."
     },
     {
      "id": "si-13",
@@ -6858,7 +6970,8 @@
       }
      ],
      "exact": true,
-     "why": "real: si + présent, Hauptsatz présent oder futur simple. Nach si nie futur/conditionnel."
+     "why": "real: si + présent, Hauptsatz présent oder futur simple. Nach si nie futur/conditionnel.",
+     "de": "Wenn Sophie öfter ihre Mathe-Hausaufgaben macht, wird sie bessere Noten in diesem Fach haben."
     },
     {
      "id": "si-14",
@@ -6878,7 +6991,8 @@
       }
      ],
      "exact": true,
-     "why": "real: si + présent, Hauptsatz présent oder futur simple. Nach si nie futur/conditionnel."
+     "why": "real: si + présent, Hauptsatz présent oder futur simple. Nach si nie futur/conditionnel.",
+     "de": "Wenn wir länger in Frankreich bleiben können, werden wir schneller Französisch lernen."
     }
    ],
    "pass": 0.8
@@ -6917,7 +7031,9 @@
      ],
      "tags": [
       "spell"
-     ]
+     ],
+     "de": "Wenn jemand zu spät ist, nervt mich das.",
+     "deAfter": true
     },
     {
      "id": "ca-1",
@@ -6948,7 +7064,9 @@
       "ça me donne envie de crier / râler",
       "ça m'empêche de dormir / travailler",
       "ça me fait peur"
-     ]
+     ],
+     "de": "Wenn ich eine Komödie schaue, bringt mich das zum Lachen.",
+     "deAfter": true
     },
     {
      "id": "ca-2",
@@ -6979,7 +7097,9 @@
       "ça me donne envie de crier / râler",
       "ça m'empêche de dormir / travailler",
       "ça me fait peur"
-     ]
+     ],
+     "de": "Wenn ich Musik höre, tut mir das gut.",
+     "deAfter": true
     },
     {
      "id": "ca-3",
@@ -7016,7 +7136,9 @@
       "ça me rend agressif/agressive",
       "ça me donne envie de crier / râler",
       "ça m'empêche de dormir / travailler"
-     ]
+     ],
+     "de": "Wenn ich einen Horrorfilm schaue, macht mir das Angst.",
+     "deAfter": true
     },
     {
      "id": "ca-4",
@@ -7055,7 +7177,9 @@
      ],
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "Wenn meine Katze krank ist, macht mich das traurig.",
+     "deAfter": true
     },
     {
      "id": "ca-5",
@@ -7084,7 +7208,9 @@
       "ça me rend malade",
       "ça me donne envie de pleurer",
       "ça me fait peur"
-     ]
+     ],
+     "de": "Wenn meine Nachbarn nachts Lärm machen, hält mich das vom Schlafen / Arbeiten ab.",
+     "deAfter": true
     },
     {
      "id": "ca-6",
@@ -7115,7 +7241,9 @@
       "ça me donne envie de crier / râler",
       "ça m'empêche de dormir / travailler",
       "ça me fait peur"
-     ]
+     ],
+     "de": "Wenn ich an die Ferien denke, bringt mich das zum Träumen.",
+     "deAfter": true
     },
     {
      "id": "ca-7",
@@ -7150,7 +7278,9 @@
      ],
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "Wenn ich eine gute Note habe, macht mich das stolz.",
+     "deAfter": true
     },
     {
      "id": "ca-8",
@@ -7187,7 +7317,9 @@
      ],
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "Wenn man über Fußball redet, ist mir das egal.",
+     "deAfter": true
     },
     {
      "id": "ca-9",
@@ -7216,7 +7348,9 @@
       "ça me rend malade",
       "ça me donne envie de pleurer",
       "ça me fait peur"
-     ]
+     ],
+     "de": "Wenn ich viele Prüfungen habe, stresst mich das.",
+     "deAfter": true
     },
     {
      "id": "ca-10",
@@ -7247,7 +7381,9 @@
       "ça me donne envie de crier / râler",
       "ça m'empêche de dormir / travailler",
       "ça me fait peur"
-     ]
+     ],
+     "de": "Wenn das Wetter schön ist, macht mir das gute Laune.",
+     "deAfter": true
     },
     {
      "id": "ca-11",
@@ -7281,7 +7417,9 @@
       "ça me donne envie de crier / râler",
       "ça m'empêche de dormir / travailler",
       "ça me fait peur"
-     ]
+     ],
+     "de": "Wenn ich ein Philosophiebuch lese, bringt mich das zum Nachdenken.",
+     "deAfter": true
     },
     {
      "id": "ca-12",
@@ -7313,7 +7451,9 @@
      ],
      "tags": [
       "spell"
-     ]
+     ],
+     "de": "Wenn jemand ungerecht ist, macht mich das wütend.",
+     "deAfter": true
     },
     {
      "id": "ca-13",
@@ -7346,7 +7486,9 @@
      ],
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "Wenn mein Bruder meine Sachen nimmt, macht mich das verrückt.",
+     "deAfter": true
     },
     {
      "id": "ca-14",
@@ -7385,7 +7527,9 @@
      ],
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "Wenn ich einen traurigen Film schaue, möchte ich weinen.",
+     "deAfter": true
     },
     {
      "id": "ca-15",
@@ -7419,7 +7563,9 @@
       "ça me donne envie de crier / râler",
       "ça m'empêche de dormir / travailler",
       "ça me fait peur"
-     ]
+     ],
+     "de": "Wenn man über Politik redet, interessiert mich das nicht.",
+     "deAfter": true
     },
     {
      "id": "ca-16",
@@ -7454,7 +7600,9 @@
      ],
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "Wenn ich im Team arbeite, macht mich das glücklich.",
+     "deAfter": true
     },
     {
      "id": "ca-17",
@@ -7486,7 +7634,9 @@
      ],
      "tags": [
       "spell"
-     ]
+     ],
+     "de": "Wenn der Zug Verspätung hat, stört mich das.",
+     "deAfter": true
     }
    ],
    "pool": true,
@@ -7510,7 +7660,9 @@
      "why": "m'est NUR bei ça m'est égal. m' vor Vokal (ça m'énerve), sonst me.",
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "das bringt mich zum Lachen",
+     "deAfter": true
     },
     {
      "id": "me-1",
@@ -7526,7 +7678,9 @@
      "why": "m'est NUR bei ça m'est égal. m' vor Vokal (ça m'énerve), sonst me.",
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "das bringt mich zum Träumen",
+     "deAfter": true
     },
     {
      "id": "me-2",
@@ -7542,7 +7696,9 @@
      "why": "m'est NUR bei ça m'est égal. m' vor Vokal (ça m'énerve), sonst me.",
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "das tut mir gut",
+     "deAfter": true
     },
     {
      "id": "me-3",
@@ -7558,7 +7714,9 @@
      "why": "m'est NUR bei ça m'est égal. m' vor Vokal (ça m'énerve), sonst me.",
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "das macht mich glücklich",
+     "deAfter": true
     },
     {
      "id": "me-4",
@@ -7574,7 +7732,9 @@
      "why": "m'est NUR bei ça m'est égal. m' vor Vokal (ça m'énerve), sonst me.",
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "das macht mich stolz",
+     "deAfter": true
     },
     {
      "id": "me-5",
@@ -7590,7 +7750,9 @@
      "why": "m'est NUR bei ça m'est égal. m' vor Vokal (ça m'énerve), sonst me.",
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "das macht mir gute Laune",
+     "deAfter": true
     },
     {
      "id": "me-6",
@@ -7606,7 +7768,9 @@
      "why": "m'est NUR bei ça m'est égal. m' vor Vokal (ça m'énerve), sonst me.",
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "da möchte ich lachen",
+     "deAfter": true
     },
     {
      "id": "me-7",
@@ -7622,7 +7786,9 @@
      "why": "m'est NUR bei ça m'est égal. m' vor Vokal (ça m'énerve), sonst me.",
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "das ist mir egal",
+     "deAfter": true
     },
     {
      "id": "me-9",
@@ -7638,7 +7804,9 @@
      "why": "m'est NUR bei ça m'est égal. m' vor Vokal (ça m'énerve), sonst me.",
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "das bringt mich zum Nachdenken",
+     "deAfter": true
     },
     {
      "id": "me-10",
@@ -7654,7 +7822,9 @@
      "why": "m'est NUR bei ça m'est égal. m' vor Vokal (ça m'énerve), sonst me.",
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "das überrascht mich",
+     "deAfter": true
     },
     {
      "id": "me-11",
@@ -7670,7 +7840,9 @@
      "why": "m'est NUR bei ça m'est égal. m' vor Vokal (ça m'énerve), sonst me.",
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "das macht mich traurig",
+     "deAfter": true
     },
     {
      "id": "me-12",
@@ -7686,7 +7858,9 @@
      "why": "m'est NUR bei ça m'est égal. m' vor Vokal (ça m'énerve), sonst me.",
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "das macht mich krank",
+     "deAfter": true
     },
     {
      "id": "me-13",
@@ -7702,7 +7876,9 @@
      "why": "m'est NUR bei ça m'est égal. m' vor Vokal (ça m'énerve), sonst me.",
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "da möchte ich weinen",
+     "deAfter": true
     },
     {
      "id": "me-14",
@@ -7718,7 +7894,9 @@
      "why": "m'est NUR bei ça m'est égal. m' vor Vokal (ça m'énerve), sonst me.",
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "das nervt mich",
+     "deAfter": true
     },
     {
      "id": "me-15",
@@ -7734,7 +7912,9 @@
      "why": "m'est NUR bei ça m'est égal. m' vor Vokal (ça m'énerve), sonst me.",
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "das stört mich",
+     "deAfter": true
     },
     {
      "id": "me-16",
@@ -7750,7 +7930,9 @@
      "why": "m'est NUR bei ça m'est égal. m' vor Vokal (ça m'énerve), sonst me.",
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "das stresst mich",
+     "deAfter": true
     },
     {
      "id": "me-17",
@@ -7766,7 +7948,9 @@
      "why": "m'est NUR bei ça m'est égal. m' vor Vokal (ça m'énerve), sonst me.",
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "das macht mich wütend",
+     "deAfter": true
     },
     {
      "id": "me-18",
@@ -7782,7 +7966,9 @@
      "why": "m'est NUR bei ça m'est égal. m' vor Vokal (ça m'énerve), sonst me.",
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "das macht mir schlechte Laune",
+     "deAfter": true
     },
     {
      "id": "me-19",
@@ -7798,7 +7984,9 @@
      "why": "m'est NUR bei ça m'est égal. m' vor Vokal (ça m'énerve), sonst me.",
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "das macht mich verrückt",
+     "deAfter": true
     },
     {
      "id": "me-20",
@@ -7814,7 +8002,9 @@
      "why": "m'est NUR bei ça m'est égal. m' vor Vokal (ça m'énerve), sonst me.",
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "das macht mich aggressiv",
+     "deAfter": true
     },
     {
      "id": "me-21",
@@ -7830,7 +8020,9 @@
      "why": "m'est NUR bei ça m'est égal. m' vor Vokal (ça m'énerve), sonst me.",
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "da möchte ich schreien / meckern",
+     "deAfter": true
     },
     {
      "id": "me-22",
@@ -7846,7 +8038,9 @@
      "why": "m'est NUR bei ça m'est égal. m' vor Vokal (ça m'énerve), sonst me.",
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "das hält mich vom Schlafen / Arbeiten ab",
+     "deAfter": true
     },
     {
      "id": "me-23",
@@ -7862,7 +8056,9 @@
      "why": "m'est NUR bei ça m'est égal. m' vor Vokal (ça m'énerve), sonst me.",
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "das macht mir Angst",
+     "deAfter": true
     }
    ],
    "pass": 0.8
@@ -7901,7 +8097,9 @@
      ],
      "tags": [
       "spell"
-     ]
+     ],
+     "de": "Wenn jemand zu spät ist, nervt mich das.",
+     "deAfter": true
     },
     {
      "id": "ca-1",
@@ -7932,7 +8130,9 @@
       "ça me donne envie de crier / râler",
       "ça m'empêche de dormir / travailler",
       "ça me fait peur"
-     ]
+     ],
+     "de": "Wenn ich eine Komödie schaue, bringt mich das zum Lachen.",
+     "deAfter": true
     },
     {
      "id": "ca-2",
@@ -7963,7 +8163,9 @@
       "ça me donne envie de crier / râler",
       "ça m'empêche de dormir / travailler",
       "ça me fait peur"
-     ]
+     ],
+     "de": "Wenn ich Musik höre, tut mir das gut.",
+     "deAfter": true
     },
     {
      "id": "ca-3",
@@ -8000,7 +8202,9 @@
       "ça me rend agressif/agressive",
       "ça me donne envie de crier / râler",
       "ça m'empêche de dormir / travailler"
-     ]
+     ],
+     "de": "Wenn ich einen Horrorfilm schaue, macht mir das Angst.",
+     "deAfter": true
     },
     {
      "id": "ca-4",
@@ -8039,7 +8243,9 @@
      ],
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "Wenn meine Katze krank ist, macht mich das traurig.",
+     "deAfter": true
     },
     {
      "id": "ca-5",
@@ -8068,7 +8274,9 @@
       "ça me rend malade",
       "ça me donne envie de pleurer",
       "ça me fait peur"
-     ]
+     ],
+     "de": "Wenn meine Nachbarn nachts Lärm machen, hält mich das vom Schlafen / Arbeiten ab.",
+     "deAfter": true
     },
     {
      "id": "ca-6",
@@ -8099,7 +8307,9 @@
       "ça me donne envie de crier / râler",
       "ça m'empêche de dormir / travailler",
       "ça me fait peur"
-     ]
+     ],
+     "de": "Wenn ich an die Ferien denke, bringt mich das zum Träumen.",
+     "deAfter": true
     },
     {
      "id": "ca-7",
@@ -8134,7 +8344,9 @@
      ],
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "Wenn ich eine gute Note habe, macht mich das stolz.",
+     "deAfter": true
     },
     {
      "id": "ca-8",
@@ -8171,7 +8383,9 @@
      ],
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "Wenn man über Fußball redet, ist mir das egal.",
+     "deAfter": true
     },
     {
      "id": "ca-9",
@@ -8200,7 +8414,9 @@
       "ça me rend malade",
       "ça me donne envie de pleurer",
       "ça me fait peur"
-     ]
+     ],
+     "de": "Wenn ich viele Prüfungen habe, stresst mich das.",
+     "deAfter": true
     },
     {
      "id": "ca-10",
@@ -8231,7 +8447,9 @@
       "ça me donne envie de crier / râler",
       "ça m'empêche de dormir / travailler",
       "ça me fait peur"
-     ]
+     ],
+     "de": "Wenn das Wetter schön ist, macht mir das gute Laune.",
+     "deAfter": true
     },
     {
      "id": "ca-11",
@@ -8265,7 +8483,9 @@
       "ça me donne envie de crier / râler",
       "ça m'empêche de dormir / travailler",
       "ça me fait peur"
-     ]
+     ],
+     "de": "Wenn ich ein Philosophiebuch lese, bringt mich das zum Nachdenken.",
+     "deAfter": true
     },
     {
      "id": "ca-12",
@@ -8297,7 +8517,9 @@
      ],
      "tags": [
       "spell"
-     ]
+     ],
+     "de": "Wenn jemand ungerecht ist, macht mich das wütend.",
+     "deAfter": true
     },
     {
      "id": "ca-13",
@@ -8330,7 +8552,9 @@
      ],
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "Wenn mein Bruder meine Sachen nimmt, macht mich das verrückt.",
+     "deAfter": true
     },
     {
      "id": "ca-14",
@@ -8369,7 +8593,9 @@
      ],
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "Wenn ich einen traurigen Film schaue, möchte ich weinen.",
+     "deAfter": true
     },
     {
      "id": "ca-15",
@@ -8403,7 +8629,9 @@
       "ça me donne envie de crier / râler",
       "ça m'empêche de dormir / travailler",
       "ça me fait peur"
-     ]
+     ],
+     "de": "Wenn man über Politik redet, interessiert mich das nicht.",
+     "deAfter": true
     },
     {
      "id": "ca-16",
@@ -8438,7 +8666,9 @@
      ],
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "Wenn ich im Team arbeite, macht mich das glücklich.",
+     "deAfter": true
     },
     {
      "id": "ca-17",
@@ -8470,7 +8700,9 @@
      ],
      "tags": [
       "spell"
-     ]
+     ],
+     "de": "Wenn der Zug Verspätung hat, stört mich das.",
+     "deAfter": true
     },
     {
      "id": "me-0",
@@ -8486,7 +8718,9 @@
      "why": "m'est NUR bei ça m'est égal. m' vor Vokal (ça m'énerve), sonst me.",
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "das bringt mich zum Lachen",
+     "deAfter": true
     },
     {
      "id": "me-1",
@@ -8502,7 +8736,9 @@
      "why": "m'est NUR bei ça m'est égal. m' vor Vokal (ça m'énerve), sonst me.",
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "das bringt mich zum Träumen",
+     "deAfter": true
     },
     {
      "id": "me-2",
@@ -8518,7 +8754,9 @@
      "why": "m'est NUR bei ça m'est égal. m' vor Vokal (ça m'énerve), sonst me.",
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "das tut mir gut",
+     "deAfter": true
     },
     {
      "id": "me-3",
@@ -8534,7 +8772,9 @@
      "why": "m'est NUR bei ça m'est égal. m' vor Vokal (ça m'énerve), sonst me.",
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "das macht mich glücklich",
+     "deAfter": true
     },
     {
      "id": "me-4",
@@ -8550,7 +8790,9 @@
      "why": "m'est NUR bei ça m'est égal. m' vor Vokal (ça m'énerve), sonst me.",
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "das macht mich stolz",
+     "deAfter": true
     },
     {
      "id": "me-5",
@@ -8566,7 +8808,9 @@
      "why": "m'est NUR bei ça m'est égal. m' vor Vokal (ça m'énerve), sonst me.",
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "das macht mir gute Laune",
+     "deAfter": true
     },
     {
      "id": "me-6",
@@ -8582,7 +8826,9 @@
      "why": "m'est NUR bei ça m'est égal. m' vor Vokal (ça m'énerve), sonst me.",
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "da möchte ich lachen",
+     "deAfter": true
     },
     {
      "id": "me-7",
@@ -8598,7 +8844,9 @@
      "why": "m'est NUR bei ça m'est égal. m' vor Vokal (ça m'énerve), sonst me.",
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "das ist mir egal",
+     "deAfter": true
     },
     {
      "id": "me-9",
@@ -8614,7 +8862,9 @@
      "why": "m'est NUR bei ça m'est égal. m' vor Vokal (ça m'énerve), sonst me.",
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "das bringt mich zum Nachdenken",
+     "deAfter": true
     },
     {
      "id": "me-10",
@@ -8630,7 +8880,9 @@
      "why": "m'est NUR bei ça m'est égal. m' vor Vokal (ça m'énerve), sonst me.",
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "das überrascht mich",
+     "deAfter": true
     },
     {
      "id": "me-11",
@@ -8646,7 +8898,9 @@
      "why": "m'est NUR bei ça m'est égal. m' vor Vokal (ça m'énerve), sonst me.",
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "das macht mich traurig",
+     "deAfter": true
     },
     {
      "id": "me-12",
@@ -8662,7 +8916,9 @@
      "why": "m'est NUR bei ça m'est égal. m' vor Vokal (ça m'énerve), sonst me.",
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "das macht mich krank",
+     "deAfter": true
     },
     {
      "id": "me-13",
@@ -8678,7 +8934,9 @@
      "why": "m'est NUR bei ça m'est égal. m' vor Vokal (ça m'énerve), sonst me.",
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "da möchte ich weinen",
+     "deAfter": true
     },
     {
      "id": "me-14",
@@ -8694,7 +8952,9 @@
      "why": "m'est NUR bei ça m'est égal. m' vor Vokal (ça m'énerve), sonst me.",
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "das nervt mich",
+     "deAfter": true
     },
     {
      "id": "me-15",
@@ -8710,7 +8970,9 @@
      "why": "m'est NUR bei ça m'est égal. m' vor Vokal (ça m'énerve), sonst me.",
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "das stört mich",
+     "deAfter": true
     },
     {
      "id": "me-16",
@@ -8726,7 +8988,9 @@
      "why": "m'est NUR bei ça m'est égal. m' vor Vokal (ça m'énerve), sonst me.",
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "das stresst mich",
+     "deAfter": true
     },
     {
      "id": "me-17",
@@ -8742,7 +9006,9 @@
      "why": "m'est NUR bei ça m'est égal. m' vor Vokal (ça m'énerve), sonst me.",
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "das macht mich wütend",
+     "deAfter": true
     },
     {
      "id": "me-18",
@@ -8758,7 +9024,9 @@
      "why": "m'est NUR bei ça m'est égal. m' vor Vokal (ça m'énerve), sonst me.",
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "das macht mir schlechte Laune",
+     "deAfter": true
     },
     {
      "id": "me-19",
@@ -8774,7 +9042,9 @@
      "why": "m'est NUR bei ça m'est égal. m' vor Vokal (ça m'énerve), sonst me.",
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "das macht mich verrückt",
+     "deAfter": true
     },
     {
      "id": "me-20",
@@ -8790,7 +9060,9 @@
      "why": "m'est NUR bei ça m'est égal. m' vor Vokal (ça m'énerve), sonst me.",
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "das macht mich aggressiv",
+     "deAfter": true
     },
     {
      "id": "me-21",
@@ -8806,7 +9078,9 @@
      "why": "m'est NUR bei ça m'est égal. m' vor Vokal (ça m'énerve), sonst me.",
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "da möchte ich schreien / meckern",
+     "deAfter": true
     },
     {
      "id": "me-22",
@@ -8822,7 +9096,9 @@
      "why": "m'est NUR bei ça m'est égal. m' vor Vokal (ça m'énerve), sonst me.",
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "das hält mich vom Schlafen / Arbeiten ab",
+     "deAfter": true
     },
     {
      "id": "me-23",
@@ -8838,7 +9114,9 @@
      "why": "m'est NUR bei ça m'est égal. m' vor Vokal (ça m'énerve), sonst me.",
      "tags": [
       "me-mest"
-     ]
+     ],
+     "de": "das macht mir Angst",
+     "deAfter": true
     }
    ],
    "pool": true,
@@ -8859,7 +9137,9 @@
       ],
       "ans": "qui"
      },
-     "why": "qui + Verb"
+     "why": "qui + Verb",
+     "de": "in einem Dorf wohnen, das 1000 Einwohner hat",
+     "deAfter": true
     },
     {
      "id": "mv-1",
@@ -8872,7 +9152,9 @@
       ],
       "ans": "où"
      },
-     "why": "où + Ort"
+     "why": "où + Ort",
+     "de": "in einem Dorf wohnen, wo ich alle kenne",
+     "deAfter": true
     },
     {
      "id": "mv-2",
@@ -8885,7 +9167,9 @@
       ],
       "ans": "où"
      },
-     "why": "où + Ort"
+     "why": "où + Ort",
+     "de": "in einem Dorf wohnen, wo es nichts gibt",
+     "deAfter": true
     },
     {
      "id": "mv-3",
@@ -8898,7 +9182,9 @@
       ],
       "ans": "où"
      },
-     "why": "où + Ort"
+     "why": "où + Ort",
+     "de": "in einem Dorf wohnen, wo es keinen Lärm gibt",
+     "deAfter": true
     },
     {
      "id": "mv-4",
@@ -8911,7 +9197,9 @@
       ],
       "ans": "qui"
      },
-     "why": "qui + Verb"
+     "why": "qui + Verb",
+     "de": "in der Innenstadt wohnen, die 500 000 Einwohner hat",
+     "deAfter": true
     },
     {
      "id": "mv-5",
@@ -8924,7 +9212,9 @@
       ],
       "ans": "qui"
      },
-     "why": "qui + Verb"
+     "why": "qui + Verb",
+     "de": "in der Innenstadt wohnen, von der man träumt",
+     "deAfter": true
     },
     {
      "id": "mv-6",
@@ -8937,7 +9227,9 @@
       ],
       "ans": "où"
      },
-     "why": "où + Ort"
+     "why": "où + Ort",
+     "de": "in der Innenstadt wohnen, wo die Leute gestresst sind",
+     "deAfter": true
     },
     {
      "id": "mv-7",
@@ -8950,7 +9242,9 @@
       ],
       "ans": "où"
      },
-     "why": "où + Ort"
+     "why": "où + Ort",
+     "de": "in der Innenstadt wohnen, wo das Leben teuer ist",
+     "deAfter": true
     },
     {
      "id": "mv-8",
@@ -8963,7 +9257,9 @@
       ],
       "ans": "où"
      },
-     "why": "où + Ort"
+     "why": "où + Ort",
+     "de": "in der Vorstadt wohnen, wo viele Leute keine Arbeit haben",
+     "deAfter": true
     },
     {
      "id": "mv-9",
@@ -8976,7 +9272,9 @@
       ],
       "ans": "où"
      },
-     "why": "où + Ort"
+     "why": "où + Ort",
+     "de": "in der Vorstadt wohnen, wo sich die Bewohner gut verstehen",
+     "deAfter": true
     },
     {
      "id": "mv-10",
@@ -8989,7 +9287,9 @@
       ],
       "ans": "où"
      },
-     "why": "où + Ort"
+     "why": "où + Ort",
+     "de": "in einem Viertel, wo es Cafés und Geschäfte gibt",
+     "deAfter": true
     },
     {
      "id": "mv-11",
@@ -9002,7 +9302,9 @@
       ],
       "ans": "où"
      },
-     "why": "où + Ort"
+     "why": "où + Ort",
+     "de": "in einem Viertel, wo man abends ausgehen kann",
+     "deAfter": true
     },
     {
      "id": "mv-12",
@@ -9015,7 +9317,9 @@
       ],
       "ans": "qui"
      },
-     "why": "qui + Verb"
+     "why": "qui + Verb",
+     "de": "in einem Viertel, das einen guten Ruf hat",
+     "deAfter": true
     },
     {
      "id": "mv-13",
@@ -9028,7 +9332,9 @@
       ],
       "ans": "qui"
      },
-     "why": "qui + Verb"
+     "why": "qui + Verb",
+     "de": "in einem Viertel, das mir sehr gefällt",
+     "deAfter": true
     },
     {
      "id": "mv-14",
@@ -9041,7 +9347,9 @@
       ],
       "ans": "qui"
      },
-     "why": "qui + Verb"
+     "why": "qui + Verb",
+     "de": "in einem Wohnhaus, das modern ist",
+     "deAfter": true
     },
     {
      "id": "mv-15",
@@ -9054,7 +9362,9 @@
       ],
       "ans": "qui"
      },
-     "why": "qui + Verb"
+     "why": "qui + Verb",
+     "de": "in einer Wohnung, die groß ist",
+     "deAfter": true
     },
     {
      "id": "mv-16",
@@ -9067,7 +9377,9 @@
       ],
       "ans": "où"
      },
-     "why": "où + Ort"
+     "why": "où + Ort",
+     "de": "in einer Wohnung, von der aus man eine schöne Aussicht hat",
+     "deAfter": true
     },
     {
      "id": "mv-17",
@@ -9080,7 +9392,9 @@
       ],
       "ans": "où"
      },
-     "why": "où + Ort"
+     "why": "où + Ort",
+     "de": "in einer Gegend leben, wo es im Winter kalt ist",
+     "deAfter": true
     },
     {
      "id": "mv-18",
@@ -9093,7 +9407,9 @@
       ],
       "ans": "qui"
      },
-     "why": "qui + Verb"
+     "why": "qui + Verb",
+     "de": "auf einer Insel leben, die am Meer liegt",
+     "deAfter": true
     },
     {
      "id": "mv-19",
@@ -9106,7 +9422,9 @@
       ],
       "ans": "qui"
      },
-     "why": "qui + Verb"
+     "why": "qui + Verb",
+     "de": "auf einer Insel leben, die weit weg von allem ist",
+     "deAfter": true
     },
     {
      "id": "mv-20",
@@ -9119,7 +9437,9 @@
       ],
       "ans": "où"
      },
-     "why": "où + Ort"
+     "why": "où + Ort",
+     "de": "auf einer Insel leben, wo alles vom Wetter abhängt",
+     "deAfter": true
     },
     {
      "id": "mv-21",
@@ -9132,7 +9452,9 @@
       ],
       "ans": "que"
      },
-     "why": "que + Subjekt"
+     "why": "que + Subjekt",
+     "de": "Das ist eine Stadt, die ich sehr mag.",
+     "deAfter": true
     },
     {
      "id": "mv-22",
@@ -9145,7 +9467,9 @@
       ],
       "ans": "que"
      },
-     "why": "que + Subjekt"
+     "why": "que + Subjekt",
+     "de": "Das ist ein Viertel, das meine Freunde gut kennen.",
+     "deAfter": true
     },
     {
      "id": "mv-23",
@@ -9158,7 +9482,9 @@
       ],
       "ans": "que"
      },
-     "why": "que + Subjekt"
+     "why": "que + Subjekt",
+     "de": "Das ist das Haus, das meine Eltern gekauft haben.",
+     "deAfter": true
     }
    ],
    "pass": 0.8
@@ -9627,7 +9953,9 @@
        "ans": "Je veux que tu viennes."
       }
      ],
-     "dict": true
+     "dict": true,
+     "de": "Ich will, dass du kommst.",
+     "deAfter": true
     },
     {
      "id": "di-1",
@@ -9638,7 +9966,9 @@
        "ans": "Il faut que je parte."
       }
      ],
-     "dict": true
+     "dict": true,
+     "de": "Ich muss gehen.",
+     "deAfter": true
     },
     {
      "id": "di-2",
@@ -9649,7 +9979,9 @@
        "ans": "J'ai peur qu'il soit malade."
       }
      ],
-     "dict": true
+     "dict": true,
+     "de": "Ich habe Angst, dass er krank ist.",
+     "deAfter": true
     },
     {
      "id": "di-3",
@@ -9660,7 +9992,9 @@
        "ans": "Si j'avais le temps, je viendrais à ta fête."
       }
      ],
-     "dict": true
+     "dict": true,
+     "de": "Wenn ich Zeit hätte, würde ich zu deiner Party kommen.",
+     "deAfter": true
     },
     {
      "id": "di-4",
@@ -9674,7 +10008,9 @@
      "dict": true,
      "tags": [
       "spell"
-     ]
+     ],
+     "de": "Wenn jemand zu spät ist, nervt mich das.",
+     "deAfter": true
     },
     {
      "id": "di-5",
@@ -9685,7 +10021,9 @@
        "ans": "Qu'est-ce qui te plaît dans ce métier ?"
       }
      ],
-     "dict": true
+     "dict": true,
+     "de": "Was gefällt dir an diesem Beruf?",
+     "deAfter": true
     },
     {
      "id": "di-6",
@@ -9696,7 +10034,9 @@
        "ans": "Est-ce que tu as déjà fait un stage ?"
       }
      ],
-     "dict": true
+     "dict": true,
+     "de": "Hast du schon mal ein Praktikum gemacht?",
+     "deAfter": true
     },
     {
      "id": "di-7",
@@ -9707,7 +10047,9 @@
        "ans": "Je suis content que mes parents me fassent confiance."
       }
      ],
-     "dict": true
+     "dict": true,
+     "de": "Ich bin froh, dass meine Eltern mir vertrauen.",
+     "deAfter": true
     },
     {
      "id": "di-8",
@@ -9718,7 +10060,9 @@
        "ans": "J'espère que je trouverai un stage."
       }
      ],
-     "dict": true
+     "dict": true,
+     "de": "Ich hoffe, dass ich ein Praktikum finde.",
+     "deAfter": true
     },
     {
      "id": "di-9",
@@ -9729,7 +10073,9 @@
        "ans": "Quand je travaille en équipe, ça me rend heureux."
       }
      ],
-     "dict": true
+     "dict": true,
+     "de": "Wenn ich im Team arbeite, macht mich das glücklich.",
+     "deAfter": true
     },
     {
      "id": "di-10",
@@ -9740,7 +10086,9 @@
        "ans": "Je voudrais que mon travail soit intéressant."
       }
      ],
-     "dict": true
+     "dict": true,
+     "de": "Ich möchte, dass meine Arbeit interessant ist.",
+     "deAfter": true
     },
     {
      "id": "di-11",
@@ -9751,7 +10099,9 @@
        "ans": "Je pars avant qu'il vienne."
       }
      ],
-     "dict": true
+     "dict": true,
+     "de": "Ich gehe, bevor er kommt.",
+     "deAfter": true
     },
     {
      "id": "lq-0",
@@ -9766,7 +10116,9 @@
       ],
       "ans": "Allein, weit weg von der Stadt leben"
      },
-     "why": "Si Gina avait déjà 18 ans, elle irait vivre seule loin de la ville."
+     "why": "Si Gina avait déjà 18 ans, elle irait vivre seule loin de la ville.",
+     "de": "Wenn Gina schon 18 wäre, würde sie allein weit weg von der Stadt leben.",
+     "deAfter": true
     },
     {
      "id": "lq-1",
@@ -9781,7 +10133,9 @@
       ],
       "ans": "Beim Fernsehen"
      },
-     "why": "Si Mehdi réussissait à faire un stage à la télé, ses parents seraient très fiers de lui."
+     "why": "Si Mehdi réussissait à faire un stage à la télé, ses parents seraient très fiers de lui.",
+     "de": "Wenn Mehdi ein Praktikum beim Fernsehen schaffen würde, wären seine Eltern sehr stolz auf ihn.",
+     "deAfter": true
     },
     {
      "id": "lq-2",
@@ -9796,7 +10150,9 @@
       ],
       "ans": "Filmmusik komponieren"
      },
-     "why": "Si Adrian était plus doué pour la musique, il composerait des musiques de film."
+     "why": "Si Adrian était plus doué pour la musique, il composerait des musiques de film.",
+     "de": "Wenn Adrian musikalischer wäre, würde er Filmmusik komponieren.",
+     "deAfter": true
     },
     {
      "id": "lq-3",
@@ -9811,7 +10167,9 @@
       ],
       "ans": "Mathe"
      },
-     "why": "Si Sophie faisait plus souvent ses devoirs de maths, elle aurait des meilleures notes dans cette matière."
+     "why": "Si Sophie faisait plus souvent ses devoirs de maths, elle aurait des meilleures notes dans cette matière.",
+     "de": "Wenn Sophie öfter ihre Mathe-Hausaufgaben machen würde, hätte sie bessere Noten in diesem Fach.",
+     "deAfter": true
     },
     {
      "id": "lq-4",
@@ -9826,7 +10184,9 @@
       ],
       "ans": "Französisch lernen"
      },
-     "why": "Si nous pouvions rester plus longtemps en France, nous apprendrions le français plus vite."
+     "why": "Si nous pouvions rester plus longtemps en France, nous apprendrions le français plus vite.",
+     "de": "Wenn wir länger in Frankreich bleiben könnten, würden wir schneller Französisch lernen.",
+     "deAfter": true
     },
     {
      "id": "lq-5",
@@ -9841,7 +10201,9 @@
       ],
       "ans": "Mit der besten Freundin"
      },
-     "why": "Si mes parents étaient d'accord, je partirais en vacances avec ma meilleure amie."
+     "why": "Si mes parents étaient d'accord, je partirais en vacances avec ma meilleure amie.",
+     "de": "Wenn meine Eltern einverstanden wären, würde ich mit meiner besten Freundin in den Urlaub fahren.",
+     "deAfter": true
     },
     {
      "id": "lq-6",
@@ -9856,7 +10218,9 @@
       ],
       "ans": "Wenn jemand zu spät kommt"
      },
-     "why": "Quand quelqu'un est en retard, ça m'énerve."
+     "why": "Quand quelqu'un est en retard, ça m'énerve.",
+     "de": "Wenn jemand zu spät ist, nervt mich das.",
+     "deAfter": true
     },
     {
      "id": "lq-7",
@@ -9871,7 +10235,9 @@
       ],
       "ans": "Ihre Eltern vertrauen ihr"
      },
-     "why": "Je suis content que mes parents me fassent confiance."
+     "why": "Je suis content que mes parents me fassent confiance.",
+     "de": "Ich bin froh, dass meine Eltern mir vertrauen.",
+     "deAfter": true
     }
    ],
    "listen": true,
@@ -10278,11 +10644,94 @@
   },
   "modelTitle": "Musterlösung: Bausteine aus dem Material",
   "model": [
-   "**Start:** Bonjour, merci d'être là !",
-   "**Fragen:** Qu'est-ce que tu aimerais faire plus tard ? · Qu'est-ce qui te plaît dans ce métier ? · Qui est-ce qui t'a aidé ? · Est-ce que tu as déjà fait un stage ? · Qu'est-ce que tu ferais si tu gagnais beaucoup d'argent ?",
-   "**Antworten:** Je voudrais que mon travail soit intéressant. · Quand je travaille en équipe, ça me rend heureux. · Je suis content que mes parents me fassent confiance. · J'ai peur de rater mon examen. · Si j'avais beaucoup d'argent, je voyagerais. · J'espère que je trouverai un stage.",
-   "**Ende:** Merci pour l'interview, bonne chance !"
+   "**Start:** Bonjour, merci d'être là ! || Hallo, danke, dass du da bist!",
+   "**Fragen:** Qu'est-ce que tu aimerais faire plus tard ? || Was würdest du später gern machen? ¦ Qu'est-ce qui te plaît dans ce métier ? || Was gefällt dir an diesem Beruf? ¦ Qui est-ce qui t'a aidé ? || Wer hat dir geholfen? ¦ Est-ce que tu as déjà fait un stage ? || Hast du schon mal ein Praktikum gemacht? ¦ Qu'est-ce que tu ferais si tu gagnais beaucoup d'argent ? || Was würdest du machen, wenn du viel Geld verdienen würdest?",
+   "**Antworten:** Je voudrais que mon travail soit intéressant. || Ich möchte, dass meine Arbeit interessant ist. ¦ Quand je travaille en équipe, ça me rend heureux. || Wenn ich im Team arbeite, macht mich das glücklich. ¦ Je suis content que mes parents me fassent confiance. || Ich bin froh, dass meine Eltern mir vertrauen. ¦ J'ai peur de rater mon examen. || Ich habe Angst, durch meine Prüfung zu fallen. ¦ Si j'avais beaucoup d'argent, je voyagerais. || Wenn ich viel Geld hätte, würde ich reisen. ¦ J'espère que je trouverai un stage. || Ich hoffe, dass ich ein Praktikum finde.",
+   "**Ende:** Merci pour l'interview, bonne chance ! || Danke für das Interview, viel Glück!"
   ],
   "lang": "fr"
+ },
+ "gloss": {
+  "je veux que": "ich will, dass",
+  "je voudrais que": "ich möchte, dass",
+  "je préfère que": "mir ist lieber, dass",
+  "j'aimerais que": "ich hätte gern, dass",
+  "désirer que": "wünschen, dass",
+  "souhaiter que": "wünschen, dass",
+  "avoir envie que": "wollen, dass",
+  "accepter que": "akzeptieren, dass",
+  "refuser que": "ablehnen, dass",
+  "permettre que": "erlauben, dass",
+  "interdire que": "verbieten, dass",
+  "demander que": "verlangen, dass",
+  "proposer que": "vorschlagen, dass",
+  "il faut que": "es ist nötig, dass (man muss)",
+  "il est nécessaire que": "es ist notwendig, dass",
+  "il est temps que": "es ist Zeit, dass",
+  "je suis content(e) que": "ich bin froh, dass",
+  "je suis heureux(-se) que": "ich bin glücklich, dass",
+  "je suis triste que": "ich bin traurig, dass",
+  "je suis déçu(e) que": "ich bin enttäuscht, dass",
+  "je suis surpris(e) que": "ich bin überrascht, dass",
+  "je suis inquiet(-iète) que": "ich mache mir Sorgen, dass",
+  "j'ai peur que": "ich habe Angst, dass",
+  "ça m'énerve que": "es nervt mich, dass",
+  "c'est bien que": "es ist gut, dass",
+  "c'est normal que": "es ist normal, dass",
+  "c'est important que": "es ist wichtig, dass",
+  "c'est possible que": "es ist möglich, dass",
+  "c'est bête que": "es ist blöd, dass",
+  "c'est dommage que": "es ist schade, dass",
+  "c'est génial que": "es ist super, dass",
+  "je trouve bien que": "ich finde es gut, dass",
+  "ça me plaît que": "es gefällt mir, dass",
+  "c'est une chance que": "es ist ein Glück, dass",
+  "pour que": "damit",
+  "bien que": "obwohl",
+  "sans que": "ohne dass",
+  "avant que": "bevor",
+  "jusqu'à ce que": "bis",
+  "je pense que": "ich denke, dass",
+  "je crois que": "ich glaube, dass",
+  "je suis sûr(e) que": "ich bin sicher, dass",
+  "je suis convaincu(e) que": "ich bin überzeugt, dass",
+  "je trouve que (ohne Adjektiv)": "ich finde, dass",
+  "j'espère que": "ich hoffe, dass",
+  "parce que": "weil",
+  "il faut savoir que": "man muss wissen, dass",
+  "Qu'est-ce qui": "was (+ Verb)",
+  "Qu'est-ce que": "was (+ Subjekt)",
+  "Qui est-ce qui": "wer (+ Verb)",
+  "Qui est-ce que": "wen (+ Subjekt)",
+  "volonté": "Wille",
+  "vœu": "Wunsch",
+  "nécessité": "Notwendigkeit",
+  "qui": "der/die/das (+ Verb)",
+  "que": "den/die/das (+ Subjekt)",
+  "où": "wo",
+  "ça me fait rire / rigoler / m'amuser": "das bringt mich zum Lachen",
+  "ça me fait rêver": "das bringt mich zum Träumen",
+  "ça me fait du bien": "das tut mir gut",
+  "ça me rend heureux/heureuse": "das macht mich glücklich",
+  "ça me rend fier/fière": "das macht mich stolz",
+  "ça me met de bonne humeur": "das macht mir gute Laune",
+  "ça me donne envie de rire": "da möchte ich lachen",
+  "ça m'est égal": "das ist mir egal",
+  "ça ne m'intéresse pas": "das interessiert mich nicht",
+  "ça me fait réfléchir": "das bringt mich zum Nachdenken",
+  "ça me surprend": "das überrascht mich",
+  "ça me rend triste": "das macht mich traurig",
+  "ça me rend malade": "das macht mich krank",
+  "ça me donne envie de pleurer": "da möchte ich weinen",
+  "ça m'énerve": "das nervt mich",
+  "ça me dérange": "das stört mich",
+  "ça me stresse": "das stresst mich",
+  "ça me met en colère": "das macht mich wütend",
+  "ça me met de mauvaise humeur": "das macht mir schlechte Laune",
+  "ça me rend fou/folle": "das macht mich verrückt",
+  "ça me rend agressif/agressive": "das macht mich aggressiv",
+  "ça me donne envie de crier / râler": "da möchte ich schreien / meckern",
+  "ça m'empêche de dormir / travailler": "das hält mich vom Schlafen / Arbeiten ab",
+  "ça me fait peur": "das macht mir Angst"
  }
 }

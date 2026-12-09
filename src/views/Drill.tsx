@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Card, DrillDef } from "../exams/types";
-import { sk } from "../exams";
+import { curExam, sk } from "../exams";
 import { lev, nb, norm, shuf, useStored } from "../lib/util";
 import { Glass } from "../components/Glass";
 import { Seg } from "../components/Seg";
@@ -151,6 +151,7 @@ export function Drill({
   onOpts: (o: { rev?: boolean; typing?: boolean }) => void;
   step: StepCtx;
 }) {
+  const G = curExam().gloss || {};
   const isVocab = !!def.vocab;
   const all = useMemo(() => (isVocab ? vocabCards(def, rev) : def.cards || []), [def, rev, isVocab]);
   // Auswahl-Antworten aller Karten als Ablenker
@@ -520,6 +521,7 @@ export function Drill({
               {nb(cur.q)}
             </p>
           )}
+          {cur.de && (!cur.deAfter || (done && !exam)) && <p className="dde">{cur.de}</p>}
         </div>
 
         {chooseVisible && (
@@ -545,7 +547,10 @@ export function Drill({
                       }
                     }}
                   >
-                    <span>{o}</span>
+                    <span>
+                      {o}
+                      {reveal && G[o] && <small className="de">{G[o]}</small>}
+                    </span>
                     {cls === "ok" ? <Check size={18} /> : cls === "no" ? <Cross size={18} /> : <kbd>{i + 1}</kbd>}
                   </button>
                 );
