@@ -1,3 +1,4 @@
+import { sk } from "../exams";
 import { useState } from "react";
 import type { KTable } from "../data";
 import { lev, norm, useStored } from "../lib/util";
@@ -44,8 +45,8 @@ export function KandWrite({
   const want = (r: number, c: number) => (c === 0 ? code(r) : cap(r));
   const check = (v: string, r: number, c: number) => (c === 0 ? judge(v, code(r), [], false) : judge(v, cap(r), kt.alt[cap(r)]));
 
-  const [a, setA] = useStored<Record<string, string>>("eu-kwrite-a", {});
-  const [b, setB] = useStored<string[][]>("eu-kwrite-b", emptyB());
+  const [a, setA] = useStored<Record<string, string>>(sk("kwrite-a"), {});
+  const [b, setB] = useStored<string[][]>(sk("kwrite-b"), emptyB());
   const [graded, setGraded] = useState(false);
   const [undo, setUndo] = useState<{ a: Record<string, string>; b: string[][] } | null>(null);
 

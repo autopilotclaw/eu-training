@@ -1,6 +1,14 @@
 // Gesichter-Upload + Auswahl "Meine Fehler"
 import { webkit, chromium } from "playwright";
-const URL = process.env.URL || "http://localhost:5173/";
+const URL = process.env.URL || "http://localhost:5173/#/eu";
+// Neue Navigation: Prüfung → Tab "Üben" → Modus aus der Liste
+const openPractice = async (page, label) => {
+  if (await page.locator(".mback .link").isVisible()) await page.locator(".mback .link").click();
+  else if (await page.locator(".stepbar").isVisible()) { await page.locator(".stepbar .link").first().click(); }
+  await page.getByRole("radio", { name: "Üben", exact: true }).click();
+  await page.locator(".pmenu .srow", { has: page.locator(".st", { hasText: new RegExp("^" + label) }) }).first().click();
+};
+
 const errors = [];
 for (const bt of [webkit, chromium]) {
   const b = await bt.launch();
@@ -13,8 +21,7 @@ for (const bt of [webkit, chromium]) {
   // Testbild erzeugen (Canvas im Browser, nichts aus dem Netz)
   const png = await page.evaluate(() => { const c = document.createElement("canvas"); c.width = 1200; c.height = 900; const g = c.getContext("2d"); g.fillStyle = "#4a7"; g.fillRect(0, 0, 1200, 900); return c.toDataURL("image/png").split(",")[1]; });
   const buf = Buffer.from(png, "base64");
-  await page.getByRole("radio", { name: "EU-Organe" }).click();
-  await page.getByRole("radio", { name: "Gesichter" }).click();
+  await openPractice(page, "Gesichter");
   const inputs = page.locator('.frow input[type=file]');
   await inputs.nth(0).setInputFiles({ name: "a.png", mimeType: "image/png", buffer: buf });
   await page.waitForFunction(() => document.querySelectorAll(".frow img").length === 1);
@@ -29,8 +36,7 @@ for (const bt of [webkit, chromium]) {
   await page.locator(".opt").first().click();
   await page.waitForSelector(".fb b");
   // Meine Fehler
-  await page.getByRole("radio", { name: "Länder" }).click();
-  await page.getByRole("radio", { name: "Kand.-Städte" }).click();
+  await openPractice(page, "Kandidaten-Städte");
   await page.waitForSelector(".quiz");
   const q = await page.locator(".q").textContent();
   const ans = await page.evaluate((q) => window.__EU.KAND.find((x) => x.a === q).b, q);

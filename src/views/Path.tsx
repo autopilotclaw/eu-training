@@ -1,44 +1,57 @@
-import { PATH, STEPS, type FlatStep } from "../data";
+import { flatSteps, type FlatStep } from "../data";
+import type { Exam } from "../exams/types";
+import { daysTo, fmtDate } from "../exams";
+import { nb } from "../lib/util";
 import { Glass } from "../components/Glass";
 import { Check, ChevronRight, External } from "../components/Icons";
 import type { Score } from "../App";
 
-// Prüfung am Dienstag, 08.12.2026
-const EXAM = new Date(2026, 11, 8);
-function examTitle() {
-  const t = new Date();
-  const today = new Date(t.getFullYear(), t.getMonth(), t.getDate());
-  const d = Math.round((EXAM.getTime() - today.getTime()) / 864e5);
+function examTitle(date: string) {
+  const d = daysTo(date);
+  if (d < 0) return "Prüfung vorbei";
   if (d === 0) return "Prüfung heute";
   if (d === 1) return "Prüfung morgen";
-  if (d > 1 && d < 7) return `Prüfung in ${d} Tagen`;
-  return "Prüfung am Dienstag";
+  if (d < 7) return `Prüfung in ${d} Tagen`;
+  return "Prüfung am " + fmtDate(date);
 }
 
 export function Path({
+  exam,
   done,
   scores,
   onRun,
   onLink,
 }: {
+  exam: Exam;
   done: Record<string, 1>;
   scores: Record<string, Score>;
   onRun: (s: FlatStep) => void;
   onLink: (id: string) => void;
 }) {
+  const PATH = exam.path;
+  const STEPS = flatSteps(PATH);
   const total = STEPS.length;
+  // Tagesplan: was fehlt, verteilt auf die Tage bis zur Prüfung (Prüfungstag selbst zählt nicht)
+  const left = daysTo(exam.date);
+  const plan = left >= 1 ? Math.ceil(STEPS.filter((s) => !done[s.id]).length / left) : 0;
   const dn = STEPS.filter((x) => done[x.id]).length;
   const nx = STEPS.find((x) => !done[x.id]);
 
   return (
     <div className="path">
       <div className="ptop">
-        <h2 className="h2">{examTitle()}</h2>
+        <h2 className="h2">{examTitle(exam.date)}</h2>
         <p className="muted">
           <span className="num">
             {dn} von {total}
           </span>{" "}
-          Schritten geschafft. Arbeite jedes Blatt von oben nach unten durch. Die komplette Aufgabe am Ende ist wie im Test.
+          Schritten geschafft.{" "}
+          {plan > 0 && (
+            <>
+              Heute: <b className="num">etwa {plan} Schritte</b>.{" "}
+            </>
+          )}
+          Die komplette Aufgabe am Ende jedes Blocks ist wie im Test.
         </p>
         <div className="track big" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={dn} aria-label="Lernfortschritt">
           <i style={{ transform: `scaleX(${dn / total})` }} />
@@ -56,6 +69,21 @@ export function Path({
           </p>
         )}
       </div>
+
+      {exam.weak && (
+        <Glass className="weakbox" as="section">
+          <details>
+            <summary>
+              Deine {exam.weak.length} Schwächen <span className="mini">kommen in allen Übungen öfter dran</span>
+            </summary>
+            <ul>
+              {exam.weak.map((w) => (
+                <li key={w}>{nb(w)}</li>
+              ))}
+            </ul>
+          </details>
+        </Glass>
+      )}
 
       {PATH.map((b) => {
         const c = b.steps.filter((x) => done[x.id]).length;

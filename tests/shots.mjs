@@ -1,7 +1,15 @@
 // Screenshots aller Ansichten: WebKit (Safari) + Chromium, 390/1280/320, Light + Dark
 import { chromium, webkit } from "playwright";
 import { mkdirSync } from "node:fs";
-const URL = process.env.URL || "http://localhost:5173/";
+const URL = process.env.URL || "http://localhost:5173/#/eu";
+// Neue Navigation: Prüfung → Tab "Üben" → Modus aus der Liste
+const openPractice = async (page, label) => {
+  if (await page.locator(".mback .link").isVisible()) await page.locator(".mback .link").click();
+  else if (await page.locator(".stepbar").isVisible()) { await page.locator(".stepbar .link").first().click(); }
+  await page.getByRole("radio", { name: "Üben", exact: true }).click();
+  await page.locator(".pmenu .srow", { has: page.locator(".st", { hasText: new RegExp("^" + label) }) }).first().click();
+};
+
 const OUT = process.env.OUT || "shots";
 mkdirSync(OUT, { recursive: true });
 const only = process.argv[2];
@@ -26,18 +34,18 @@ for (const [bn, w, scheme] of combos) {
   };
   const nav = (n) => page.getByRole("radio", { name: n, exact: true }).first().click();
   await snap("01-path", false);
-  await nav("Länder"); await snap("02-hs");
+  await openPractice(page, "EU-Städte"); await snap("02-hs");
   await page.locator(".opt").first().click(); await snap("03-hs-answered", false);
   await nav("Schreiben"); await snap("04-hs-type", false);
-  await nav("Kand.-Städte"); await page.getByRole("button", { name: /Auswahl/ }).click(); await snap("05-select");
-  await nav("EU-Organe"); await snap("06-pe", false);
-  await nav("Tabellen"); await snap("07-table-learn");
+  await openPractice(page, "Kandidaten-Städte"); await page.getByRole("button", { name: /Auswahl/ }).click(); await snap("05-select");
+  await openPractice(page, "Personen"); await snap("06-pe", false);
+  await openPractice(page, "Tabellen"); await snap("07-table-learn");
   await nav("II. Institutionen"); await snap("08-table2-learn");
   await nav("Ansehen"); await snap("09-table2-look");
   await nav("Schreiben"); await snap("10-table2-write");
   await nav("Prüfung"); await snap("11-table2-exam");
-  await nav("Gesichter"); await snap("12-faces");
-  await nav("Lernpfad"); await page.getByRole("button", { name: /Komplette Aufgabe/ }).nth(2).click(); await snap("13-write");
+  await openPractice(page, "Gesichter"); await snap("12-faces");
+  await page.locator(".mback .link").click(); await nav("Lernpfad"); await page.getByRole("button", { name: /Komplette Aufgabe/ }).nth(2).click(); await snap("13-write");
   await page.getByRole("button", { name: /Lernpfad/ }).click();
   await page.getByRole("button", { name: /Lernliste ansehen/ }).click(); await snap("14-list");
   await page.getByRole("button", { name: /Lernpfad/ }).click();

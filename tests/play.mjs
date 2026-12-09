@@ -1,7 +1,15 @@
 // Spielt den kompletten Lernpfad (alle 24 Schritte, alle Modi) einmal durch.
 import { chromium, webkit } from "playwright";
 import { solveTable } from "./solve.mjs";
-const URL = process.env.URL || "http://localhost:5173/";
+const URL = process.env.URL || "http://localhost:5173/#/eu";
+// Neue Navigation: Prüfung → Tab "Üben" → Modus aus der Liste
+const openPractice = async (page, label) => {
+  if (await page.locator(".mback .link").isVisible()) await page.locator(".mback .link").click();
+  else if (await page.locator(".stepbar").isVisible()) { await page.locator(".stepbar .link").first().click(); }
+  await page.getByRole("radio", { name: "Üben", exact: true }).click();
+  await page.locator(".pmenu .srow", { has: page.locator(".st", { hasText: new RegExp("^" + label) }) }).first().click();
+};
+
 const [bn = "webkit", w = "390", scheme = "light"] = process.argv.slice(2);
 const browser = await (bn === "webkit" ? webkit : chromium).launch();
 const ctx = await browser.newContext({ viewport: { width: +w, height: +w < 500 ? 844 : 900 }, colorScheme: scheme, hasTouch: +w < 500 });
@@ -112,6 +120,7 @@ for (let n = 0; n < 40; n++) {
 }
 const done = await page.locator(".ptop .muted .num").textContent();
 log("Lernpfad:", done);
+log("offen:", await page.evaluate(() => { const d = JSON.parse(localStorage.getItem("eu-path") || "{}"); return window.__EU.STEPS.filter((x) => !d[x.id]).map((x) => x.id + " " + x.n).join(", "); }));
 await expect(Promise.resolve(done.startsWith("26 von 27")), "26 von 27 Schritten (Gesichter übersprungen)");
 const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
 await expect(Promise.resolve(over <= 0), "kein horizontaler Überlauf");

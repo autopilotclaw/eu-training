@@ -1,7 +1,15 @@
 // Kandidaten-Tabelle: alle 4 Modi, Meine Fehler, Schreiben mit Tippfehlern, Alternativen und Akzenten
 import { chromium, webkit } from "playwright";
 import { solveTable } from "./solve.mjs";
-const URL = process.env.URL || "http://localhost:5173/";
+const URL = process.env.URL || "http://localhost:5173/#/eu";
+// Neue Navigation: Prüfung → Tab "Üben" → Modus aus der Liste
+const openPractice = async (page, label) => {
+  if (await page.locator(".mback .link").isVisible()) await page.locator(".mback .link").click();
+  else if (await page.locator(".stepbar").isVisible()) { await page.locator(".stepbar .link").first().click(); }
+  await page.getByRole("radio", { name: "Üben", exact: true }).click();
+  await page.locator(".pmenu .srow", { has: page.locator(".st", { hasText: new RegExp("^" + label) }) }).first().click();
+};
+
 const [bn = "webkit", w = "390", scheme = "light"] = process.argv.slice(2);
 const browser = await (bn === "webkit" ? webkit : chromium).launch();
 const ctx = await browser.newContext({ viewport: { width: +w, height: +w < 500 ? 844 : 900 }, colorScheme: scheme, hasTouch: +w < 500 });
@@ -22,8 +30,7 @@ await page.evaluate(() => localStorage.clear());
 await page.reload();
 await page.waitForFunction(() => window.__EU);
 const tb = await page.evaluate(() => window.__EU.KTAB);
-await radio("Länder").click();
-await radio("Kand.-Tabelle").click();
+await openPractice(page, "Kandidaten-Tabelle");
 
 // 1. Ansehen
 await page.waitForSelector(".tables");
@@ -138,8 +145,7 @@ await expect(page.locator(".kbrow .kf.no").first().textContent().then((s) => s =
 
 // Fortschritt bleibt nach Neuladen
 await page.reload();
-await radio("Länder").click();
-await radio("Kand.-Tabelle").click();
+await openPractice(page, "Kandidaten-Tabelle");
 await radio("Schreiben").click();
 await expect(page.getByLabel("Zeile 1 · Land", { exact: true }).inputValue().then((v) => v === "Kosovo"), "Eingaben gespeichert");
 await expect(page.locator(".fpick").count().then((c) => c === 0), "Stufe b ohne Auswahl-Chips");

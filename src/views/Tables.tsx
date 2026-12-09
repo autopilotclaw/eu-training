@@ -1,3 +1,4 @@
+import { allTables, curExam, sk } from "../exams";
 import { useEffect, useRef, useState } from "react";
 import { KTAB, TABLES, type KTable, type Table, type TView } from "../data";
 import { hit, shuf, useStored } from "../lib/util";
@@ -16,7 +17,6 @@ const parseFocus = (f?: string): Focus => {
   return m ? { k: m[1] as "c" | "r" | "g", i: +m[2] } : { k: "all" };
 };
 const fKey = (f: Focus) => (f.k === "all" ? "" : f.k === "w" ? "w" : f.k + f.i);
-const ALLT: Table[] = [...TABLES, KTAB];
 const isK = (t: Table): t is KTable => t.id === KTAB.id;
 const fList = (tb: Table, k: "c" | "r" | "g") => (k === "c" ? tb.cols : k === "r" ? tb.rows : isK(tb) ? tb.groups.map((g) => g.label) : []);
 
@@ -40,14 +40,14 @@ export function Tables({
   onRoute: (tid: string, view: TView, focus?: string) => void;
   step: StepCtx;
 }) {
-  const tb = ALLT.find((t) => t.id === tid) || TABLES[0];
+  const tb = allTables().find((t) => t.id === tid) || allTables()[0];
   const kt = isK(tb) ? tb : null;
   // Kandidaten: Lösung einer Zelle und passende Merkhilfe (Eselsbrücke Westbalkan, Falle Türkei)
   const kAns = (r: number, c: number) => tb.items.find((x) => x[1] === r && x[2] === c)?.[0] ?? "";
   const kTip = (r: number, c: number) =>
     !kt ? "" : kt.rows[r] === "Türkei" && c === 1 ? kt.trap : r >= kt.groups[0].from && r < kt.groups[0].to ? kt.mnemo : "";
   // Kandidaten: Länder, die in der letzten Runde falsch waren (Namen, beim Öffnen eingefroren)
-  const [kWrong, setKWrong] = useStored<string[]>("eu-kwrong", []);
+  const [kWrong, setKWrong] = useStored<string[]>(sk("kwrong"), []);
   const [wRows] = useState(() => new Set(kWrong.map((x) => tb.rows.indexOf(x)).filter((i) => i >= 0)));
   const f0 = parseFocus(focus);
   const f: Focus =
@@ -62,7 +62,7 @@ export function Tables({
     setKWrong((w) => [...w.filter((x) => !round.has(x)), ...tb.rows.filter((_, r) => bad.has(r))]);
   };
   // Kandidaten-Schreiben: Stufe a (Länder stehen da) oder b (alles aus dem Kopf)
-  const [kStage, setKStage] = useStored<KStage>("eu-kw-stage", "a");
+  const [kStage, setKStage] = useStored<KStage>(sk("kw-stage"), "a");
   const kWrite = !!kt && view === "write";
   const errRows = useRef(new Set<number>());
   const items = tb.items.filter((x) => inF(x[1], x[2]));
@@ -76,7 +76,7 @@ export function Tables({
   const isLast = f.k === "w" || ((f.k === "c" || f.k === "r" || f.k === "g") && f.i === total - 1);
   const nextF: Focus | null = f.k === "all" ? null : f.k === "w" || isLast ? { k: "all" } : { k: f.k, i: f.i + 1 };
   // Fortschritt: Spalte/Zeile einmal in Prüfung oder Schreiben komplett richtig
-  const [fDone, setFDone] = useStored<Record<string, true>>("eu-tfocus", {});
+  const [fDone, setFDone] = useStored<Record<string, true>>(sk("tfocus"), {});
   const markF = () => {
     if (f.k !== "all" && f.k !== "w") setFDone((d) => ({ ...d, [tb.id + ":" + fKey(f)]: true }));
   };
@@ -92,7 +92,7 @@ export function Tables({
   const [placed, setPlaced] = useState<Record<string, Chip[]>>({});
   const [tErr, setTErr] = useState(0);
   const [graded, setGraded] = useState(false);
-  const [tWrite, setTWrite] = useStored<Record<string, string>>(`eu-twrite-${tb.id}`, {});
+  const [tWrite, setTWrite] = useStored<Record<string, string>>(sk(`twrite-${tb.id}`), {});
   const [wGraded, setWGraded] = useState(false);
   const [bad, setBad] = useState<string | null>(null);
   const [flash, setFlash] = useState<string | null>(null);
@@ -541,6 +541,9 @@ export function Tables({
     );
   }
 
+  // Tabellen derselben Prüfung zum Umschalten, Modi je nach Tabelle
+  const sibs = TABLES.some((t) => t.id === tb.id) ? TABLES : curExam().tables || [];
+  const views = VIEWS.filter((v) => !tb.views || tb.views.includes(v.v));
   return (
     <div className="tables" data-focus={fKey(f)}>
       {step.active ? (
@@ -549,8 +552,8 @@ export function Tables({
         </p>
       ) : (
         <div className="tctrl">
-          {!kt && <Seg label="Tabelle" options={TABLES.map((t) => ({ v: t.id, label: t.name }))} value={tb.id} onChange={(v) => onRoute(v, view)} />}
-          <Seg label="Modus" options={VIEWS} value={view} onChange={(v) => onRoute(tb.id, v, focus)} />
+          {!kt && sibs.length > 1 && <Seg label="Tabelle" options={sibs.map((t) => ({ v: t.id, label: t.name }))} value={tb.id} onChange={(v) => onRoute(v, view)} />}
+          <Seg label="Modus" options={views} value={view} onChange={(v) => onRoute(tb.id, v, focus)} />
         </div>
       )}
       {(!step.active || walk) && !(kWrite && kStage === "b") && <FocusPick tb={tb} f={f} walk={walk} done={fDone} onPick={goF} wrongN={kt ? kWrong.length : 0} />}

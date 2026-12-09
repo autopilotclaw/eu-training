@@ -1,3 +1,4 @@
+import { sk } from "../exams";
 import { useState } from "react";
 import { PERS, type QuizDef } from "../data";
 import { save, useStored } from "../lib/util";
@@ -30,7 +31,7 @@ function shrink(file: File): Promise<string> {
 }
 
 export function Faces({ step }: { step: StepCtx }) {
-  const [faces, setFaces] = useStored<Record<string, string>>("eu-faces", {});
+  const [faces, setFaces] = useStored<Record<string, string>>(sk("faces"), {});
   const [quiz, setQuiz] = useState(false);
   const [err, setErr] = useState("");
   const have = PERS.filter((p) => faces[p.a]).length;
@@ -101,7 +102,7 @@ export function Faces({ step }: { step: StepCtx }) {
                   try {
                     const data = await shrink(f);
                     const next = { ...faces, [p.a]: data };
-                    if (!save("eu-faces", next)) throw new Error("Speicher voll");
+                    if (!save(sk("faces"), next)) throw new Error("Speicher voll");
                     setFaces(next);
                     setErr("");
                   } catch {

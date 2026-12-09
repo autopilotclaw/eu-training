@@ -2,7 +2,15 @@
 // plus Ansehen. Prüft Zähler, Anzeige, "Nächste ..."-Knopf, Haken und den Sprung zur ganzen Tabelle.
 import { chromium, webkit } from "playwright";
 import { solveTable } from "./solve.mjs";
-const URL = process.env.URL || "http://localhost:5173/";
+const URL = process.env.URL || "http://localhost:5173/#/eu";
+// Neue Navigation: Prüfung → Tab "Üben" → Modus aus der Liste
+const openPractice = async (page, label) => {
+  if (await page.locator(".mback .link").isVisible()) await page.locator(".mback .link").click();
+  else if (await page.locator(".stepbar").isVisible()) { await page.locator(".stepbar .link").first().click(); }
+  await page.getByRole("radio", { name: "Üben", exact: true }).click();
+  await page.locator(".pmenu .srow", { has: page.locator(".st", { hasText: new RegExp("^" + label) }) }).first().click();
+};
+
 const [bn = "webkit", w = "390", scheme = "light"] = process.argv.slice(2);
 const browser = await (bn === "webkit" ? webkit : chromium).launch();
 const ctx = await browser.newContext({ viewport: { width: +w, height: +w < 500 ? 844 : 900 }, colorScheme: scheme, hasTouch: +w < 500 });
@@ -21,8 +29,7 @@ await page.evaluate(() => localStorage.clear());
 await page.reload();
 await page.waitForFunction(() => window.__EU);
 const TABLES = await page.evaluate(() => window.__EU.TABLES);
-await radio("EU-Organe").click();
-await radio("Tabellen").click();
+await openPractice(page, "Tabellen");
 
 let runs = 0;
 for (const tb of TABLES) {
@@ -80,8 +87,7 @@ for (const tb of TABLES) {
 }
 // Haken bleiben nach Neuladen (localStorage)
 await page.reload();
-await radio("EU-Organe").click();
-await radio("Tabellen").click();
+await openPractice(page, "Tabellen");
 await radio(TABLES[1].name).click();
 await expect(page.locator(".fpick .fok").count().then((c) => c === TABLES[1].cols.length + TABLES[1].rows.length), "Haken nach Neuladen gespeichert");
 await browser.close();

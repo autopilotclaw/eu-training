@@ -1,3 +1,4 @@
+import { sk } from "../exams";
 import { useState } from "react";
 import { ALT, MAPC, type MapRow } from "../data";
 import { lev, norm, useStored } from "../lib/util";
@@ -18,8 +19,8 @@ const answered = (x: MapRow, a: Ans | undefined) => !!a?.s && (a.s === "N" || !!
 
 export function MapExam({ step }: { step: StepCtx }) {
   // Antworten überleben Neuladen und Wechsel in andere Bereiche
-  const [ans, setAns] = useStored<Record<number, Ans>>("eu-map", {});
-  const [graded, setGraded] = useStored("eu-map-graded", false);
+  const [ans, setAns] = useStored<Record<number, Ans>>(sk("map"), {});
+  const [graded, setGraded] = useStored(sk("map-graded"), false);
   const [onlyWrong, setOnlyWrong] = useState(false);
 
   const filled = MAPC.filter((x, i) => answered(x, ans[i])).length;

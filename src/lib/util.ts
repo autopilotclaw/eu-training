@@ -62,3 +62,11 @@ export function useStored<T>(key: string, fallback: T) {
 }
 
 export const reducedMotion = () => typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** Französische Typografie: geschütztes Leerzeichen vor ? ! ; : (kein Umbruch davor). */
+export const nb = (s: string) =>
+  s
+    .replace(/ ([?!;:»])/g, "\u00a0$1")
+    // qu'est-ce, -ent, -iez: geschützter Bindestrich, damit Formen nicht zerbrechen
+    .replace(/(\p{L})-(\p{L})/gu, "$1\u2011$2")
+    .replace(/(^|[\s(,])-(\p{L})/gu, "$1\u2011$2");

@@ -1,4 +1,4 @@
-/* EU-Training. Apple-Stil: Systemschrift (SF Pro), gruppierte Listen, Segmented Controls.
+/* Prüfungen lernen. Apple-Stil: Systemschrift (SF Pro), gruppierte Listen, Segmented Controls.
    Glas nur auf großen Flächen. Dark-Palette aus taste-skill: "Night and sky blue" (#0a0d14 / #5ab9fc). */
 
 :root {
@@ -66,7 +66,7 @@ body::before {
   pointer-events: none;
   background:
     radial-gradient(40% 35% at 12% 8%, light-dark(rgba(47, 111, 255, 0.42), rgba(47, 111, 255, 0.3)), transparent 70%),
-    radial-gradient(35% 30% at 92% 22%, light-dark(rgba(255, 196, 50, 0.45), rgba(255, 190, 40, 0.16)), transparent 70%),
+    radial-gradient(35% 30% at 92% 22%, var(--blob2, light-dark(rgba(255, 196, 50, 0.45), rgba(255, 190, 40, 0.16))), transparent 70%),
     radial-gradient(45% 40% at 70% 95%, light-dark(rgba(175, 82, 222, 0.2), rgba(140, 70, 220, 0.26)), transparent 70%),
     radial-gradient(35% 30% at 5% 75%, light-dark(rgba(52, 199, 180, 0.28), rgba(40, 160, 150, 0.2)), transparent 70%);
 }
@@ -1735,4 +1735,721 @@ textarea {
 }
 .hintnote {
   font-size: 14px;
+}
+
+/* ================= Mehrere Prüfungen ================= */
+/* Akzent pro Fach. EU: EU-Blau (Standard). Französisch: Bleu de France, dazu ein feiner Trikolore-Streifen. */
+:root[data-accent="fr"] {
+  --accent: light-dark(#1f4fd1, #7aa7ff);
+  --link: light-dark(#1a45bb, #8fb5ff);
+}
+:root[data-accent="custom"] {
+  --accent: light-dark(#4b5567, #aeb8c8);
+  --link: light-dark(#3f4859, #c2cad8);
+}
+.ecard[data-accent="eu"] {
+  --c1: light-dark(#0f47af, #5ab9fc);
+  --stripe: linear-gradient(var(--c1) 0 78%, #ffcc00 78%);
+}
+.ecard[data-accent="fr"] {
+  --c1: light-dark(#1f4fd1, #7aa7ff);
+  --stripe: linear-gradient(#1f4fd1 0 33.3%, light-dark(#dfe3ec, #f4f6fb) 33.3% 66.6%, #e1323c 66.6%);
+}
+.ecard[data-accent="custom"] {
+  --c1: light-dark(#4b5567, #aeb8c8);
+  --stripe: var(--c1);
+}
+
+/* Kopf einer Prüfung */
+.ehead {
+  margin: 4px 0 10px;
+}
+.ehead .back {
+  margin-left: -4px;
+  text-decoration: none;
+}
+.ehead h1 {
+  font: 700 32px/1.1 var(--font-d);
+  letter-spacing: -0.025em;
+  margin: 2px 0 12px;
+  text-wrap: balance;
+}
+.ehead .esub,
+.ecard .esub {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 15px/1.3 var(--font);
+  color: var(--link);
+}
+:root[data-accent="fr"] .ehead .esub::before {
+  content: "";
+  width: 18px;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #1f4fd1 0 33.3%, light-dark(#d9dde6, #f4f6fb) 33.3% 66.6%, #e1323c 66.6%);
+}
+
+/* ---------- Hauptseite ---------- */
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ecard {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--r-lg);
+  transition: transform 0.18s var(--ease);
+}
+.ecard:active {
+  transform: scale(0.985);
+}
+.ecard-in {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 14px 16px 22px;
+  overflow: hidden;
+}
+.ebar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: var(--stripe);
+}
+.emain {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ecard .esub {
+  color: var(--c1);
+  flex-wrap: wrap;
+}
+.etopic {
+  font: 700 21px/1.2 var(--font-d);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.edate {
+  font-size: 14px;
+  color: var(--mute);
+}
+.edate b {
+  font-weight: 600;
+  color: var(--ink);
+}
+.edate b.soon {
+  color: var(--no);
+}
+.enext {
+  font: 600 12px/1 var(--font);
+  color: var(--on-accent);
+  background: var(--c1);
+  padding: 4px 7px;
+  border-radius: 6px;
+}
+.ecard.hero .ecard-in {
+  padding-block: 22px;
+  box-shadow:
+    inset 0 1px 0 var(--glow),
+    0 0 0 1.5px color-mix(in srgb, var(--c1) 55%, transparent),
+    0 18px 40px -18px color-mix(in srgb, var(--c1) 60%, var(--shadow));
+}
+.ecard.hero .etopic {
+  font-size: 27px;
+}
+.enone {
+  font-size: 13px;
+  color: var(--mute);
+  max-width: 9em;
+  text-align: right;
+}
+.ring {
+  flex: none;
+}
+.ring-bg,
+.ring-fg {
+  fill: none;
+  stroke-width: 5;
+}
+.ring-bg {
+  stroke: var(--fill);
+}
+.ring-fg {
+  stroke: var(--c1);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.6s var(--ease);
+}
+.ring-t {
+  font: 700 13px var(--font);
+  fill: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.addbtn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+.addform {
+  padding: 16px 18px;
+  display: grid;
+  gap: 12px;
+}
+.addform h3 {
+  margin: 0;
+  font-size: 19px;
+}
+.addform label {
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--mute);
+}
+.addform .kin {
+  min-height: 44px;
+}
+.addform .btns {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.past {
+  margin-top: 22px;
+}
+.past .sh {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--mute);
+  margin: 0 4px 6px;
+}
+.past .prow .st {
+  color: var(--mute);
+}
+.prow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px 12px 16px;
+  min-height: 52px;
+  color: inherit;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+/* ---------- Tabs und Zurück ---------- */
+.navseg.n4 button {
+  padding-inline: 2px;
+  font-size: 14.5px;
+}
+@media (max-width: 370px) {
+  .navseg.n4 button {
+    font-size: 13px;
+    letter-spacing: -0.02em;
+  }
+}
+.pmenu .steps > .srow + .srow::before {
+  left: 16px;
+}
+.mback {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 2px;
+  min-height: 44px;
+}
+.mback b {
+  font-size: 15px;
+  color: var(--mute);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pmenu {
+  margin-top: 18px;
+}
+.empty {
+  padding: 20px;
+  margin-top: 12px;
+}
+.empty .h2 {
+  margin: 0 0 6px;
+}
+
+/* ---------- Schwächen ---------- */
+.weakbox {
+  padding: 0;
+  margin: 0 0 26px;
+}
+.weakbox summary {
+  cursor: pointer;
+  padding: 12px 16px;
+  min-height: 44px;
+  font-weight: 600;
+  font-size: 16px;
+  list-style-position: inside;
+}
+.weakbox summary .mini {
+  display: block;
+  margin: 0;
+  font-weight: 400;
+}
+.weakbox ul {
+  margin: 0 16px 14px;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.weakbox li + li {
+  margin-top: 4px;
+}
+
+/* ---------- Übungs-Engine ---------- */
+.dhead {
+  margin: 8px 0 0;
+}
+.dhead .h2 {
+  margin: 0;
+}
+.dhead .muted {
+  margin: 4px 0 0;
+  font-size: 15px;
+}
+.dsegs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.dsegs .seg {
+  flex: 0 1 auto;
+}
+.dcard .lab {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 15px;
+}
+.weak {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--no);
+  background: color-mix(in srgb, var(--no) 10%, transparent);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+.q.dq {
+  font-size: clamp(22px, 5.6vw, 30px);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  hyphens: manual;
+}
+.dstage {
+  margin: 0 0 6px;
+  font-weight: 600;
+}
+.opts.row {
+  display: flex;
+}
+.opts.row .opt {
+  flex: 1;
+  justify-content: center;
+}
+.opts.row > * + *::before {
+  top: 10px;
+  bottom: 10px;
+  left: 0;
+  right: auto;
+  border-top: 0;
+  border-left: 0.5px solid var(--line);
+}
+.opts .opt.sel {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.dtype {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0 0;
+}
+.dtype:has(.dfield.multi) {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+.dtype .pill {
+  justify-self: start;
+  grid-column: 1 / -1;
+}
+.dfield {
+  display: grid;
+  gap: 4px;
+}
+.dlab {
+  font-size: 13px;
+  color: var(--mute);
+  font-weight: 600;
+}
+.dfield .kin {
+  min-height: 46px;
+  font-size: 17px;
+}
+.dfield .kf {
+  font-size: 13px;
+}
+.dfield .kf.typo {
+  color: var(--mute);
+}
+.dnext {
+  margin-top: 6px;
+  align-self: flex-start;
+}
+.listen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin: 6px 0 12px;
+}
+.listen .pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.vnote {
+  margin: 0;
+  font-size: 14px;
+  color: var(--mute);
+  padding: 10px 12px;
+  border-radius: var(--r-md);
+  background: var(--fill);
+}
+.said {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+.dres {
+  margin-top: 18px;
+}
+.drow2 {
+  display: grid;
+  gap: 2px;
+  padding: 12px 16px;
+  font-size: 15px;
+}
+.drow2 .fix {
+  color: var(--ok-ink);
+  font-weight: 600;
+}
+
+/* ---------- Lernzettel ---------- */
+.sheets {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+}
+.sheet {
+  padding: 16px 18px;
+}
+.sh3 {
+  font: 700 20px/1.25 var(--font-d);
+  letter-spacing: -0.015em;
+  margin: 0 0 10px;
+  scroll-margin-top: 80px;
+}
+.sh4 {
+  font-size: 15px;
+  margin: 14px 0 6px;
+}
+.stext,
+.snote {
+  font-size: 15px;
+  margin: 0 0 10px;
+  max-width: 68ch;
+}
+.snote {
+  color: var(--ink);
+  padding: 8px 12px;
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+.slist {
+  margin: 0 0 10px;
+  padding-left: 20px;
+  font-size: 15px;
+}
+.slist li + li {
+  margin-top: 3px;
+}
+.stabw {
+  overflow-x: auto;
+  margin: 0 0 10px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+}
+.stab {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.stab th,
+.stab td {
+  text-align: left;
+  vertical-align: top;
+  padding: 8px 10px;
+  border-top: 1px solid var(--line);
+}
+.stab thead th {
+  border-top: 0;
+  background: var(--head);
+  font-size: 13px;
+  color: var(--mute);
+}
+.stab tbody th {
+  font-weight: 650;
+  white-space: nowrap;
+}
+.stabw.wide .stab {
+  min-width: 560px;
+}
+.toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.toc a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-size: 14px;
+  color: var(--link);
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 980px;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+/* Schmal: Tabellen werden zu gestapelten Zeilen. Breite Tabellen: Werte nebeneinander mit Spaltenname. */
+@media (max-width: 560px) {
+  .stabw {
+    overflow: visible;
+  }
+  .stab,
+  .stab tbody {
+    display: block;
+  }
+  .stab thead {
+    display: none;
+  }
+  .stab tr {
+    display: block;
+    padding: 8px 10px;
+    border-top: 1px solid var(--line);
+  }
+  .stab tbody tr:first-child {
+    border-top: 0;
+  }
+  .stab th,
+  .stab tbody th,
+  .stab td {
+    display: block;
+    border: 0;
+    padding: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .stab td {
+    margin-top: 2px;
+  }
+  .stabw.wide .stab {
+    min-width: 0;
+  }
+  .stabw.wide .stab td {
+    display: inline-block;
+    margin-right: 14px;
+  }
+  .stab td[data-label]:not([data-label=""])::before {
+    content: attr(data-label) ": ";
+    color: var(--mute);
+    font-size: 12px;
+  }
+}
+
+/* ---------- Check ---------- */
+.check .ptop {
+  margin-bottom: 16px;
+}
+.ckrow {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 14px;
+}
+.ckbox {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--mute) 55%, transparent);
+  background: transparent;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  position: relative;
+}
+.ckbox::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+.ckbox.on {
+  background: var(--ok);
+  border-color: var(--ok);
+}
+.ckmain {
+  flex: 1;
+  display: grid;
+  gap: 2px;
+}
+.cktitle {
+  font-size: 15px;
+  font-weight: 600;
+}
+.cktitle.link {
+  color: var(--ink);
+  min-height: 32px;
+  padding: 4px 0;
+  justify-content: flex-start;
+  white-space: normal;
+  text-align: left;
+}
+.cktitle.link svg {
+  color: var(--mute);
+  flex: none;
+}
+.ckslide {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ckslide input {
+  flex: 1;
+  height: 40px;
+  margin: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+.ckslide input::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--accent) var(--p), var(--fill) var(--p));
+}
+.ckslide input::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--accent) var(--p), var(--fill) var(--p));
+}
+.ckslide input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  margin-top: -9px;
+  border-radius: 50%;
+  background: #fff;
+  border: 0.5px solid rgba(0, 0, 0, 0.12);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+.ckslide input::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  border: 0.5px solid rgba(0, 0, 0, 0.12);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+.ckp {
+  width: 3.4em;
+  text-align: right;
+  font-size: 14px;
+  color: var(--mute);
+}
+
+/* ---------- Schreiben (allgemein) ---------- */
+.crow small {
+  display: block;
+  font-size: 13px;
+  color: var(--mute);
+}
+.crow small.bad {
+  color: var(--no);
+}
+@media (min-width: 1000px) {
+  .wrap:has(.write.shown) {
+    max-width: 1120px;
+  }
+  .write.shown {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+}
+
+:root[data-accent="fr"] {
+  --blob2: light-dark(rgba(225, 50, 60, 0.16), rgba(225, 50, 60, 0.12));
+}
+.link:disabled {
+  color: var(--mute);
+  text-decoration: none;
+}
+.fb .ans {
+  color: var(--ink);
+  font-size: 17px;
+}
+@media (pointer: coarse) {
+  .toc a {
+    min-height: 44px;
+  }
+  .seg.seg-sm button {
+    min-height: 44px;
+  }
+}
+@media (max-width: 560px) {
+  .dnext {
+    width: 100%;
+    align-self: stretch;
+  }
+}
+.weakbox summary {
+  list-style: none;
+  position: relative;
+  padding-right: 40px;
+}
+.weakbox summary::-webkit-details-marker {
+  display: none;
+}
+/* Chevron aus zwei Kanten, dreht beim Aufklappen */
+.weakbox summary::after {
+  content: "";
+  position: absolute;
+  right: 18px;
+  top: 20px;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--mute);
+  border-bottom: 2px solid var(--mute);
+  transform: rotate(45deg);
+  transition: transform 0.2s var(--ease);
+}
+.weakbox details[open] summary::after {
+  transform: rotate(-135deg);
+  top: 24px;
 }

@@ -1,3 +1,4 @@
+import { sk } from "../exams";
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { ALT, GROUPS, PERS, TRAPS, capOf, landOf, type Item, type QuizDef } from "../data";
 import { lev, norm, shuf, uniq, useStored } from "../lib/util";
@@ -36,8 +37,8 @@ type Props = {
 };
 
 export function Quiz({ def, flip, typing, onFlip, onTyping, step }: Props) {
-  const [sel, setSel] = useStored<Record<string, string[]>>("eu-sel", {});
-  const [wrongMap, setWrongMap] = useStored<Record<string, string[]>>("eu-wrong", {});
+  const [sel, setSel] = useStored<Record<string, string[]>>(sk("sel"), {});
+  const [wrongMap, setWrongMap] = useStored<Record<string, string[]>>(sk("wrong"), {});
   const [selecting, setSelecting] = useState<Set<string> | null>(null);
   const r = useRef<Round | null>(null);
   const timer = useRef<number | undefined>(undefined);
